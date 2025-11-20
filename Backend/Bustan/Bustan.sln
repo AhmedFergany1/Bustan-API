@@ -5,11 +5,11 @@ VisualStudioVersion = 17.14.36301.6 d17.14
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Bustan.API", "Bustan.API\Bustan.API.csproj", "{62AA22CE-DC35-4836-8DB9-BBE2E7B9065D}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Bustan.Application", "Application\Bustan.Application.csproj", "{BCC9CE1D-7C76-407C-AA65-C8741EF723C3}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Bustan.Infrastructure", "Bustan.Infrastructure\Bustan.Infrastructure.csproj", "{C4B4F9A5-B6A3-4DD6-93C4-C032F2501B44}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Bustan.Domain", "Bustan.Domain\Bustan.Domain.csproj", "{0DE09F48-3C7B-45CA-A0E2-D2B5DC182FF7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Bustan.Application", "Bustan.Application\Bustan.Application.csproj", "{F51C432C-0B80-46D4-8B57-74DC433181EC}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -21,10 +21,6 @@ Global
 		{62AA22CE-DC35-4836-8DB9-BBE2E7B9065D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{62AA22CE-DC35-4836-8DB9-BBE2E7B9065D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{62AA22CE-DC35-4836-8DB9-BBE2E7B9065D}.Release|Any CPU.Build.0 = Release|Any CPU
-		{BCC9CE1D-7C76-407C-AA65-C8741EF723C3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{BCC9CE1D-7C76-407C-AA65-C8741EF723C3}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{BCC9CE1D-7C76-407C-AA65-C8741EF723C3}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{BCC9CE1D-7C76-407C-AA65-C8741EF723C3}.Release|Any CPU.Build.0 = Release|Any CPU
 		{C4B4F9A5-B6A3-4DD6-93C4-C032F2501B44}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{C4B4F9A5-B6A3-4DD6-93C4-C032F2501B44}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C4B4F9A5-B6A3-4DD6-93C4-C032F2501B44}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -33,6 +29,10 @@ Global
 		{0DE09F48-3C7B-45CA-A0E2-D2B5DC182FF7}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{0DE09F48-3C7B-45CA-A0E2-D2B5DC182FF7}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{0DE09F48-3C7B-45CA-A0E2-D2B5DC182FF7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F51C432C-0B80-46D4-8B57-74DC433181EC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F51C432C-0B80-46D4-8B57-74DC433181EC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F51C432C-0B80-46D4-8B57-74DC433181EC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F51C432C-0B80-46D4-8B57-74DC433181EC}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

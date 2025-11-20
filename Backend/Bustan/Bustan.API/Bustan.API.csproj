@@ -12,7 +12,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Application\Bustan.Application.csproj" />
+    <ProjectReference Include="..\Bustan.Application\Bustan.Application.csproj" />
   </ItemGroup>
 
 </Project>
