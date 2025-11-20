@@ -1,4 +1,6 @@
 
+using Bustan.API.Middlewares;
+
 namespace Bustan.API
 {
     public class Program
@@ -21,6 +23,8 @@ namespace Bustan.API
                 app.MapOpenApi();
                 app.UseSwaggerUI(op => op.SwaggerEndpoint("/openapi/v1.json", "v1"));
             }
+
+            app.UseMiddleware<ErrorHandlerMiddleware>();
 
             app.UseHttpsRedirection();
 
