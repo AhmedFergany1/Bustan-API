@@ -3,7 +3,7 @@ using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using System.Net;
 
-namespace Bustan.API.Controllers
+namespace Bustan.API.Controllers.Base
 {
     [ApiController]
     public class AppControllerBase : ControllerBase
