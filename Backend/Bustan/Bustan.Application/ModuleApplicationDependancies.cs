@@ -1,14 +1,14 @@
 ﻿using Bustan.Application.Behaviors;
 using FluentValidation;
 using MediatR;
-using Microsoft.Extensions.DependencyInjection;
 using System.Reflection;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Bustan.Application
 {
     public static class ModuleApplicationDependancies
     {
-        public static IServiceCollection AddCoreDependencies(this IServiceCollection services)
+        public static IServiceCollection AddApplication(this IServiceCollection services)
         {
             //Configuration Of Mediator
             services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblies(Assembly.GetExecutingAssembly()));

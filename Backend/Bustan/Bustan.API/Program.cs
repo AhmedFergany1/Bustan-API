@@ -1,5 +1,6 @@
 
 using Bustan.API.Middlewares;
+using Bustan.Application;
 using Bustan.Infrastructure;
 using System.Reflection;
 
@@ -17,6 +18,7 @@ namespace Bustan.API
             builder.Services.AddOpenApi();
 
             builder.Services
+                .AddApplication()
                 .AddInfrastructure(builder.Configuration);
 
             var app = builder.Build();
