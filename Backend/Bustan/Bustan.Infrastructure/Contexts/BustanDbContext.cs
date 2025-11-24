@@ -1,4 +1,5 @@
 ﻿using Bustan.Domain.Entities;
+using Bustan.Infrastructure.EntityConfigurations;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
@@ -25,6 +26,13 @@ namespace Bustan.Infrastructure.Contexts
         public BustanDbContext(DbContextOptions<BustanDbContext> options)
             : base(options)
         {
+        }
+
+        protected override void OnModelCreating(ModelBuilder builder)
+        {
+            base.OnModelCreating(builder);
+       
+            builder.ApplyConfigurationsFromAssembly(typeof(AppUserConfig).Assembly);
         }
     }
 }
