@@ -1,5 +1,7 @@
-﻿using Bustan.Domain.Entities;
+﻿using Bustan.Application.Interfaces.IUnitOfWorks;
+using Bustan.Domain.Entities;
 using Bustan.Infrastructure.Contexts;
+using Bustan.Infrastructure.Implementations.UnitOfWorks;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -30,6 +32,7 @@ namespace Bustan.Infrastructure
             })
             .AddEntityFrameworkStores<BustanDbContext>();
 
+            services.AddScoped<IUnitOfWorkRepository, UnitOfWorkRepository>();
 
             return services;
         }
