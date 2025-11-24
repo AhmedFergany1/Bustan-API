@@ -1,0 +1,15 @@
+﻿using Microsoft.AspNetCore.Identity;
+
+namespace Bustan.Domain.Entities
+{
+    public class AppUser : IdentityUser
+    {
+        public string FName { get; set; }
+        public string LName { get; set; }
+        public string City { get; set; }
+        public virtual Wishlist Wishlist { get; set; }
+        public virtual Cart Cart { get; set; }
+        public virtual ICollection<Order> Orders { get; set; } = new HashSet<Order>();
+        public virtual ICollection<Review> Reviews { get; set; } = new HashSet<Review>();
+    }
+}
