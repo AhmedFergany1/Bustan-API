@@ -158,6 +158,8 @@ namespace Bustan.Infrastructure.Implementations.Services
            
             _mapper.Map(productCommand, product);
 
+            product.UpdatedAt = DateTime.UtcNow;
+
             _unit.ProductRepository.Update(product);
             await _unit.CompleteAsync();
         }

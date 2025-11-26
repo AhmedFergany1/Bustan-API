@@ -8,6 +8,7 @@ namespace Bustan.Application.Mappings.Suppliers
         {
             GetSupplierByIdMapping();
             AddSupplierMapping();
+            UpdateSupplierMapping();
         }
     }
 }

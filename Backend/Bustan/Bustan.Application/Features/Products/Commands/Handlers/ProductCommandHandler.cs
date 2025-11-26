@@ -19,19 +19,19 @@ namespace Bustan.Application.Features.Products.Commands.Handlers
         public async Task<Response<string>> Handle(AddProductCommand request, CancellationToken cancellationToken)
         {
             var id = await _unitOfWorkService.ProductService.AddAsync(request);
-            return Created(id);
+            return Created(id, "Product Created Successfully");
         }
 
         public async Task<Response<string>> Handle(UpdateProductCommand request, CancellationToken cancellationToken)
         {
             await _unitOfWorkService.ProductService.UpdateAsync(request);
-            return Success(request.Id, "Updated Successfully");
+            return Success(request.Id, "Product Updated Successfully");
         }
 
         public async Task<Response<string>> Handle(DeleteProductCommand request, CancellationToken cancellationToken)
         {
             await _unitOfWorkService.ProductService.DeleteAsync(request.Id);
-            return Success(request.Id, "Deleted Successfully");
+            return Deleted<string>("Product Deleted Successfully");
         }
     }
 }
