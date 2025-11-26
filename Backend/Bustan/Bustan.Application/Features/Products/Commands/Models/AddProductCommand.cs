@@ -5,7 +5,6 @@ namespace Bustan.Application.Features.Products.Commands.Models
 {
     public record AddProductCommand : IRequest<Response<string>>
     {
-        public string Id { get; init; } = Guid.NewGuid().ToString();
         public string Name { get; init; } = null!;
         public string ShortDescription { get; init; } = null!;
         public string Description { get; init; } = null!;

@@ -5,7 +5,7 @@ namespace Bustan.Application.Mappings.Suppliers
 {
     public partial class SupplierProfile
     {
-        public void GetSupplierByIdMapping() 
+        private void GetSupplierByIdMapping() 
         {
             CreateMap<Supplier, SupplierDto>();
         }
