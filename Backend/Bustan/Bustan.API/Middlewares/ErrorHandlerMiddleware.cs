@@ -52,7 +52,7 @@ namespace Bustan.API.Middlewares
                         break;
 
                     case DbUpdateException e when (e.InnerException?.Message.Contains("FK") == true):
-                        responseModel.Message = "Cannot delete resourse because it is referenced by other records";
+                        responseModel.Message = "Cannot delete resource because it is referenced by other records";
                         responseModel.StatusCode = HttpStatusCode.BadRequest;
                         response.StatusCode = 409;
                         break;

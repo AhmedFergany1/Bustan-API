@@ -60,7 +60,7 @@ namespace Bustan.Application.Features.Products.Commands.Validators
         {
             RuleFor(p => p.Name)
                 .MustAsync(async (name, _) => !await _unit.ProductService.IsNameExistAsync(name))
-                .WithMessage("Product Name is exist already");
+                .WithMessage("Product Name already exists!");
 
             RuleFor(p => p.CategoryId)
                .MustAsync(async (id, _) => await _unit.CategoryService.IsExistAsync(id))
