@@ -7,6 +7,8 @@ namespace Bustan.Application.Mappings.Categories
         public CategoryProfile()
         {
             GetCategoryByIdMapping();
+            AddCategoryMapping();
+            UpdateCategoryMapping();
         }
     }
 }
