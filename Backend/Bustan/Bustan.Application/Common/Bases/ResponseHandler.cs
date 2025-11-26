@@ -11,67 +11,67 @@ namespace Bustan.Application.Common.Bases
         public ResponseHandler()
         {
         }
-        public Response<T> Deleted<T>(string Message = null)
+        public Response<T> Deleted<T>(string? message = null)
         {
             return new Response<T>()
             {
                 StatusCode = System.Net.HttpStatusCode.OK,
                 Succeeded = true,
-                Message = Message == null ? "Deleted Successfully" : Message
+                Message = message ?? "Deleted Successfully"
             };
         }
-        public Response<T> Success<T>(T entity, object Meta = null)
+        public Response<T> Success<T>(T entity, string? message = null, object? Meta = null)
         {
             return new Response<T>()
             {
                 Data = entity,
                 StatusCode = System.Net.HttpStatusCode.OK,
                 Succeeded = true,
-                Message = "Operation Successfully",
+                Message = message ?? "Operation Successfully",
                 Meta = Meta
             };
         }
-        public Response<T> Unauthorized<T>(string Message = null)
+        public Response<T> Unauthorized<T>(string? message = null)
         {
             return new Response<T>()
             {
                 StatusCode = System.Net.HttpStatusCode.Unauthorized,
                 Succeeded = true,
-                Message = Message == null ? "Unauthorized" : Message
+                Message = message ?? "Unauthorized"
             };
         }
-        public Response<T> BadRequest<T>(string Message = null)
+        public Response<T> BadRequest<T>(string? message = null)
         {
             return new Response<T>()
             {
                 StatusCode = System.Net.HttpStatusCode.BadRequest,
                 Succeeded = false,
-                Message = Message == null ? "Bad Request" : Message
+                Message = message ?? "Bad Request"
             };
         }
 
-        public Response<T> UnprocessableEntity<T>(string Message = null)
+        public Response<T> UnprocessableEntity<T>(string? message = null)
         {
             return new Response<T>()
             {
                 StatusCode = System.Net.HttpStatusCode.UnprocessableEntity,
                 Succeeded = false,
-                Message = Message == null ? "Unprocessable Entity" : Message
+                Message = message ?? "Unprocessable Entity"
             };
         }
 
 
-        public Response<T> NotFound<T>(string message = null)
+        public Response<T> NotFound<T>(string? message = null)
         {
             return new Response<T>()
             {
                 StatusCode = System.Net.HttpStatusCode.NotFound,
                 Succeeded = false,
-                Message = message == null ? "Resource Not Found" : message
+                Message = message ?? "Resource Not Found"
             };
         }
 
-        public Response<T> Created<T>(T entity, object Meta = null)
+        public Response<T> Created<T>(T entity, object? Meta = null)
         {
             return new Response<T>()
             {

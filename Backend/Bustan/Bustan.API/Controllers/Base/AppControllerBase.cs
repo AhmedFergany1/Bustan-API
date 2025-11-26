@@ -9,7 +9,7 @@ namespace Bustan.API.Controllers.Base
     public class AppControllerBase : ControllerBase
     {
         private IMediator? _mediatorInstance;
-        protected IMediator? Mediator => _mediatorInstance ??= HttpContext.RequestServices.GetService<IMediator>();
+        protected IMediator Mediator => _mediatorInstance ??= HttpContext.RequestServices.GetService<IMediator>()!;
 
         #region Actions
         public ObjectResult NewResult<T>(Response<T> response)
