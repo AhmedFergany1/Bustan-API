@@ -1,6 +1,8 @@
-﻿using Bustan.Application.Interfaces.IUnitOfWorks;
+﻿using Bustan.Application.Interfaces.IServices;
+using Bustan.Application.Interfaces.IUnitOfWorks;
 using Bustan.Domain.Entities;
 using Bustan.Infrastructure.Contexts;
+using Bustan.Infrastructure.Implementations.Services;
 using Bustan.Infrastructure.Implementations.UnitOfWorks;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -33,6 +35,9 @@ namespace Bustan.Infrastructure
             .AddEntityFrameworkStores<BustanDbContext>();
 
             services.AddScoped<IUnitOfWorkRepository, UnitOfWorkRepository>();
+            services.AddScoped<IUnitOfWorkService, UnitOfWorkService>();
+            services.AddScoped<IProductService, ProductService>();
+
 
             return services;
         }

@@ -22,8 +22,8 @@ namespace Bustan.Application.Behaviors
 
                 if (failures.Count != 0)
                 {
-                    var message = failures.Select(x => $"{x.PropertyName}" + ": " + x.ErrorMessage).FirstOrDefault();
-                    throw new ValidationException(message);
+                    //var message = failures.Select(x => $"{x.PropertyName}" + ": " + x.ErrorMessage).FirstOrDefault();
+                    throw new ValidationException(failures);
                 }
             }
             return await next();

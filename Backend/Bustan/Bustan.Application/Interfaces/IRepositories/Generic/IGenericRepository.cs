@@ -9,7 +9,7 @@ namespace Bustan.Application.Interfaces.IRepositories.Generic
         Task<IEnumerable<T>> GetAllAsync();
         Task<T?> FindAsync(Expression<Func<T, bool>> criteria, string[]? includes = null);
         Task<IEnumerable<T>> FindAllAsync(Expression<Func<T, bool>> criteria, string[]? includes = null);
-        IQueryable<T> FindAllQuarableAsync(Expression<Func<T, bool>> criteria, string[]? includes = null);
+        IQueryable<T> FindAllAsQuarable(Expression<Func<T, bool>>? criteria = null, string[]? includes = null);
         Task<T> AddAsync(T entity);
         Task<IEnumerable<T>> AddRangeAsync(IEnumerable<T> entities);
         Task<int> CountAsync(Expression<Func<T, bool>>? criteria = null);
@@ -19,5 +19,7 @@ namespace Bustan.Application.Interfaces.IRepositories.Generic
         void DeleteRangeAsync(IEnumerable<T> entities);
         void Attach(T entity);
         void AttachRange(IEnumerable<T> entities);
+        Task<bool> IsExistByIdAsync(string id);
+        Task<bool> IsExistAsync(Expression<Func<T, bool>> value);
     }
 }

@@ -1,8 +1,11 @@
 ﻿using Bustan.Application.Behaviors;
+using Bustan.Application.Mappings.Categories;
+using Bustan.Application.Mappings.Products;
+using Bustan.Application.Mappings.Suppliers;
 using FluentValidation;
 using MediatR;
-using System.Reflection;
 using Microsoft.Extensions.DependencyInjection;
+using System.Reflection;
 
 namespace Bustan.Application
 {
@@ -10,6 +13,13 @@ namespace Bustan.Application
     {
         public static IServiceCollection AddApplication(this IServiceCollection services)
         {
+            services.AddAutoMapper(op =>
+            {
+                op.AddProfile<ProductProfile>();
+                op.AddProfile<CategoryProfile>();
+                op.AddProfile<SupplierProfile>();
+            });
+
             //Configuration Of Mediator
             services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblies(Assembly.GetExecutingAssembly()));
 
