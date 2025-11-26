@@ -53,9 +53,9 @@ namespace Bustan.Infrastructure.Implementations.Services
             return categoryDtos.OrderBy(c => c.Name);
         }
 
-        public async Task<string> AddCategoryAsync(AddCategoryCommand categoryDto)
+        public async Task<string> AddCategoryAsync(AddCategoryCommand categoryCommand)
         {
-            var category = _mapper.Map<Category>(categoryDto);
+            var category = _mapper.Map<Category>(categoryCommand);
 
             await _unit.CategoryRepository.AddAsync(category);
             await _unit.CompleteAsync();
@@ -63,13 +63,13 @@ namespace Bustan.Infrastructure.Implementations.Services
             return category.Id;
         }
 
-        public async Task UpdateCategoryAsync(UpdateCategoryCommand categoryDto)
+        public async Task UpdateCategoryAsync(UpdateCategoryCommand categoryCommand)
         {
             var category = await _unit.CategoryRepository
-                .GetByIdAsync(categoryDto.Id) ?? 
-                throw new NotFoundException("Category", categoryDto.Id);
+                .GetByIdAsync(categoryCommand.Id) ?? 
+                throw new NotFoundException("Category", categoryCommand.Id);
 
-            _mapper.Map(categoryDto, category);
+            _mapper.Map(categoryCommand, category);
 
             _unit.CategoryRepository.Update(category);
             await _unit.CompleteAsync();
