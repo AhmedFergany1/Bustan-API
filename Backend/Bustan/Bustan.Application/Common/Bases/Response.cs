@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Net;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Net;
 
 namespace Bustan.Application.Common.Bases
 {
@@ -13,7 +8,7 @@ namespace Bustan.Application.Common.Bases
         {
 
         }
-        public Response(T data, string message = null)
+        public Response(T data, string? message = null)
         {
             Succeeded = true;
             Message = message;
@@ -31,10 +26,11 @@ namespace Bustan.Application.Common.Bases
         }
 
         public HttpStatusCode StatusCode { get; set; }
-        public object Meta { get; set; }
+        public object? Meta { get; set; }
         public bool Succeeded { get; set; }
-        public string Message { get; set; }
-        public List<string> Errors { get; set; }
+        public string? Message { get; set; }
+        //public List<string> Errors { get; set; }
+        public Dictionary<string, List<string>>? Errors { get; set; }
         public T Data { get; set; }
     }
 }

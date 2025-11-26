@@ -1,7 +1,10 @@
 ﻿using Bustan.Application.Common.Bases;
-using System.ComponentModel.DataAnnotations;
+using Bustan.Application.Common.Exceptions;
+using Bustan.Application.Common.Extensions;
+using Microsoft.EntityFrameworkCore;
 using System.Net;
 using System.Text.Json;
+using ValidationException = FluentValidation.ValidationException;
 
 namespace Bustan.API.Middlewares
 {
@@ -24,25 +27,38 @@ namespace Bustan.API.Middlewares
             {
                 var response = context.Response;
                 response.ContentType = "application/json";
-                var responseModel = new Response<string>() { Succeeded = false, Message = error?.Message };
-
+                var responseModel = new Response<string>() { Succeeded = false };
+               
                 //TODO:: cover all validation errors
                 switch (error)
                 {
                     case UnauthorizedAccessException e:
-                        responseModel.Message = error.Message;
+                        responseModel.Message = e.Message;
                         responseModel.StatusCode = HttpStatusCode.Unauthorized;
                         response.StatusCode = (int)HttpStatusCode.Unauthorized;
                         break;
 
                     case ValidationException e:
-                        responseModel.Message = error.Message;
+                        responseModel.Message = "Validation Failed";
+                        responseModel.Errors = e.Errors.ToErrorDictionary();
                         responseModel.StatusCode = HttpStatusCode.UnprocessableEntity;
                         response.StatusCode = (int)HttpStatusCode.UnprocessableEntity;
                         break;
 
+                    case NotFoundException e:
+                        responseModel.Message = e.Message;
+                        responseModel.StatusCode = HttpStatusCode.NotFound;
+                        response.StatusCode = (int)HttpStatusCode.NotFound;
+                        break;
+
+                    case DbUpdateException e when (e.InnerException?.Message.Contains("FK") == true):
+                        responseModel.Message = "Cannot delete resourse because it is referenced by other records";
+                        responseModel.StatusCode = HttpStatusCode.BadRequest;
+                        response.StatusCode = 409;
+                        break;
+
                     case KeyNotFoundException e:
-                        responseModel.Message = error.Message;
+                        responseModel.Message = e.Message;
                         responseModel.StatusCode = HttpStatusCode.NotFound;
                         response.StatusCode = (int)HttpStatusCode.NotFound;
                         break;
