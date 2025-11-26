@@ -71,14 +71,14 @@ namespace Bustan.Application.Common.Bases
             };
         }
 
-        public Response<T> Created<T>(T entity, object? Meta = null)
+        public Response<T> Created<T>(T entity, string? message = null, object ? Meta = null)
         {
             return new Response<T>()
             {
                 Data = entity,
                 StatusCode = System.Net.HttpStatusCode.Created,
                 Succeeded = true,
-                Message = "Resource Created Successfully",
+                Message = message ?? "Resource Created Successfully",
                 Meta = Meta
             };
         }

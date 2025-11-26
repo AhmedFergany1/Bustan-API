@@ -1,6 +1,11 @@
 ﻿using AutoMapper;
+using Bustan.Application.Common.Exceptions;
+using Bustan.Application.Features.Categories.Commands.Models;
+using Bustan.Application.Features.Categories.Queries.Results;
+using Bustan.Application.Features.Suppliers.Queries.Results;
 using Bustan.Application.Interfaces.IServices;
 using Bustan.Application.Interfaces.IUnitOfWorks;
+using Bustan.Domain.Entities;
 
 namespace Bustan.Infrastructure.Implementations.Services
 {
@@ -28,6 +33,61 @@ namespace Bustan.Infrastructure.Implementations.Services
         {
             return await _unit.CategoryRepository
                 .IsExistByIdAsync(id);
+        }
+
+        public async Task<CategoryDto> GetByIdAsync(string id)
+        {
+            var category = await _unit.CategoryRepository
+                .GetByIdAsync(id) ?? throw new NotFoundException("Category", id);
+
+            var categoryDto = _mapper.Map<CategoryDto>(category);
+            return categoryDto;
+        }
+
+        public async Task<IEnumerable<CategoryDto>> GetAllAsync()
+        {
+            var categories = await _unit.CategoryRepository
+                .GetAllAsync();
+
+            var categoryDtos = _mapper.Map<IEnumerable<CategoryDto>>(categories);
+            return categoryDtos.OrderBy(c => c.Name);
+        }
+
+        public async Task<string> AddCategoryAsync(AddCategoryCommand categoryDto)
+        {
+            var category = _mapper.Map<Category>(categoryDto);
+
+            await _unit.CategoryRepository.AddAsync(category);
+            await _unit.CompleteAsync();
+
+            return category.Id;
+        }
+
+        public async Task UpdateCategoryAsync(UpdateCategoryCommand categoryDto)
+        {
+            var category = await _unit.CategoryRepository
+                .GetByIdAsync(categoryDto.Id) ?? 
+                throw new NotFoundException("Category", categoryDto.Id);
+
+            _mapper.Map(categoryDto, category);
+
+            _unit.CategoryRepository.Update(category);
+            await _unit.CompleteAsync();
+        }
+
+        public async Task DeleteCategoryAsync(string id)
+        {
+            var category = await _unit.CategoryRepository
+                .GetByIdAsync(id) ?? 
+                throw new NotFoundException("Category", id);
+
+            _unit.CategoryRepository.Delete(category);
+            await _unit.CompleteAsync();
+        }
+        public void Dispose()
+        {
+            _unit.Dispose();
+            GC.SuppressFinalize(this);
         }
     }
 }

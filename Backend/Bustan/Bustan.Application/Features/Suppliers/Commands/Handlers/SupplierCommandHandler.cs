@@ -20,21 +20,21 @@ namespace Bustan.Application.Features.Suppliers.Commands.Handlers
         {
             var supplierId = await _unit.SupplierService.AddSupplierAsync(request);
 
-            return Created(supplierId);
+            return Created(supplierId, "Supplier Created Successfully");
         }
 
         public async Task<Response<string>> Handle(UpdateSupplierCommand request, CancellationToken cancellationToken)
         {
             await _unit.SupplierService.UpdateSupplierAsync(request);
 
-            return Success(request.Id, "Updated Successfully");
+            return Success(request.Id, "Supplier Updated Successfully");
         }
 
         public async Task<Response<string>> Handle(DeleteSupplierCommand request, CancellationToken cancellationToken)
         {
             await _unit.SupplierService.DeleteSupplierAsync(request.Id);
 
-            return Success(request.Id, "Deleted Successfully");
+            return Deleted<string>("Supplier Deleted Successfully");
         }
     }
 }
