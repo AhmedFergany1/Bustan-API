@@ -28,7 +28,7 @@ namespace Bustan.Application.Features.AppUsers.Queries.Handlers
         }
         public async Task<Response<AppUserDto>> Handle(GetAppUserByIdQuery request, CancellationToken cancellationToken)
         {
-            var appUser = _userManager.FindByIdAsync(request.Id);
+            var appUser = await _userManager.FindByIdAsync(request.Id);
 
             if (appUser == null)
                 return NotFound<AppUserDto>("AppUser not found");
