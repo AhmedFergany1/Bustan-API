@@ -3,8 +3,6 @@ using AutoMapper.QueryableExtensions;
 using Bustan.Application.Common.Pagination;
 using Bustan.Application.Features.AppUsers.Queries.Models;
 using Bustan.Application.Features.AppUsers.Queries.Results;
-using Bustan.Application.Features.Suppliers.Queries.Models;
-using Bustan.Application.Features.Suppliers.Queries.Results;
 using Bustan.Application.Interfaces.IServices;
 using Bustan.Application.Interfaces.IUnitOfWorks;
 using Bustan.Domain.Entities;
@@ -80,7 +78,7 @@ namespace Bustan.Infrastructure.Implementations.Services
                     p.LName.StartsWith(term) ||
                     p.UserName!.StartsWith(term) ||
                     p.Email!.StartsWith(term) ||
-                    p.PhoneNumber.StartsWith(term) ||
+                    (!string.IsNullOrEmpty(p.PhoneNumber) && p.PhoneNumber.StartsWith(term)) ||
                     p.City.StartsWith(term)
                 )
             );
