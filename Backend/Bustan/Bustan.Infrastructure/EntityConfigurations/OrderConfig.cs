@@ -33,11 +33,11 @@ namespace Bustan.Infrastructure.EntityConfigurations
                 .HasColumnType("decimal(18,2)");
 
             builder.Property(o => o.Address)
-                 .HasColumnType("varchar(300)")
+                 .HasColumnType("nvarchar(300)")
                  .IsRequired();
 
             builder.Property(o => o.PdfUrl)
-                .HasColumnType("varchar(255)")
+                .HasColumnType("nvarchar(255)")
                 .IsRequired(false);
 
             builder.HasMany(o => o.OrderItems)

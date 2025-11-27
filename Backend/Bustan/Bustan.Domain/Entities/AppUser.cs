@@ -7,6 +7,9 @@ namespace Bustan.Domain.Entities
         public string FName { get; set; }
         public string LName { get; set; }
         public string City { get; set; }
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+        public DateTime? UpdatedAt { get; set; }
+        public bool IsBlocked { get; set; } = false;
         public virtual Wishlist Wishlist { get; set; }
         public virtual Cart Cart { get; set; }
         public virtual ICollection<Order> Orders { get; set; } = new HashSet<Order>();

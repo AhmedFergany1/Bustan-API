@@ -16,7 +16,7 @@ namespace Bustan.Infrastructure.EntityConfigurations
             builder.HasKey(c => c.Id);
 
             builder.Property(c => c.Name)
-               .HasColumnType("varchar(100)")
+               .HasColumnType("nvarchar(100)")
                .IsRequired();
         }
     }

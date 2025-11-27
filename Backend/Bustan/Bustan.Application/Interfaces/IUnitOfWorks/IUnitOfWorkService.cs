@@ -11,7 +11,7 @@ namespace Bustan.Application.Interfaces.IUnitOfWorks
     public interface IUnitOfWorkService
     {
         IProductService ProductService { get; }
-        //IAppUserService AppUserService { get; }
+        IAppUserService AppUserService { get; }
         ICategoryService CategoryService { get; }
         //ICartService CartService { get; }
         //ICartItemService CartItemService { get; }
