@@ -40,14 +40,14 @@ namespace Bustan.Infrastructure.Implementations.UnitOfWorks
                 return categoryService ??= new CategoryService(_unit, _mapper);
             }
         }
-        //    private IAppUserService appUserService;
-        //    public IAppUserService AppUserService
-        //    {
-        //        get
-        //        {
-        //            return appUserService ??= new AppUserService(_context);
-        //        }
-        //    }
+        private IAppUserService appUserService;
+        public IAppUserService AppUserService
+        {
+            get
+            {
+                return appUserService ??= new AppUserService(_unit, _mapper);
+            }
+        }
         //    private IOfferService offerService;
         //    public IOfferService OfferService
         //    {

@@ -11,16 +11,24 @@ namespace Bustan.Infrastructure.EntityConfigurations
             builder.HasKey(u => u.Id);
 
             builder.Property(u => u.FName)
-                .HasColumnType("varchar(20)")
+                .HasColumnType("nvarchar(20)")
                 .IsRequired();
 
             builder.Property(u => u.LName)
-               .HasColumnType("varchar(20)")
+               .HasColumnType("nvarchar(20)")
                .IsRequired();
 
             builder.Property(u => u.City)
-                 .HasColumnType("varchar(20)")
-                 .IsRequired();
+                .HasColumnType("nvarchar(20)")
+                .IsRequired();
+
+            builder.Property(u => u.CreatedAt)
+                .HasColumnType("datetime2")
+                .HasDefaultValueSql("GETDATE()");
+
+            builder.Property(u => u.UpdatedAt)
+                .HasColumnType("datetime2")
+                .IsRequired(false);
 
             builder.HasMany(u => u.Orders)
               .WithOne(d => d.AppUser)

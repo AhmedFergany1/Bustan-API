@@ -16,7 +16,7 @@ namespace Bustan.Infrastructure.EntityConfigurations
             builder.HasKey(pi => pi.Id);
 
             builder.Property(pi => pi.ImageUrl)
-                .HasColumnType("varchar(300)")
+                .HasColumnType("nvarchar(300)")
                 .IsRequired();
 
             builder.Property(pi => pi.IsPrimary)
