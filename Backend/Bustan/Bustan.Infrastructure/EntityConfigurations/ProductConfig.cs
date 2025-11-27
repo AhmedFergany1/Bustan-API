@@ -16,15 +16,15 @@ namespace Bustan.Infrastructure.EntityConfigurations
             builder.HasKey(p => p.Id);
 
             builder.Property(p => p.Name)
-                .HasColumnType("varchar(50)")
+                .HasColumnType("nvarchar(50)")
                 .IsRequired();
 
             builder.Property(p => p.ShortDescription)
-                .HasColumnType("varchar(100)")
+                .HasColumnType("nvarchar(100)")
                 .IsRequired();
 
             builder.Property(p => p.Description)
-                .HasColumnType("varchar(500)")
+                .HasColumnType("nvarchar(500)")
                 .IsRequired();
 
             builder.Property(p => p.PurchasePrice)

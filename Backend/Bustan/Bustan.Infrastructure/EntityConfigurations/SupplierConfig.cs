@@ -14,23 +14,23 @@ namespace Bustan.Infrastructure.EntityConfigurations
         public void Configure(EntityTypeBuilder<Supplier> builder)
         {
             builder.Property(s => s.Name)
-              .HasColumnType("varchar(50)")
+              .HasColumnType("nvarchar(50)")
               .IsRequired();
 
             builder.Property(s => s.Notes)
-              .HasColumnType("varchar(200)")
+              .HasColumnType("nvarchar(200)")
               .IsRequired(false);
 
             builder.Property(s => s.PhoneNumber)
-              .HasColumnType("varchar(20)")
+              .HasColumnType("nvarchar(20)")
               .IsRequired();
 
             builder.Property(s => s.Address)
-                 .HasColumnType("varchar(100)")
+                 .HasColumnType("nvarchar(100)")
                  .IsRequired();
 
             builder.Property(s => s.Email)
-                 .HasColumnType("varchar(100)")
+                 .HasColumnType("nvarchar(100)")
                  .IsRequired(false);
         }
     }

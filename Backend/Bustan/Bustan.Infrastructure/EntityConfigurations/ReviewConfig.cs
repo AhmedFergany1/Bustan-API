@@ -14,7 +14,7 @@ namespace Bustan.Infrastructure.EntityConfigurations
                 .IsRequired(false);
 
             builder.Property(f => f.Comment)
-                .HasColumnType("varchar(255)")
+                .HasColumnType("nvarchar(255)")
                 .IsRequired(false);
 
             builder.Property(u => u.CreatedAt)

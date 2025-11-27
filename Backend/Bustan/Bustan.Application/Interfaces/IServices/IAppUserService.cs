@@ -1,0 +1,17 @@
+﻿using Bustan.Application.Common.Pagination;
+using Bustan.Application.Features.AppUsers.Queries.Models;
+using Bustan.Application.Features.AppUsers.Queries.Results;
+using Bustan.Domain.Entities;
+
+namespace Bustan.Application.Interfaces.IServices
+{
+    public interface IAppUserService
+    {
+        Task<bool> IsNameExistAsync(string name, string? id = null);
+        Task<bool> IsExistAsync(string id);
+        Task<bool> IsEmailExistAsync(string email, string? id = null);
+        Task PostRegister(AppUser appUser);
+        Task<PaginatedResult<AppUserDto>> GetAppUserDtoPaginatedResponse(GetAppUserPaginatedQuery request, bool? isblocked = false);
+        Task BlockAndUnBlockAppUser(AppUser user, bool block = true);
+    }
+}

@@ -11,11 +11,11 @@ namespace Bustan.Infrastructure.EntityConfigurations
             builder.HasKey(o => o.Id);
 
             builder.Property(o => o.Title)
-                 .HasColumnType("varchar(50)")
+                 .HasColumnType("nvarchar(50)")
                  .IsRequired();
 
             builder.Property(o => o.Description)
-                .HasColumnType("varchar(200)")
+                .HasColumnType("nvarchar(200)")
                 .IsRequired();
 
             builder.Property(o => o.Discount)
