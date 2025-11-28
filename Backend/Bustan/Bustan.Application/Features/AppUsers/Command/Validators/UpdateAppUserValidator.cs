@@ -11,6 +11,8 @@ namespace Bustan.Application.Features.AppUsers.Command.Validators
         public UpdateAppUserValidator(IUnitOfWorkService unit)
         {
             _unit = unit;
+            ApplyValidationRules();
+            ApplyCustomValidationRules();
         }
 
         public void ApplyValidationRules()
