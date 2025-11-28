@@ -1,6 +1,7 @@
 ﻿using Bustan.Application.Behaviors;
 using Bustan.Application.Mappings.AppUsers;
 using Bustan.Application.Mappings.CartItems;
+using Bustan.Application.Mappings.Carts;
 using Bustan.Application.Mappings.Categories;
 using Bustan.Application.Mappings.Products;
 using Bustan.Application.Mappings.Suppliers;
@@ -22,6 +23,7 @@ namespace Bustan.Application
                 op.AddProfile<SupplierProfile>();
                 op.AddProfile<AppUserProfile>();
                 op.AddProfile<CartItemProfile>();
+                op.AddProfile<CartProfile>();
             });
 
             //Configuration Of Mediator
