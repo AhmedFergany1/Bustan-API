@@ -112,22 +112,22 @@ namespace Bustan.Infrastructure.Implementations.UnitOfWorks
         //            return wishlistProductService ??= new WishlistProductService(_context);
         //        }
         //    }
-        //    private ICartService cartService;
-        //    public ICartService CartService
-        //    {
-        //        get
-        //        {
-        //            return cartService ??= new CartService(_context);
-        //        }
-        //    }
-        //    private ICartItemService cartItemService;
-        //    public ICartItemService CartItemService
-        //    {
-        //        get
-        //        {
-        //            return cartItemService ??= new CartItemService(_context);
-        //        }
-        //    }
+        private ICartService cartService;
+        public ICartService CartService
+        {
+            get
+            {
+                return cartService ??= new CartService(_unit, _mapper);
+            }
+        }
+        private ICartItemService cartItemService;
+        public ICartItemService CartItemService
+        {
+            get
+            {
+                return cartItemService ??= new CartItemService(_unit, _mapper);
+            }
+        }
 
     }
 }
