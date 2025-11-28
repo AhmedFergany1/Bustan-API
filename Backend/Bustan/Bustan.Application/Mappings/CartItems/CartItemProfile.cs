@@ -8,6 +8,7 @@ namespace Bustan.Application.Mappings.CartItems
         {
             AddCartItemMapping();
             UpdateCartItemMapping();
+            GetCartItemMapping();
         }
     }
 }

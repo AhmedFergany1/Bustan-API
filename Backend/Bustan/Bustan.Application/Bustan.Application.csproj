@@ -20,8 +20,6 @@
   <ItemGroup>
     <Folder Include="Features\CartItems\Queries\Models\" />
     <Folder Include="Features\CartItems\Queries\Handlers\" />
-    <Folder Include="Features\CartItems\Queries\Results\" />
-    <Folder Include="Mappings\CartItems\Queries\" />
   </ItemGroup>
 
 </Project>
