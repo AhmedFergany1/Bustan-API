@@ -1,0 +1,75 @@
+﻿using Bustan.API.Controllers.Base;
+using Bustan.Application.Features.Offers.Commands.Models;
+using Bustan.Application.Features.Offers.Queries.Models;
+using Microsoft.AspNetCore.Mvc;
+
+namespace Bustan.API.Controllers
+{
+    [Route("api/offers")]
+    [ApiController]
+    public class OffersController : AppControllerBase
+    {
+        [HttpGet("paginated")]
+        public async Task<IActionResult> Get([FromQuery] GetOfferListPaginatedQuery query)
+        {
+            query.IsActive = null;
+            var result = await Mediator.Send(query);
+            return Ok(result);
+        }
+
+        [HttpGet("paginated/active")]
+        public async Task<IActionResult> GetActive([FromQuery] GetOfferListPaginatedQuery query)
+        {
+            query.IsActive = true;
+            var result = await Mediator.Send(query);
+            return Ok(result);
+        }
+
+        [HttpGet("paginated/expired")]
+        public async Task<IActionResult> GetExpired([FromQuery] GetOfferListPaginatedQuery query)
+        {
+            query.IsActive = false;
+            var result = await Mediator.Send(query);
+            return Ok(result);
+        }
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> Get([FromRoute] string id)
+        {
+            var result = await Mediator.Send(new GetOfferByIdQuery(id));
+            return NewResult(result);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Post([FromBody] AddOfferCommand command)
+        {
+            var result = await Mediator.Send(command);
+            return NewResult(result);
+        }
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> Put([FromRoute] string id, [FromBody] UpdateOfferCommand command)
+        {
+            command.Id = id;
+
+            var result = await Mediator.Send(command);
+            return NewResult(result);
+        }
+
+        [HttpPatch("{id}/extend")]
+        public async Task<IActionResult> Patch([FromRoute] string id, [FromBody] ExtendOfferEndDateCommand command)
+        {
+            command.Id = id;
+
+            var result = await Mediator.Send(command);
+            return NewResult(result);
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> Delete([FromRoute] string id)
+        {
+            var result = await Mediator.Send(new DeleteOfferCommand(id));
+            return NewResult(result);
+        }
+    }
+}
