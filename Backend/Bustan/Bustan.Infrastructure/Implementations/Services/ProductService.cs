@@ -91,7 +91,8 @@ namespace Bustan.Infrastructure.Implementations.Services
              :
              _unit.ProductRepository
                 .FindAllAsQuarable(p =>
-                    p.Name.Contains(request.SearchTerm.Trim())
+                    p.Name.Contains(request.SearchTerm.Trim()) ||
+                    p.Category.Name.Contains(request.SearchTerm.Trim())
                 );
 
             queryableProducts = (request.OrderField.Trim().ToLower(), request.OrderBy.Trim().ToLower())

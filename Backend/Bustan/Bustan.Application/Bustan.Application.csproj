@@ -18,8 +18,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Features\CartItems\Queries\Models\" />
-    <Folder Include="Features\CartItems\Queries\Handlers\" />
+    <Folder Include="Mappings\WishListProducts\Commands\" />
+    <Folder Include="Mappings\WishListProducts\Queries\" />
   </ItemGroup>
 
 </Project>

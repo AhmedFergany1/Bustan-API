@@ -20,19 +20,9 @@ namespace Bustan.Application.Features.CartItems.Commands.Validators
             RuleFor(ci => ci.Quantity)
                 .NotEmpty().WithMessage("Quantity is required")
                 .GreaterThanOrEqualTo(1).WithMessage("Quantity must greater than 0");
-
-            RuleFor(ci => ci.UnitPrice)
-                .NotEmpty().WithMessage("UnitPrice is required")
-                .GreaterThanOrEqualTo(0).WithMessage("UnitPrice must positive");
         }
         public void ApplyCustomValidationRules()
         {
-            RuleFor(ci => ci.CartId)
-                .MustAsync(async (cartId, cancellation) =>
-                {
-                    return await _unit.CartService.IsExistAsync(cartId);
-                }).WithMessage("CartId not Found");
-
             RuleFor(ci => ci.ProductId)
                 .MustAsync(async (productId, cancellation) =>
                 {

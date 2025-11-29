@@ -27,12 +27,12 @@ namespace Bustan.Application.Features.CartItems.Commands.Handlers
         {
             await _unit.CartItemService.UpdateCartItemAsync(request);
 
-            return Success(request.Id, "CartItem updated Successfully");
+            return Success(request.ItemId, "CartItem updated Successfully");
         }
 
         public async Task<Response<string>> Handle(DeleteCartItemCommand request, CancellationToken cancellationToken)
         {
-            await _unit.CartItemService.DeleteCartItemAsync(request.Id);
+            await _unit.CartItemService.DeleteCartItemAsync(request.AppUserId, request.ItemId);
 
             return Deleted<string>("CartItem deleted Successfully");
         }
