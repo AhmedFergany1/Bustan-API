@@ -1,6 +1,8 @@
 ﻿using AutoMapper;
 using Bustan.Application.Common.Exceptions;
 using Bustan.Application.Features.CartItems.Commands.Models;
+using Bustan.Application.Features.CartItems.Queries.Models;
+using Bustan.Application.Features.Products.Queries.Results;
 using Bustan.Application.Interfaces.IServices;
 using Bustan.Application.Interfaces.IUnitOfWorks;
 using Bustan.Domain.Entities;
@@ -10,12 +12,14 @@ namespace Bustan.Infrastructure.Implementations.Services
     public class CartItemService : ICartItemService
     {
         private readonly IUnitOfWorkRepository _unit;
+        private readonly IProductService _productService;
         private readonly IMapper _mapper;
 
-        public CartItemService(IUnitOfWorkRepository unit, IMapper mapper)
+        public CartItemService(IUnitOfWorkRepository unit, IMapper mapper, IProductService productService)
         {
             _unit = unit;
             _mapper = mapper;
+            _productService = productService;
         }
 
         public async Task<bool> IsExistAsync(string id)
@@ -26,14 +30,30 @@ namespace Bustan.Infrastructure.Implementations.Services
 
         public async Task<string> AddCartItemAsync(AddCartItemCommand cartItemCommand)
         {
-            var cartItem = _mapper.Map<CartItem>(cartItemCommand);
+            var cart = await _unit.CartRepository
+                .FindAsync(c => c.AppUserId == cartItemCommand.AppUserId, ["CartItems"])
+                ?? throw new NotFoundException("Cart of User", cartItemCommand.AppUserId);
 
-            cartItem.SubTotal = cartItem.Quantity * cartItem.UnitPrice;
+            var product = await _unit.ProductRepository.GetByIdAsync(cartItemCommand.ProductId)
+                ?? throw new NotFoundException("Product", cartItemCommand.ProductId);
+
+            var productDto = _mapper.Map<ProductDto>(product);
+            var offer = await _productService
+                .GetMaxOfferAsync(product.Id, product.Category.Id);
+            _productService.MapOfferWithProductDto(offer, productDto);
+
+            var finalPrice = productDto.FinalPrice; 
+
+            var cartItem = new CartItem
+            {
+                Quantity = cartItemCommand.Quantity,
+                UnitPrice = finalPrice,
+                SubTotal = cartItemCommand.Quantity * finalPrice,
+                CartId = cart.Id,
+                ProductId = product.Id,
+            };
 
             await _unit.CartItemRepository.AddAsync(cartItem);
-
-            var cart = await _unit.CartRepository.GetByIdAsync(cartItem.CartId) ??
-                throw new NotFoundException("Cart", cartItem.CartId);
 
             cart.TotalPrice += cartItem.SubTotal;
             _unit.CartRepository.Update(cart);
@@ -43,54 +63,78 @@ namespace Bustan.Infrastructure.Implementations.Services
             return cartItem.Id;
         }
 
-        public async Task UpdateCartItemAsync(UpdateCartItemCommand cartItemCommand)
+        public async Task UpdateCartItemAsync(UpdateCartItemCommand command)
         {
+            var cart = await _unit.CartRepository
+                .FindAsync(c => c.AppUserId == command.AppUserId, ["CartItems"])
+                ?? throw new NotFoundException("Cart of User", command.AppUserId);
+
             var cartItem = await _unit.CartItemRepository
-                .GetByIdAsync(cartItemCommand.Id) ??
-                throw new NotFoundException("CartItem", cartItemCommand.Id);
+                .FindAsync(ci =>
+                    ci.CartId == cart.Id &&
+                    ci.ProductId == command.ItemId)
+                ?? throw new NotFoundException("CartItem", command.ItemId);
 
-            _mapper.Map(cartItemCommand, cartItem);
-
-            if(cartItem.Quantity <= 0)
+            if (command.Quantity <= 0)
             {
+                cart.TotalPrice -= cartItem.SubTotal;
+
                 _unit.CartItemRepository.Delete(cartItem);
-
-                var cart = await _unit.CartRepository.GetByIdAsync(cartItem.CartId) ??
-                    throw new NotFoundException("Cart", cartItem.CartId);
-
-                cart.TotalPrice -= cartItem.SubTotal;
                 _unit.CartRepository.Update(cart);
-            }
-            else
-            {
-                cartItem.SubTotal = cartItem.Quantity * cartItem.UnitPrice;
-                _unit.CartItemRepository.Update(cartItem);
 
-                var cart = await _unit.CartRepository.GetByIdAsync(cartItem.CartId) ??
-                    throw new NotFoundException("Cart", cartItem.CartId);
-
-                cart.TotalPrice -= cartItem.SubTotal;
-                _unit.CartRepository.Update(cart);
+                await _unit.CompleteAsync();
+                return;
             }
+
+            var oldSubTotal = cartItem.SubTotal;
+
+            cartItem.Quantity = command.Quantity;
+
+            var newSubTotal = cartItem.Quantity * cartItem.UnitPrice;
+
+            cartItem.SubTotal = newSubTotal;
+
+            cart.TotalPrice = cart.TotalPrice - oldSubTotal + newSubTotal;
+
+            _unit.CartItemRepository.Update(cartItem);
+            _unit.CartRepository.Update(cart);
 
             await _unit.CompleteAsync();
         }
 
-        public async Task DeleteCartItemAsync(string id)
+
+        public async Task DeleteCartItemAsync(string appUserId, string itemId)
         {
+            var cart = await _unit.CartRepository
+                .FindAsync(c => c.AppUserId == appUserId, ["CartItems"])
+                ?? throw new NotFoundException("Cart of User", appUserId);
+
             var cartItem = await _unit.CartItemRepository
-                .GetByIdAsync(id) ??
-                throw new NotFoundException("CartItem", id);
+               .FindAsync(ci =>
+                   ci.CartId == cart.Id &&
+                   ci.ProductId == itemId)
+               ?? throw new NotFoundException("CartItem", itemId);
 
             _unit.CartItemRepository.Delete(cartItem);
-
-            var cart = await _unit.CartRepository.GetByIdAsync(cartItem.CartId) ??
-                    throw new NotFoundException("Cart", cartItem.CartId);
 
             cart.TotalPrice -= cartItem.SubTotal;
             _unit.CartRepository.Update(cart);
 
             await _unit.CompleteAsync();
+        }
+
+        public async Task<bool> CheckProductInCartItem(CheckProductInCartItemQuery query)
+        {
+            var cart = await _unit.CartRepository
+                 .FindAsync(c => c.AppUserId == query.AppUserId)
+                 ?? throw new NotFoundException("Cart of User", query.AppUserId);
+
+            var cartItem = await _unit.CartItemRepository
+               .FindAsync(ci =>
+                   ci.CartId == cart.Id &&
+                   ci.ProductId == query.ProductId);
+
+            return cartItem != null;
         }
     }
 }

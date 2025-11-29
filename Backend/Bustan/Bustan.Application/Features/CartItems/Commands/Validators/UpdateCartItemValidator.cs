@@ -15,10 +15,6 @@ namespace Bustan.Application.Features.CartItems.Commands.Validators
         {
             RuleFor(ci => ci.Quantity)
                 .GreaterThanOrEqualTo(0).WithMessage("Quantity must greater than 0");
-
-            RuleFor(ci => ci.UnitPrice)
-                .NotEmpty().WithMessage("UnitPrice is required")
-                .GreaterThanOrEqualTo(0).WithMessage("UnitPrice must positive");
         }
     }
 }

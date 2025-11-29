@@ -96,22 +96,22 @@ namespace Bustan.Infrastructure.Implementations.UnitOfWorks
         //            return reviewService ??= new ReviewService(_context);
         //        }
         //    }
-        //    private IWishlistService wishlistService;
-        //    public IWishlistService WishlistService
-        //    {
-        //        get
-        //        {
-        //            return wishlistService ??= new WishlistService(_context);
-        //        }
-        //    }
-        //    private IWishlistProductService wishlistProductService;
-        //    public IWishlistProductService WishlistProductService
-        //    {
-        //        get
-        //        {
-        //            return wishlistProductService ??= new WishlistProductService(_context);
-        //        }
-        //    }
+        private IWishListService wishListService;
+        public IWishListService WishListService
+        {
+            get
+            {
+                return wishListService ??= new WishListService(_unit, _mapper, ProductService);
+            }
+        }
+        private IWishListProductService wishListProductService;
+        public IWishListProductService WishListProductService
+        {
+            get
+            {
+                return wishListProductService ??= new WishListProductService(_unit, _mapper);
+            }
+        }
         private ICartService cartService;
         public ICartService CartService
         {
@@ -125,7 +125,7 @@ namespace Bustan.Infrastructure.Implementations.UnitOfWorks
         {
             get
             {
-                return cartItemService ??= new CartItemService(_unit, _mapper);
+                return cartItemService ??= new CartItemService(_unit, _mapper, ProductService);
             }
         }
 

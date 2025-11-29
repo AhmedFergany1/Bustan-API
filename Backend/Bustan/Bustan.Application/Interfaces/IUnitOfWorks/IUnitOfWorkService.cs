@@ -22,7 +22,7 @@ namespace Bustan.Application.Interfaces.IUnitOfWorks
         ISupplierService SupplierService { get; }
         //IProductImageService ProductImageService { get; }
         //IReviewService ReviewService { get; }
-        //IWishlistProductService WishlistProductService { get; }
-        //IWishlistService WishlistService { get; }
+        IWishListProductService WishListProductService { get; }
+        IWishListService WishListService { get; }
     }
 }

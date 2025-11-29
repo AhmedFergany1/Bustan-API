@@ -29,7 +29,6 @@ namespace Bustan.Application.Features.Products.Queries.Results
         public List<string> Images { get; set; } = new();
 
         public SupplierDto Supplier { get; set; }
-
         public CategoryDto Category { get; set; }
 
         public double? AverageRating { get; set; }
