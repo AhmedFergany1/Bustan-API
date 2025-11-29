@@ -1,6 +1,7 @@
 ﻿
 
 using Bustan.Application.Features.CartItems.Commands.Models;
+using Bustan.Application.Features.CartItems.Queries.Models;
 
 namespace Bustan.Application.Interfaces.IServices
 {
@@ -9,6 +10,7 @@ namespace Bustan.Application.Interfaces.IServices
         Task<bool> IsExistAsync(string id);
         Task<string> AddCartItemAsync(AddCartItemCommand cartItemCommand);
         Task UpdateCartItemAsync(UpdateCartItemCommand cartItemCommand);
-        Task DeleteCartItemAsync(string id);
+        Task DeleteCartItemAsync(string appUserId, string itemId);
+        Task<bool> CheckProductInCartItem(CheckProductInCartItemQuery query);
     }
 }

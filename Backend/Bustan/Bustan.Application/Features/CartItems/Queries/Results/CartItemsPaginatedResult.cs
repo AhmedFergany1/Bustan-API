@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Bustan.Application.Features.Carts.Queries.Results
+namespace Bustan.Application.Features.CartItems.Queries.Results
 {
     public class CartItemsPaginatedResult<T>
     {

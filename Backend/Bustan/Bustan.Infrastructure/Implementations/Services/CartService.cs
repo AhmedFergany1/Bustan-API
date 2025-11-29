@@ -1,17 +1,13 @@
 ﻿using AutoMapper;
 using AutoMapper.QueryableExtensions;
 using Bustan.Application.Common.Exceptions;
-using Bustan.Application.Common.Pagination;
 using Bustan.Application.Features.CartItems.Queries.Results;
 using Bustan.Application.Features.Carts.Queries.Models;
 using Bustan.Application.Features.Carts.Queries.Results;
-using Bustan.Application.Features.Products.Queries.Models;
-using Bustan.Application.Features.Products.Queries.Results;
 using Bustan.Application.Interfaces.IServices;
 using Bustan.Application.Interfaces.IUnitOfWorks;
 using Bustan.Domain.Entities;
 using Bustan.Infrastructure.Persistence.Extensions;
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 
 namespace Bustan.Infrastructure.Implementations.Services

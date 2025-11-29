@@ -6,11 +6,11 @@ using System.Security.Claims;
 
 namespace Bustan.API.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("api/cart")]
     [ApiController]
     public class CartController : AppControllerBase
     {
-        [HttpGet]
+        [HttpGet("paginated")]
         public async Task<IActionResult> Get([FromQuery]GetCartItemsPaginatedByUserId command)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
