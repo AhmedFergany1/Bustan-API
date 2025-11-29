@@ -15,7 +15,7 @@ namespace Bustan.Application.Interfaces.IUnitOfWorks
         ICategoryService CategoryService { get; }
         ICartService CartService { get; }
         ICartItemService CartItemService { get; }
-        //IOfferService OfferService { get; }
+        IOfferService OfferService { get; }
         //IOfferProductService OfferProductService { get; }
         //IOrderService OrderService { get; }
         //IOrderItemService OrderItemService { get; }

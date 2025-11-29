@@ -48,14 +48,14 @@ namespace Bustan.Infrastructure.Implementations.UnitOfWorks
                 return appUserService ??= new AppUserService(_unit, _mapper);
             }
         }
-        //    private IOfferService offerService;
-        //    public IOfferService OfferService
-        //    {
-        //        get
-        //        {
-        //            return offerService ??= new OfferService(_context);
-        //        }
-        //    }
+        private IOfferService offerService;
+        public IOfferService OfferService
+        {
+            get
+            {
+                return offerService ??= new OfferService(_unit, _mapper);
+            }
+        }
         //    private IOfferProductService offerProductService;
         //    public IOfferProductService OfferProductService
         //    {
