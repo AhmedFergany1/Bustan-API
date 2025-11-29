@@ -48,5 +48,16 @@ namespace Bustan.Infrastructure.Implementations.Repositories
                 .AsNoTracking().AsQueryable();
         }
 
+        public async Task<List<Product>> GetByIdsAsync(IEnumerable<string> ids)
+        {
+            if (ids == null || !ids.Any())
+                return new List<Product>();
+
+            return await _context.Products
+                .AsNoTracking()
+                .Where(p => ids.Contains(p.Id))
+                .ToListAsync();
+        }
+
     }
 }
