@@ -18,6 +18,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="Features\OfferProducts\Commands\Validators\" />
+    <Folder Include="Features\OfferProducts\Queries\Models\" />
+    <Folder Include="Features\OfferProducts\Queries\Handlers\" />
     <Folder Include="Mappings\WishListProducts\Commands\" />
     <Folder Include="Mappings\WishListProducts\Queries\" />
   </ItemGroup>

@@ -1,4 +1,5 @@
 ﻿using Bustan.API.Controllers.Base;
+using Bustan.Application.Features.OfferProducts.Commands.Models;
 using Bustan.Application.Features.Offers.Commands.Models;
 using Bustan.Application.Features.Offers.Queries.Models;
 using Microsoft.AspNetCore.Mvc;
@@ -69,6 +70,24 @@ namespace Bustan.API.Controllers
         public async Task<IActionResult> Delete([FromRoute] string id)
         {
             var result = await Mediator.Send(new DeleteOfferCommand(id));
+            return NewResult(result);
+        }
+
+        [HttpPost("{offerId}/products")]
+        public async Task<IActionResult> AddProducts([FromRoute] string offerId,
+            [FromBody] AddProductsToOfferCommand command)
+        {
+            command.OfferId = offerId;
+
+            var result = await Mediator.Send(command);
+            return NewResult(result);
+        }
+
+        [HttpDelete("{offerId}/products/{productId}")]
+        public async Task<IActionResult> DeleteProduct([FromRoute] string offerId,
+            [FromRoute] string productId)
+        {
+            var result = await Mediator.Send(new DeleteProductFromOfferCommand(offerId, productId));
             return NewResult(result);
         }
     }

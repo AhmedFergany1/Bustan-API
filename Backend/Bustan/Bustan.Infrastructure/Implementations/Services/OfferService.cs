@@ -96,6 +96,8 @@ namespace Bustan.Infrastructure.Implementations.Services
             {
                 ("title", "asc") => queryableOffers.OrderBy(o => o.Title),
                 ("title", "desc") => queryableOffers.OrderByDescending(o => o.Title),
+                ("discount", "asc") => queryableOffers.OrderBy(o => o.Discount),
+                ("discount", "desc") => queryableOffers.OrderByDescending(o => o.Discount),
                 ("startdate", "asc") => queryableOffers.OrderBy(o => o.StartDate),
                 ("startdate", "desc") => queryableOffers.OrderByDescending(o => o.StartDate),
                 ("enddate", "asc") => queryableOffers.OrderBy(o => o.EndDate),

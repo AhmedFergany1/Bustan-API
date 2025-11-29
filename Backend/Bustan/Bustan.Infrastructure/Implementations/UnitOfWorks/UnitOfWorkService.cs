@@ -56,14 +56,14 @@ namespace Bustan.Infrastructure.Implementations.UnitOfWorks
                 return offerService ??= new OfferService(_unit, _mapper);
             }
         }
-        //    private IOfferProductService offerProductService;
-        //    public IOfferProductService OfferProductService
-        //    {
-        //        get
-        //        {
-        //            return offerProductService ??= new OfferProductService(_context);
-        //        }
-        //    }
+        private IOfferProductService offerProductService;
+        public IOfferProductService OfferProductService
+        {
+            get
+            {
+                return offerProductService ??= new OfferProductService(_unit, _mapper);
+            }
+        }
         //    private IOrderService orderService;
         //    public IOrderService OrderService
         //    {
