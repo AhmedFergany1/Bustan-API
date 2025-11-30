@@ -1,5 +1,4 @@
 ﻿using AutoMapper;
-using Bustan.Application.Common.Bases;
 using Bustan.Application.Common.Exceptions;
 using Bustan.Application.Features.OfferProducts.Commands.Models;
 using Bustan.Application.Interfaces.IServices;
@@ -34,13 +33,13 @@ namespace Bustan.Infrastructure.Implementations.Services
                 throw new NotFoundException("Offer", request.OfferId);
 
             if (offer.Type != OfferType.OnlyProduct)
-                throw new Exception("This offer type does not accept manual product assignment");
+                throw new ValidationException("This offer type does not accept manual product assignment");
 
             var products = await _unit.ProductRepository
                 .GetByIdsAsync(request.ProductIds);
 
             if (products.Count != request.ProductIds.Count)
-                throw new Exception("Some products do not exist");
+                throw new ValidationException("Some products do not exist");
 
             // 4) Prevent duplicates
             var existingIds = offer.OfferProducts
@@ -52,7 +51,7 @@ namespace Bustan.Infrastructure.Implementations.Services
                 .ToList();
 
             if (newProducts.Count == 0)
-                throw new Exception("All products already assigned to this offer");
+                throw new ValidationException("All products already assigned to this offer");
 
 
             foreach (var p in newProducts)
@@ -76,7 +75,7 @@ namespace Bustan.Infrastructure.Implementations.Services
                 ?? throw new NotFoundException("Offer", request.OfferId);
 
             if (offer.Type != OfferType.OnlyProduct)
-                throw new Exception("Product can not removed from this offer type");
+                throw new ValidationException("Product can not removed from this offer type");
 
             var productInOffer = offer.OfferProducts.FirstOrDefault(op => op.ProductId == request.ProductId)
                 ?? throw new NotFoundException("OfferProduct", request.ProductId);

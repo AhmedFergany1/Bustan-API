@@ -1,4 +1,5 @@
 ﻿using Bustan.Application.Features.Categories.Queries.Results;
+using Bustan.Application.Features.ProductImages.Queries.Results;
 using Bustan.Application.Features.Suppliers.Queries.Results;
 
 namespace Bustan.Application.Features.Products.Queries.Results
@@ -26,7 +27,7 @@ namespace Bustan.Application.Features.Products.Queries.Results
         public string OfferSource { get; set; } // Product / Category / Global / None
         public DateTime? OfferEndDate { get; set; }
 
-        public List<string> Images { get; set; } = new();
+        public List<ProductImageDto> Images { get; set; } = new();
 
         public SupplierDto Supplier { get; set; }
         public CategoryDto Category { get; set; }

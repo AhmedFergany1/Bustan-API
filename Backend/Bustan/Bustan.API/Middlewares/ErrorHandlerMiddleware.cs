@@ -39,7 +39,7 @@ namespace Bustan.API.Middlewares
                         break;
 
                     case ValidationException e:
-                        responseModel.Message = "Validation Failed";
+                        responseModel.Message = e.Message ?? "Validation Failed";
                         responseModel.Errors = e.Errors.ToErrorDictionary();
                         responseModel.StatusCode = HttpStatusCode.UnprocessableEntity;
                         response.StatusCode = (int)HttpStatusCode.UnprocessableEntity;
@@ -49,6 +49,12 @@ namespace Bustan.API.Middlewares
                         responseModel.Message = e.Message;
                         responseModel.StatusCode = HttpStatusCode.NotFound;
                         response.StatusCode = (int)HttpStatusCode.NotFound;
+                        break;
+
+                    case ForbiddenException e:
+                        responseModel.Message = e.Message;
+                        responseModel.StatusCode = HttpStatusCode.Forbidden;
+                        response.StatusCode = (int)HttpStatusCode.Forbidden;
                         break;
 
                     case DbUpdateException e when (e.InnerException?.Message.Contains("FK") == true):

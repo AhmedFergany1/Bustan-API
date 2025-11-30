@@ -20,7 +20,7 @@ namespace Bustan.Application.Interfaces.IUnitOfWorks
         //IOrderService OrderService { get; }
         //IOrderItemService OrderItemService { get; }
         ISupplierService SupplierService { get; }
-        //IProductImageService ProductImageService { get; }
+        IProductImageService ProductImageService { get; }
         //IReviewService ReviewService { get; }
         IWishListProductService WishListProductService { get; }
         IWishListService WishListService { get; }

@@ -1,7 +1,10 @@
 
 using Bustan.API.Middlewares;
 using Bustan.Application;
+using Bustan.Application.Interfaces.IServices;
 using Bustan.Infrastructure;
+using Bustan.Infrastructure.Implementations.Services;
+using Microsoft.Extensions.FileProviders;
 using System.Reflection;
 
 namespace Bustan.API
@@ -21,6 +24,8 @@ namespace Bustan.API
                 .AddApplication()
                 .AddInfrastructure(builder.Configuration);
 
+            builder.Services.AddScoped<IProductImageService, ProductImageService>();
+
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
@@ -29,6 +34,9 @@ namespace Bustan.API
                 app.MapOpenApi();
                 app.UseSwaggerUI(op => op.SwaggerEndpoint("/openapi/v1.json", "v1"));
             }
+
+            app.UseStaticFiles();
+
 
             app.UseMiddleware<ErrorHandlerMiddleware>();
 

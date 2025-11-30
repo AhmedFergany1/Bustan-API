@@ -12,9 +12,6 @@ namespace Bustan.Application.Mappings.Products
                     dest => dest.OriginalPrice,
                     opt => opt.MapFrom(src => src.SellingPrice))
                 .ForMember(
-                    dest => dest.Images,
-                    opt => opt.MapFrom(src => src.Images.Select(img => img.ImageUrl).ToList()))
-                .ForMember(
                     dest => dest.AverageRating,
                     opt => opt.MapFrom(src => src.Reviews.Any() ? src.Reviews.Average(r => r.Rating) : null))
                 .ForMember(

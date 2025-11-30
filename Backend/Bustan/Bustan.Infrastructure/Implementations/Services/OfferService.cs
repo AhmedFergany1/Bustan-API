@@ -1,17 +1,14 @@
 ﻿using AutoMapper;
 using AutoMapper.QueryableExtensions;
-using Azure.Core;
 using Bustan.Application.Common.Exceptions;
 using Bustan.Application.Common.Pagination;
 using Bustan.Application.Features.Offers.Commands.Models;
 using Bustan.Application.Features.Offers.Queries.Models;
 using Bustan.Application.Features.Offers.Queries.Results;
-using Bustan.Application.Features.Suppliers.Queries.Results;
 using Bustan.Application.Interfaces.IServices;
 using Bustan.Application.Interfaces.IUnitOfWorks;
 using Bustan.Domain.Entities;
 using Bustan.Infrastructure.Persistence.Extensions;
-using MediatR;
 
 namespace Bustan.Infrastructure.Implementations.Services
 {

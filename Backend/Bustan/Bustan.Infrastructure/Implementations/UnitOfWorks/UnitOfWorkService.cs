@@ -24,14 +24,14 @@ namespace Bustan.Infrastructure.Implementations.UnitOfWorks
                 return productService ??= new ProductService(_unit, _mapper);
             }
         }
-        //    private IProductImageService productImageService;
-        //    public IProductImageService ProductImageService
-        //    {
-        //        get
-        //        {
-        //            return productImageService ??= new ProductImageService(_context);
-        //        }
-        //    }
+        private IProductImageService productImageService;
+        public IProductImageService ProductImageService
+        {
+            get
+            {
+                return productImageService ??= new ProductImageService(_unit, _mapper);
+            }
+        }
         private ICategoryService categoryService;
         public ICategoryService CategoryService
         {
