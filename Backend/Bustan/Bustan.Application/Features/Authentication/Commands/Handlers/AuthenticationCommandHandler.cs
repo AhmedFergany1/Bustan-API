@@ -1,6 +1,5 @@
 ﻿using Bustan.Application.Common.Bases;
 using Bustan.Application.Features.Authentication.Commands.Models;
-using Bustan.Application.Interfaces.IUnitOfWorks;
 using Bustan.Domain.Entities;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
@@ -9,22 +8,31 @@ using IAuthenticationService = Bustan.Application.Interfaces.IServices.IAuthenti
 namespace Bustan.Application.Features.Authentication.Commands.Handlers
 {
     public class AuthenticationCommandHandler : ResponseHandler,
+        IRequestHandler<RegisterAppUserCommand, Response<string>>,
         IRequestHandler<SignInCommand, Response<string>>
     {
-        private readonly IUnitOfWorkService _unit;
         private readonly UserManager<AppUser> _userManager;
         private readonly SignInManager<AppUser> _signInManager;
         private readonly IAuthenticationService _authenticationService;
 
         public AuthenticationCommandHandler(
-            IUnitOfWorkService unit,
-            UserManager<AppUser> userManager, SignInManager<AppUser> signInManager,
+            UserManager<AppUser> userManager,
+            SignInManager<AppUser> signInManager,
             IAuthenticationService authenticationService)
         {
-            _unit = unit;
             _userManager = userManager;
             _signInManager = signInManager;
             _authenticationService = authenticationService;
+        }
+        public async Task<Response<string>> Handle(RegisterAppUserCommand request, CancellationToken cancellationToken)
+        {
+            var result = await _authenticationService
+                .RegisterUserAsync(request);
+
+            if (result == null)
+                return BadRequest<string>("Registration failed. Please try again.");
+
+            return Created(result, "Registration successful. Please confirm your email.");
         }
         public async Task<Response<string>> Handle(SignInCommand request, CancellationToken cancellationToken)
         {

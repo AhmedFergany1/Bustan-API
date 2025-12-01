@@ -2,14 +2,12 @@
 using Bustan.Application.Features.ProductImages.Commands.Models;
 using Bustan.Application.Interfaces.IServices;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using System.Security.Claims;
 using System.Text;
 
 namespace Bustan.API.Controllers
 {
-    [Route("api/products")]
+    [Route("api/v1/products")]
     [ApiController]
     [Authorize(Roles = "Admin")]
     public class ProductImagesController : AppControllerBase
@@ -32,7 +30,7 @@ namespace Bustan.API.Controllers
         }
 
         [HttpDelete("{productId}/images/{imageId}")]
-        public async Task<IActionResult> Delete(
+        public async Task<IActionResult> DeleteImage(
             [FromRoute]string productId, [FromRoute]string imageId)
         {
             var result = await Mediator.Send(
@@ -42,8 +40,9 @@ namespace Bustan.API.Controllers
         }
 
         [HttpPatch("{productId}/images/{imageId}")]
-        public async Task<IActionResult> Delete(
-            [FromRoute]string productId, [FromRoute]string imageId, [FromBody]UpdatePrimeProductImageCommand command)
+        public async Task<IActionResult> UpdateImagePrime(
+            [FromRoute]string productId, [FromRoute]string imageId,
+            [FromBody]UpdatePrimeProductImageCommand command)
         {
             command.ProductId = productId;
             command.ImageId = imageId;

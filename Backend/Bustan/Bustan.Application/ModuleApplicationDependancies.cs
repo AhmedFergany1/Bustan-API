@@ -1,6 +1,6 @@
 ﻿using Bustan.Application.Behaviors;
-using Bustan.Application.Interfaces.IServices;
 using Bustan.Application.Mappings.AppUsers;
+using Bustan.Application.Mappings.Authentication;
 using Bustan.Application.Mappings.CartItems;
 using Bustan.Application.Mappings.Carts;
 using Bustan.Application.Mappings.Categories;
@@ -11,10 +11,8 @@ using Bustan.Application.Mappings.Products;
 using Bustan.Application.Mappings.Suppliers;
 using Bustan.Application.Mappings.WishListProducts;
 using Bustan.Application.Mappings.WishLists;
-using Bustan.Domain.Helpers;
 using FluentValidation;
 using MediatR;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using System.Reflection;
 
@@ -37,6 +35,7 @@ namespace Bustan.Application
                 op.AddProfile<OfferProfile>();
                 op.AddProfile<OfferProductProfile>();
                 op.AddProfile<ProductImageProfile>();
+                op.AddProfile<AuthenticationProfile>();
             });
 
             //Configuration Of Mediator

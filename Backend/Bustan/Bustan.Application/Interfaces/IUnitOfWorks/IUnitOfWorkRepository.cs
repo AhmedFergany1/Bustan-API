@@ -1,4 +1,5 @@
 ﻿using Bustan.Application.Interfaces.IRepositories;
+using Microsoft.EntityFrameworkCore.Storage;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -23,6 +24,7 @@ namespace Bustan.Application.Interfaces.IUnitOfWorks
         IReviewRepository ReviewRepository { get; }
         IWishlistProductRepository WishlistProductRepository { get; }
         IWishlistRepository WishlistRepository { get; }
+        Task<IDbContextTransaction> BeginTransactionAsync();
         Task<int> CompleteAsync();
     }
 }

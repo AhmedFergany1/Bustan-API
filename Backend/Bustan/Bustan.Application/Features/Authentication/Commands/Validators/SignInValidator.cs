@@ -7,7 +7,7 @@ namespace Bustan.Application.Features.Authentication.Commands.Validators
     {
         public SignInValidator()
         {
-            
+            ApplyValidationRules();
         }
 
         public void ApplyValidationRules()

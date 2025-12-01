@@ -5,6 +5,9 @@ using Bustan.Infrastructure.Contexts;
 using Bustan.Infrastructure.Implementations.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Infrastructure;
+using Microsoft.AspNetCore.Mvc.Routing;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
@@ -12,7 +15,7 @@ using System.Text;
 
 namespace Bustan.Infrastructure
 {
-    public static class RegisterationService
+    public static class RegisterationServiceDependancies
     {
         public static IServiceCollection AddRegisterationService(this IServiceCollection services, IConfiguration configuration)
         {
@@ -28,7 +31,7 @@ namespace Bustan.Infrastructure
                     "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKL" +
                     "MNOPQRSTUVWXYZ0123456789-._@+#*";
 
-                //options.SignIn.RequireConfirmedEmail = true;
+                options.SignIn.RequireConfirmedEmail = true;
             })
             .AddRoles<IdentityRole>()
             .AddEntityFrameworkStores<BustanDbContext>()
@@ -40,7 +43,29 @@ namespace Bustan.Infrastructure
             configuration.GetSection(nameof(jwtSettings)).Bind(jwtSettings);
             services.AddSingleton(jwtSettings);
 
-            services.AddTransient<IAuthenticationService, AuthenticationService>();
+            // Email Service 
+            services.Configure<EmailSettings>(configuration.GetSection("EmailSettings"));
+            services.AddScoped<IEmailService, EmailService>();
+
+            services.AddScoped<IAuthenticationService, AuthenticationService>();
+
+
+            // HttpContextAccessor
+            services.AddHttpContextAccessor();
+
+            // IUrlHelper
+            services.AddSingleton<IActionContextAccessor, ActionContextAccessor>();
+            services.AddScoped<IUrlHelper>(serviceProvider =>
+            {
+                var actionContext = serviceProvider
+                    .GetRequiredService<IActionContextAccessor>()
+                    .ActionContext;
+
+                var urlHelperFactory = serviceProvider
+                    .GetRequiredService<IUrlHelperFactory>();
+
+                return urlHelperFactory.GetUrlHelper(actionContext);
+            });
 
 
             services.AddAuthentication(x =>
@@ -65,9 +90,7 @@ namespace Bustan.Infrastructure
                };
            });
 
-
-
-            return services;
+           return services;
         }
     }
 }
