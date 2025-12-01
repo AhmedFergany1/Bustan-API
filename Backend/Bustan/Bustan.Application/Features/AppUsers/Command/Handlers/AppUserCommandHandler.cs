@@ -34,6 +34,8 @@ namespace Bustan.Application.Features.AppUsers.Command.Handlers
 
             result.ThrowIfFailed();
 
+            await _userManager.AddToRoleAsync(appUser, "User");
+
             await _unit.AppUserService.PostRegister(appUser);
 
             return Success(appUser.Id, "User created successfully");

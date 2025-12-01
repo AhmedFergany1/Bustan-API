@@ -2,6 +2,7 @@
 using Bustan.Application.Features.OfferProducts.Commands.Models;
 using Bustan.Application.Features.Offers.Commands.Models;
 using Bustan.Application.Features.Offers.Queries.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Bustan.API.Controllers
@@ -41,6 +42,7 @@ namespace Bustan.API.Controllers
             return NewResult(result);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<IActionResult> Post([FromBody] AddOfferCommand command)
         {
@@ -48,6 +50,7 @@ namespace Bustan.API.Controllers
             return NewResult(result);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPut("{id}")]
         public async Task<IActionResult> Put([FromRoute] string id, [FromBody] UpdateOfferCommand command)
         {
@@ -57,6 +60,7 @@ namespace Bustan.API.Controllers
             return NewResult(result);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPatch("{id}/extend")]
         public async Task<IActionResult> Patch([FromRoute] string id, [FromBody] ExtendOfferEndDateCommand command)
         {
@@ -66,6 +70,7 @@ namespace Bustan.API.Controllers
             return NewResult(result);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete([FromRoute] string id)
         {
@@ -73,6 +78,7 @@ namespace Bustan.API.Controllers
             return NewResult(result);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost("{offerId}/products")]
         public async Task<IActionResult> AddProducts([FromRoute] string offerId,
             [FromBody] AddProductsToOfferCommand command)
@@ -83,6 +89,7 @@ namespace Bustan.API.Controllers
             return NewResult(result);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpDelete("{offerId}/products/{productId}")]
         public async Task<IActionResult> DeleteProduct([FromRoute] string offerId,
             [FromRoute] string productId)

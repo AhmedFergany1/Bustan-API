@@ -1,7 +1,7 @@
 ﻿using Bustan.API.Controllers.Base;
 using Bustan.Application.Features.CartItems.Commands.Models;
 using Bustan.Application.Features.CartItems.Queries.Models;
-using Bustan.Application.Features.WishListProducts.Queries.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 
@@ -9,6 +9,7 @@ namespace Bustan.API.Controllers
 {
     [Route("api/cart")]
     [ApiController]
+    [Authorize]
     public class CartItemsController : AppControllerBase
     {
         [HttpGet("items/{productId}/exists")]
