@@ -10,7 +10,6 @@ using Microsoft.AspNetCore.Identity;
 namespace Bustan.Application.Features.AppUsers.Command.Handlers
 {
     public class AppUserCommandHandler : ResponseHandler,
-        IRequestHandler<AddAppUserCommand, Response<string>>,
         IRequestHandler<UpdateAppUserCommand, Response<string>>,
         IRequestHandler<DeleteAppUserCommand, Response<string>>,
         IRequestHandler<BlockAndUnBlockAppUserByIdCommand, Response<string>>
@@ -26,20 +25,16 @@ namespace Bustan.Application.Features.AppUsers.Command.Handlers
             _mapper = mapper;
             _userManager = userManager;
         }
-        public async Task<Response<string>> Handle(AddAppUserCommand request, CancellationToken cancellationToken)
-        {
-            var appUser = _mapper.Map<AppUser>(request);
+        //public async Task<Response<string>> Handle(AddAppUserCommand request, CancellationToken cancellationToken)
+        //{
+        //    var result = await _unit.AppUserService
+        //        .RegisterUserAsync(request);
 
-            var result = await _userManager.CreateAsync(appUser, request.Password);
+        //    if (result == "Success")
+        //        return Created("Registration successful. Please confirm your email.");
 
-            result.ThrowIfFailed();
-
-            await _userManager.AddToRoleAsync(appUser, "User");
-
-            await _unit.AppUserService.PostRegister(appUser);
-
-            return Success(appUser.Id, "User created successfully");
-        }
+        //    return BadRequest<string>("Registration failed. Please try again.");
+        //}
 
         public async Task<Response<string>> Handle(UpdateAppUserCommand request, CancellationToken cancellationToken)
         {

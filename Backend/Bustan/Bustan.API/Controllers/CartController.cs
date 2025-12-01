@@ -7,13 +7,13 @@ using System.Security.Claims;
 
 namespace Bustan.API.Controllers
 {
-    [Route("api/cart")]
+    [Route("api/v1/cart")]
     [ApiController]
     [Authorize]
     public class CartController : AppControllerBase
     {
         [HttpGet("paginated")]
-        public async Task<IActionResult> Get([FromQuery]GetCartItemsPaginatedByUserId command)
+        public async Task<IActionResult> GetCartItems([FromQuery]GetCartItemsPaginatedByUserId command)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             command.UserId = userId;
@@ -23,7 +23,7 @@ namespace Bustan.API.Controllers
         }
 
         [HttpGet("clear")]
-        public async Task<IActionResult> Clear()
+        public async Task<IActionResult> ClearCart()
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 

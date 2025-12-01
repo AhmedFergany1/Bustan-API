@@ -6,34 +6,34 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Bustan.API.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("api/v1/suppliers")]
     [ApiController]
     [Authorize(Roles = "Admin")]
     public class SuppliersController : AppControllerBase
     {
         [HttpGet("{id}")]
-        public async Task<IActionResult> Get([FromRoute] string id)
+        public async Task<IActionResult> GetSupplierById([FromRoute] string id)
         {
             var result = await Mediator.Send(new GetSupplierByIdQuery(id));
             return NewResult(result);
         }
 
         [HttpGet("paginated")]
-        public async Task<IActionResult> GetPaginated([FromQuery] GetSupplierListPaginatedQuery request)
+        public async Task<IActionResult> GetAllSuppliersPaginated([FromQuery] GetSupplierListPaginatedQuery request)
         {
             var result = await Mediator.Send(request);
             return Ok(result);
         }
 
         [HttpPost]
-        public async Task<IActionResult> Post([FromBody] AddSupplierCommand supplierCommand)
+        public async Task<IActionResult> AddSupplier([FromBody] AddSupplierCommand supplierCommand)
         {
             var result = await Mediator.Send(supplierCommand);
             return NewResult(result);
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> Put([FromRoute] string id, [FromBody] UpdateSupplierCommand supplierCommand)
+        public async Task<IActionResult> UpdateSupplier([FromRoute] string id, [FromBody] UpdateSupplierCommand supplierCommand)
         {
             supplierCommand.Id = id;
             var result = await Mediator.Send(supplierCommand);
@@ -41,7 +41,7 @@ namespace Bustan.API.Controllers
         }
 
         [HttpDelete("{id}")]
-        public async Task<IActionResult> Delete([FromRoute] string id)
+        public async Task<IActionResult> DeleteSupplier([FromRoute] string id)
         {
             var result = await Mediator.Send(new DeleteSupplierCommand(id));
             return NewResult(result);

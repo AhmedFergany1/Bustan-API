@@ -1,6 +1,16 @@
-﻿using Bustan.Application.Interfaces.IServices;
+﻿using AutoMapper;
+using Bustan.Application.Common.Exceptions;
+using Bustan.Application.Common.Extensions;
+using Bustan.Application.Features.Authentication.Commands.Models;
+using Bustan.Application.Features.Authentication.Queries.Models;
+using Bustan.Application.Interfaces.IServices;
+using Bustan.Application.Interfaces.IUnitOfWorks;
 using Bustan.Domain.Entities;
 using Bustan.Domain.Helpers;
+using FluentValidation;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
@@ -10,11 +20,125 @@ namespace Bustan.Infrastructure.Implementations.Services
 {
     public class AuthenticationService : IAuthenticationService
     {
+        private readonly IUnitOfWorkRepository _unit;
+        private readonly IMapper _mapper;
+        private readonly UserManager<AppUser> _userManager;
+        private readonly IEmailService _emailService;
+        private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly IUrlHelper _urlHelper;
         private readonly JwtSettings _jwtSettings;
 
-        public AuthenticationService(JwtSettings jwtSettings)
+        public AuthenticationService(IUnitOfWorkRepository unit,
+            IMapper mapper,
+            UserManager<AppUser> userManager,
+            IHttpContextAccessor httpContextAccessor,
+            IEmailService emailService,
+            IUrlHelper urlHelper,
+            JwtSettings jwtSettings)
         {
+            _unit = unit;
+            _mapper = mapper;
+            _userManager = userManager;
+            _httpContextAccessor = httpContextAccessor;
+            _emailService = emailService;
+            _urlHelper = urlHelper;
             _jwtSettings = jwtSettings;
+        }
+
+        public async Task<string?> RegisterUserAsync(RegisterAppUserCommand command)
+        {
+            var appUser = _mapper.Map<AppUser>(command);
+
+            using var trans = await _unit.BeginTransactionAsync();
+
+            try
+            {
+                var createResult = await _userManager.CreateAsync(appUser, command.Password);
+                createResult.ThrowIfFailed();
+
+                var roleResult = await _userManager.AddToRoleAsync(appUser, "User");
+                roleResult.ThrowIfFailed();
+
+                await PostRegister(appUser);
+
+                var code = await _userManager
+                    .GenerateEmailConfirmationTokenAsync(appUser);
+                var confirmUrl = GetConfirmReturnUrl(appUser.Id, code);
+
+                // queue email sending (simulate background queue)
+                _ = Task.Run(async () =>
+                {
+                    var body = $@"Hi {appUser.FName},<br/><br/>
+                          Please confirm your email by clicking 
+                          <a href=""{confirmUrl}"">this link</a>.";
+
+                    await _emailService
+                    .SendEmailAsync(appUser.Email, "Confirm Your Email", body);
+                });
+
+                await trans.CommitAsync();
+
+                return appUser.Id;
+                //return response.Success("Registration successful. Please confirm your email.");
+            }
+            catch (ValidationException)
+            {
+                throw;
+            }
+            catch
+            {
+                await trans.RollbackAsync();
+
+                return null;
+                //Console.WriteLine("RegisterUser Error: " + ex.Message);
+                //return response.BadRequest<string>("Registration failed. Please try again.");
+            }
+        }
+
+        private async Task PostRegister(AppUser appUser)
+        {
+            var cart = new Cart
+            {
+                AppUserId = appUser.Id,
+                TotalPrice = 0,
+            };
+
+            var wishList = new Wishlist
+            {
+                AppUserId = appUser.Id,
+            };
+
+            await _unit.CartRepository.AddAsync(cart);
+            await _unit.WishlistRepository.AddAsync(wishList);
+            await _unit.CompleteAsync();
+        }
+
+        private string GetConfirmReturnUrl(string userId, string code)
+        {
+            var request = _httpContextAccessor.HttpContext.Request;
+
+            // Generates: /api/auth/confirm-email?userId=...&code=...
+            var action = _urlHelper.Action(
+                "ConfirmEmail",
+                "Authentication",
+                new { userId, code }
+            );
+
+            return $"{request.Scheme}://{request.Host}{action}";
+        }
+
+        public async Task<string> ConfirmEmailAsync(ConfirmEmailQuery query)
+        {
+            var user = await _userManager.FindByIdAsync(query.UserId) ??
+                throw new NotFoundException("User", query.UserId);
+
+            var result = await _userManager
+                .ConfirmEmailAsync(user, query.Code);
+
+            if (!result.Succeeded)
+                return "Failed";
+
+            return "Success";
         }
         public string GetJWTTokenAsync(AppUser appUser, IList<string>? roles)
         {

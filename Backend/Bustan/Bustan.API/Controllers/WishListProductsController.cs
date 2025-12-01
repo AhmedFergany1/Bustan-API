@@ -9,13 +9,13 @@ using System.Security.Claims;
 
 namespace Bustan.API.Controllers
 {
-    [Route("api/wishlist")]
+    [Route("api/v1/wishlist")]
     [ApiController]
     [Authorize]
     public class WishListProductsController : AppControllerBase
     {
         [HttpGet("products/paginated")]
-        public async Task<IActionResult> Get([FromQuery] GetWishListProductsPaginatedByUserIdQuery command)
+        public async Task<IActionResult> GetAllWishListProducts([FromQuery] GetWishListProductsPaginatedByUserIdQuery command)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             command.AppUserId = userId;
@@ -25,7 +25,7 @@ namespace Bustan.API.Controllers
         }
 
         [HttpGet("products/clear")]
-        public async Task<IActionResult> Clear()
+        public async Task<IActionResult> ClearWishListProducts()
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
@@ -34,7 +34,7 @@ namespace Bustan.API.Controllers
         }
 
         [HttpGet("products/{productId}/exists")]
-        public async Task<IActionResult> Exists([FromRoute] string productId)
+        public async Task<IActionResult> IsProductExistsInWishList([FromRoute] string productId)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
@@ -43,7 +43,7 @@ namespace Bustan.API.Controllers
         }
 
         [HttpPost("products")]
-        public async Task<IActionResult> Post([FromBody] AddWishListProductCommand command)
+        public async Task<IActionResult> AddProductToWishList([FromBody] AddWishListProductCommand command)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             command.AppUserId = userId;
@@ -53,7 +53,7 @@ namespace Bustan.API.Controllers
         }
 
         [HttpDelete("products/{ProductId}")]
-        public async Task<IActionResult> Delete([FromRoute] string productId)
+        public async Task<IActionResult> DeleteProductFromWishList([FromRoute] string productId)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
