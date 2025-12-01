@@ -1,14 +1,25 @@
 ﻿using Bustan.API.Controllers.Base;
 using Bustan.Application.Features.AppUsers.Command.Models;
 using Bustan.Application.Features.AppUsers.Queries.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Bustan.API.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("api/users")]
     [ApiController]
+    [Authorize(Roles = "Admin")]
     public class AppUsersController : AppControllerBase
     {
+
+        [HttpPut("{id}")]
+        [Authorize(Roles = "User")]
+        public async Task<IActionResult> Put([FromRoute] string id, [FromBody] UpdateAppUserCommand appUserCommand)
+        {
+            appUserCommand.Id = id;
+            var result = await Mediator.Send(appUserCommand);
+            return NewResult(result);
+        }
 
         [HttpGet("{id}")]
         public async Task<IActionResult> GetById([FromRoute] string id)
@@ -39,21 +50,6 @@ namespace Bustan.API.Controllers
             query.IsBlocked = true;
             var result = await Mediator.Send(query);
             return Ok(result);
-        }
-
-        [HttpPost]
-        public async Task<IActionResult> Post([FromBody] AddAppUserCommand appUserCommand)
-        {
-            var result = await Mediator.Send(appUserCommand);
-            return NewResult(result);
-        }
-
-        [HttpPut("{id}")]
-        public async Task<IActionResult> Put([FromRoute] string id, [FromBody] UpdateAppUserCommand appUserCommand)
-        {
-            appUserCommand.Id = id;
-            var result = await Mediator.Send(appUserCommand);
-            return NewResult(result);
         }
 
         [HttpDelete("{id}")]

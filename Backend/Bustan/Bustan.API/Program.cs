@@ -22,7 +22,8 @@ namespace Bustan.API
 
             builder.Services
                 .AddApplication()
-                .AddInfrastructure(builder.Configuration);
+                .AddInfrastructure(builder.Configuration)
+                .AddRegisterationService(builder.Configuration);
 
             builder.Services.AddScoped<IProductImageService, ProductImageService>();
 
@@ -42,6 +43,7 @@ namespace Bustan.API
 
             app.UseHttpsRedirection();
 
+            app.UseAuthentication();
             app.UseAuthorization();
 
 

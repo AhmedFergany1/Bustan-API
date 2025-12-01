@@ -1,6 +1,7 @@
 ﻿using Bustan.Application.Interfaces.IServices;
 using Bustan.Application.Interfaces.IUnitOfWorks;
 using Bustan.Domain.Entities;
+using Bustan.Domain.Helpers;
 using Bustan.Infrastructure.Contexts;
 using Bustan.Infrastructure.Implementations.Services;
 using Bustan.Infrastructure.Implementations.UnitOfWorks;
@@ -19,20 +20,6 @@ namespace Bustan.Infrastructure
                     configuration.GetConnectionString("DefaultConnection"),
                     b => b.MigrationsAssembly(typeof(BustanDbContext).Assembly.FullName)));
 
-            services.AddIdentityCore<AppUser>(options => {
-                options.Password.RequireDigit = true;
-                options.Password.RequireLowercase = true;
-                options.Password.RequireUppercase = true;
-                options.Password.RequireNonAlphanumeric = false;
-                options.Password.RequiredLength = 6;
-
-                options.User.RequireUniqueEmail = true;
-                options.User.AllowedUserNameCharacters =
-                    "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._@+#*";
-
-                options.SignIn.RequireConfirmedEmail = true;
-            })
-            .AddEntityFrameworkStores<BustanDbContext>();
 
             services.AddScoped<IUnitOfWorkRepository, UnitOfWorkRepository>();
             services.AddScoped<IUnitOfWorkService, UnitOfWorkService>();

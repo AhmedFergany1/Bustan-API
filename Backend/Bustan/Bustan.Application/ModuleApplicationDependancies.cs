@@ -1,4 +1,5 @@
 ﻿using Bustan.Application.Behaviors;
+using Bustan.Application.Interfaces.IServices;
 using Bustan.Application.Mappings.AppUsers;
 using Bustan.Application.Mappings.CartItems;
 using Bustan.Application.Mappings.Carts;
@@ -10,8 +11,10 @@ using Bustan.Application.Mappings.Products;
 using Bustan.Application.Mappings.Suppliers;
 using Bustan.Application.Mappings.WishListProducts;
 using Bustan.Application.Mappings.WishLists;
+using Bustan.Domain.Helpers;
 using FluentValidation;
 using MediatR;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using System.Reflection;
 
@@ -42,6 +45,7 @@ namespace Bustan.Application
             //Configuration Of Fluent Validation behavior
             services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());   
             services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
+
 
             return services;
         }

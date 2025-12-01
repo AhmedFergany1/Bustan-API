@@ -1,6 +1,7 @@
 ﻿using Bustan.API.Controllers.Base;
 using Bustan.Application.Features.Categories.Commands.Models;
 using Bustan.Application.Features.Categories.Queries.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Bustan.API.Controllers
@@ -23,6 +24,7 @@ namespace Bustan.API.Controllers
             return NewResult(result);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<IActionResult> Post([FromBody] AddCategoryCommand command)
         {
@@ -30,6 +32,7 @@ namespace Bustan.API.Controllers
             return NewResult(result);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPut("{id}")]
         public async Task<IActionResult> Put([FromRoute] string id, [FromBody] UpdateCategoryCommand command)
         {
@@ -38,6 +41,7 @@ namespace Bustan.API.Controllers
             return NewResult(result);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete([FromRoute] string id)
         {

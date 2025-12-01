@@ -1,12 +1,14 @@
 ﻿using Bustan.API.Controllers.Base;
 using Bustan.Application.Features.Suppliers.Commands.Models;
 using Bustan.Application.Features.Suppliers.Queries.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Bustan.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(Roles = "Admin")]
     public class SuppliersController : AppControllerBase
     {
         [HttpGet("{id}")]

@@ -6,6 +6,7 @@ using Bustan.Application.Features.Products.Queries.Results;
 using Bustan.Application.Interfaces.IServices;
 using Bustan.Application.Interfaces.IUnitOfWorks;
 using Bustan.Domain.Entities;
+using FluentValidation;
 
 namespace Bustan.Infrastructure.Implementations.Services
 {
@@ -27,6 +28,16 @@ namespace Bustan.Infrastructure.Implementations.Services
             return await _unit.CartItemRepository
                 .IsExistByIdAsync(id);
         }
+        public async Task<bool> IsProductInCartAsync(string cartId, string prodId)
+        {
+            var cartExist = await _unit.CartItemRepository
+                 .FindAsync(ci =>
+                     ci.CartId == cartId &&
+                     ci.ProductId == prodId
+                 );
+
+            return cartExist != null;
+        }
 
         public async Task<string> AddCartItemAsync(AddCartItemCommand cartItemCommand)
         {
@@ -36,6 +47,11 @@ namespace Bustan.Infrastructure.Implementations.Services
 
             var product = await _unit.ProductRepository.GetByIdAsync(cartItemCommand.ProductId)
                 ?? throw new NotFoundException("Product", cartItemCommand.ProductId);
+
+            var productExistBefore = await IsProductInCartAsync(cart.Id, product.Id);
+            if (productExistBefore)
+                throw new ValidationException("This product already exist in Cart");
+
 
             var productDto = _mapper.Map<ProductDto>(product);
             var offer = await _productService
