@@ -1,6 +1,7 @@
 ﻿using Bustan.API.Controllers.Base;
 using Bustan.Application.Features.ProductImages.Commands.Models;
 using Bustan.Application.Interfaces.IServices;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
@@ -10,6 +11,7 @@ namespace Bustan.API.Controllers
 {
     [Route("api/products")]
     [ApiController]
+    [Authorize(Roles = "Admin")]
     public class ProductImagesController : AppControllerBase
     {
         private readonly IProductImageService productImageService;

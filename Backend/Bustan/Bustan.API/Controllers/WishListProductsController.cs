@@ -3,6 +3,7 @@ using Bustan.Application.Features.WishListProducts.Commands.Models;
 using Bustan.Application.Features.WishListProducts.Queries.Models;
 using Bustan.Application.Features.WishLists.Commands.Models;
 using Bustan.Application.Features.WishLists.Queries.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 
@@ -10,6 +11,7 @@ namespace Bustan.API.Controllers
 {
     [Route("api/wishlist")]
     [ApiController]
+    [Authorize]
     public class WishListProductsController : AppControllerBase
     {
         [HttpGet("products/paginated")]

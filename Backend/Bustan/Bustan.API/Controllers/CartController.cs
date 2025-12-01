@@ -1,6 +1,7 @@
 ﻿using Bustan.API.Controllers.Base;
 using Bustan.Application.Features.Carts.Commands.Models;
 using Bustan.Application.Features.Carts.Queries.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 
@@ -8,6 +9,7 @@ namespace Bustan.API.Controllers
 {
     [Route("api/cart")]
     [ApiController]
+    [Authorize]
     public class CartController : AppControllerBase
     {
         [HttpGet("paginated")]
