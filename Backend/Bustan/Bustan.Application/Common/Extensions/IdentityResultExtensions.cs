@@ -29,6 +29,9 @@ namespace Bustan.Application.Common.Extensions
             if (code.Contains("UserName", StringComparison.OrdinalIgnoreCase))
                 return "UserName";
 
+            if (code.Contains("Role", StringComparison.OrdinalIgnoreCase))
+                return "Role";
+
             return "General";
         }
     }

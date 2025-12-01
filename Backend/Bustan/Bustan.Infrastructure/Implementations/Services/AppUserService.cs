@@ -14,6 +14,7 @@ namespace Bustan.Infrastructure.Implementations.Services
     {
         private readonly IUnitOfWorkRepository _unit;
         private readonly IMapper _mapper;
+
         public AppUserService(IUnitOfWorkRepository unit, IMapper mapper)
         {
             _unit = unit;
@@ -44,24 +45,6 @@ namespace Bustan.Infrastructure.Implementations.Services
             }
             return await _unit.AppUserRepository
                 .IsExistAsync(c => c.Email!.Contains(email));
-        }
-
-        public async Task PostRegister(AppUser appUser)
-        {
-            var cart = new Cart
-            {
-                AppUserId = appUser.Id,
-                TotalPrice = 0,
-            };
-
-            var wishList = new Wishlist
-            {
-                AppUserId = appUser.Id,
-            };
-
-            await _unit.CartRepository.AddAsync(cart);
-            await _unit.WishlistRepository.AddAsync(wishList);
-            await _unit.CompleteAsync();
         }
 
         public async Task<PaginatedResult<AppUserDto>> GetAppUserDtoPaginatedResponse
@@ -114,5 +97,6 @@ namespace Bustan.Infrastructure.Implementations.Services
             _unit.AppUserRepository.Update(user);
             await _unit.CompleteAsync();
         }
+
     }
 }

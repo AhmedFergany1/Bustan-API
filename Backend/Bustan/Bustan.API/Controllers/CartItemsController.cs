@@ -7,13 +7,13 @@ using System.Security.Claims;
 
 namespace Bustan.API.Controllers
 {
-    [Route("api/cart")]
+    [Route("api/v1/cart")]
     [ApiController]
     [Authorize]
     public class CartItemsController : AppControllerBase
     {
         [HttpGet("items/{productId}/exists")]
-        public async Task<IActionResult> Exists([FromRoute] string productId)
+        public async Task<IActionResult> IsCartItemExists([FromRoute] string productId)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
@@ -22,7 +22,7 @@ namespace Bustan.API.Controllers
         }
 
         [HttpPost("items")]
-        public async Task<IActionResult> Post([FromBody] AddCartItemCommand command)
+        public async Task<IActionResult> AddCartItem([FromBody] AddCartItemCommand command)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             command.AppUserId = userId;
@@ -32,7 +32,7 @@ namespace Bustan.API.Controllers
         }
 
         [HttpPut("items/{productId}")]
-        public async Task<IActionResult> Put([FromRoute]string productId, [FromBody] UpdateCartItemCommand command)
+        public async Task<IActionResult> UpdateCartItem([FromRoute]string productId, [FromBody] UpdateCartItemCommand command)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             command.AppUserId = userId;
@@ -44,7 +44,7 @@ namespace Bustan.API.Controllers
         }
 
         [HttpDelete("items/{productId}")]
-        public async Task<IActionResult> Delete([FromRoute]string productId)
+        public async Task<IActionResult> DeleteCartItem([FromRoute]string productId)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 

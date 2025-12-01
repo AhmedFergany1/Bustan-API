@@ -2,6 +2,7 @@
 using Bustan.Application.Interfaces.IUnitOfWorks;
 using Bustan.Infrastructure.Contexts;
 using Bustan.Infrastructure.Implementations.Repositories;
+using Microsoft.EntityFrameworkCore.Storage;
 
 namespace Bustan.Infrastructure.Implementations.UnitOfWorks
 {
@@ -124,6 +125,11 @@ namespace Bustan.Infrastructure.Implementations.UnitOfWorks
             {
                 return cartItemRepository ??= new CartItemRepository(_context);
             }
+        }
+
+        public async Task<IDbContextTransaction> BeginTransactionAsync()
+        {
+            return await _context.Database.BeginTransactionAsync();
         }
 
         public async Task<int> CompleteAsync()

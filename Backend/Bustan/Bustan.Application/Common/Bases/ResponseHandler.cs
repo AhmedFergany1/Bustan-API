@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿
 
 namespace Bustan.Application.Common.Bases
 {
@@ -47,6 +43,15 @@ namespace Bustan.Application.Common.Bases
                 StatusCode = System.Net.HttpStatusCode.BadRequest,
                 Succeeded = false,
                 Message = message ?? "Bad Request"
+            };
+        }
+        public Response<T> Fail<T>(string? message = null)
+        {
+            return new Response<T>()
+            {
+                StatusCode = System.Net.HttpStatusCode.InternalServerError,
+                Succeeded = false,
+                Message = message ?? "Failed Request"
             };
         }
 
