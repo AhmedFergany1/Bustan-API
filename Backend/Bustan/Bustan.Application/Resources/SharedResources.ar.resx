@@ -1,0 +1,417 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AddressInValid" xml:space="preserve">
+    <value>العنوان يجب ألا يزيد عن 150 حرف</value>
+  </data>
+  <data name="AlreadyExists" xml:space="preserve">
+    <value>موجود بالفعل</value>
+  </data>
+  <data name="CartCleared" xml:space="preserve">
+    <value>تم إفراغ السلة بنجاح</value>
+  </data>
+  <data name="CartItemAdded" xml:space="preserve">
+    <value>تم إضافة المنتج للسلة بنجاح</value>
+  </data>
+  <data name="CartItemDeleted" xml:space="preserve">
+    <value>تم حذف المنتج من السلة بنجاح</value>
+  </data>
+  <data name="CartItemExist" xml:space="preserve">
+    <value>المنتج موجود بالسلة</value>
+  </data>
+  <data name="CartItemNotExist" xml:space="preserve">
+    <value>المنتج غير موجود بالسلة</value>
+  </data>
+  <data name="CartItemUpdated" xml:space="preserve">
+    <value>تم تحديث المنتج في السلة بنجاح</value>
+  </data>
+  <data name="CategoryCreated" xml:space="preserve">
+    <value>تم إنشاء القسم بنجاح</value>
+  </data>
+  <data name="CategoryDeleted" xml:space="preserve">
+    <value>تم حذف القسم بنجاح</value>
+  </data>
+  <data name="CategoryExist" xml:space="preserve">
+    <value>اسم القسم موجود بالفعل</value>
+  </data>
+  <data name="CategoryId" xml:space="preserve">
+    <value>رقم الفئة</value>
+  </data>
+  <data name="CategoryMustBeEmptyForGeneralOffer" xml:space="preserve">
+    <value>لا يجب إرسال رقم الفئة عند اختيار نوع عرض "عام".</value>
+  </data>
+  <data name="CategoryMustBeEmptyForOnlyProductOffer" xml:space="preserve">
+    <value>لا يجب إرسال رقم الفئة عند اختيار نوع عرض منتج فقط.</value>
+  </data>
+  <data name="CategoryNotFound" xml:space="preserve">
+    <value>الفئة غير موجودة.</value>
+  </data>
+  <data name="CategoryRequiredForCategoryOffer" xml:space="preserve">
+    <value>يجب إدخال رقم الفئة عند اختيار نوع عرض "فئة".</value>
+  </data>
+  <data name="CategoryUpdated" xml:space="preserve">
+    <value>تم تحديث بيانات القسم بنجاح</value>
+  </data>
+  <data name="CityInValid" xml:space="preserve">
+    <value>العنوان لا يزيد عن 100 حرف</value>
+  </data>
+  <data name="CityRequired" xml:space="preserve">
+    <value>المحافظة مطلوبة</value>
+  </data>
+  <data name="CodeRequired" xml:space="preserve">
+    <value>كود التأكيد مطلوب</value>
+  </data>
+  <data name="ContactFailed" xml:space="preserve">
+    <value>فشل في وصول رسالتك , يرجى المحاولة مرة اَخرى</value>
+  </data>
+  <data name="ContactSuccess" xml:space="preserve">
+    <value>تم التواصل معنا بنجاح</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>الوصف</value>
+  </data>
+  <data name="DescriptionLength" xml:space="preserve">
+    <value>الوصف يجب ألا يزيد عن 200 حرف</value>
+  </data>
+  <data name="DiscountLength" xml:space="preserve">
+    <value>نسبة الخصم يجب أن تكون من 0 ل 100</value>
+  </data>
+  <data name="EmailAlreadyExists" xml:space="preserve">
+    <value>البريد الإلكتروني مستخدم بالفعل</value>
+  </data>
+  <data name="EmailConfirmationFailed" xml:space="preserve">
+    <value>فشل تأكيد البريد الإلكتروني</value>
+  </data>
+  <data name="EmailConfirmed" xml:space="preserve">
+    <value>تم تأكيد البريد الإلكتروني بنجاح</value>
+  </data>
+  <data name="EmailInValid" xml:space="preserve">
+    <value>البريد الالكتروني غير صحيح</value>
+  </data>
+  <data name="EmailNotConfirmed" xml:space="preserve">
+    <value>البريد الإلكتروني غير مؤكد</value>
+  </data>
+  <data name="EmailRequired" xml:space="preserve">
+    <value>البريد الالكتروني مطلوب</value>
+  </data>
+  <data name="Empty" xml:space="preserve">
+    <value>الحقل لا يمكن أن يكون فارغًا</value>
+  </data>
+  <data name="EndDateMustBeFuture" xml:space="preserve">
+    <value>يجب أن يكون تاريخ النهاية في المستقبل.</value>
+  </data>
+  <data name="EndDateMustBeGreaterThanStart" xml:space="preserve">
+    <value>يجب أن يكون تاريخ النهاية أكبر من تاريخ البداية.</value>
+  </data>
+  <data name="EndDateRequired" xml:space="preserve">
+    <value>يجب إدخال تاريخ النهاية.</value>
+  </data>
+  <data name="FNameInValid" xml:space="preserve">
+    <value>الاسم الأول لا يزيد عن 50 حرف</value>
+  </data>
+  <data name="FNameRequired" xml:space="preserve">
+    <value>الاسم الأول مطلوب</value>
+  </data>
+  <data name="ImagePrimeUpdated" xml:space="preserve">
+    <value>تم تحديث الصورة الأساسية للمنتج</value>
+  </data>
+  <data name="InStock" xml:space="preserve">
+    <value>الكمية المتاحة</value>
+  </data>
+  <data name="InvalidCredentials" xml:space="preserve">
+    <value>البريد الإلكتروني أو كلمة المرور غير صحيحة</value>
+  </data>
+  <data name="InValidOfferType" xml:space="preserve">
+    <value>نوع العرض غير صحيح</value>
+  </data>
+  <data name="LNameInValid" xml:space="preserve">
+    <value>الاسم الأخير لا يزيد عن 50 حرف</value>
+  </data>
+  <data name="LNameRequired" xml:space="preserve">
+    <value>الاسم الثاني مطلوب</value>
+  </data>
+  <data name="MessageInValid" xml:space="preserve">
+    <value>الرسالة يجب أن لا تتخطى 300 حرف</value>
+  </data>
+  <data name="MustBePositive" xml:space="preserve">
+    <value>يجب أن يكون رقمًا موجبًا.</value>
+  </data>
+  <data name="NoImageUploaded" xml:space="preserve">
+    <value>لم يتم اختيار صورة لرفعها</value>
+  </data>
+  <data name="NotExist" xml:space="preserve">
+    <value>غير موجود</value>
+  </data>
+  <data name="OfferAdded" xml:space="preserve">
+    <value>تم إضافة العرض بنجاح</value>
+  </data>
+  <data name="OfferDeleted" xml:space="preserve">
+    <value>تم إلغاء العرض بنجاح</value>
+  </data>
+  <data name="OfferExpireUpdated" xml:space="preserve">
+    <value>تم تعديل نهاية العرض بنجاح</value>
+  </data>
+  <data name="OfferUpdated" xml:space="preserve">
+    <value>تم تحديث بيانات العرض بنجاح</value>
+  </data>
+  <data name="PasswordInValid" xml:space="preserve">
+    <value>كلمة السر ينبغى أن تكون من 6 إلى 100 حرف </value>
+  </data>
+  <data name="PasswordNotMatch" xml:space="preserve">
+    <value> كلمة السر ينبغى أن تحتوى على الأقل حرف كبير وحرف صغير ورقم وحرف خاص </value>
+  </data>
+  <data name="PasswordRequired" xml:space="preserve">
+    <value>كلمة السر مطلوبة</value>
+  </data>
+  <data name="PasswordSpace" xml:space="preserve">
+    <value>كلمة السر لا يجب أن تحتوى على مسافة</value>
+  </data>
+  <data name="PhoneNumberInValid" xml:space="preserve">
+    <value>رقم الهاتف غير صحيح , لابد أن لا يتعدى 13 رقم</value>
+  </data>
+  <data name="ProductAddedToWishList" xml:space="preserve">
+    <value>تم إضافة المنتج إلى المفضلة بنجاح</value>
+  </data>
+  <data name="ProductCreated" xml:space="preserve">
+    <value>تم إضافة منتج جديد بنجاح</value>
+  </data>
+  <data name="ProductDeleted" xml:space="preserve">
+    <value>تم حذف المنتج بنجاح</value>
+  </data>
+  <data name="ProductDeletedFromWishList" xml:space="preserve">
+    <value>تم إزالة المنتج من المفضلة بنجاح</value>
+  </data>
+  <data name="ProductIdNotFound" xml:space="preserve">
+    <value>يجب إدخال رقم المنتج</value>
+  </data>
+  <data name="ProductImageAdded" xml:space="preserve">
+    <value>تم إضافة صورة المنتج بنجاح</value>
+  </data>
+  <data name="ProductImageDeleted" xml:space="preserve">
+    <value>تم حذف صورة المنتج بنجاح</value>
+  </data>
+  <data name="ProductName" xml:space="preserve">
+    <value>اسم المنتج</value>
+  </data>
+  <data name="ProductNotFound" xml:space="preserve">
+    <value>هذا المنتج غير موجود</value>
+  </data>
+  <data name="ProductsAddedToOffer" xml:space="preserve">
+    <value>تم إضافة المنتجات للعرض بنجاح</value>
+  </data>
+  <data name="ProductsDeletedfromOffer" xml:space="preserve">
+    <value>تم إلغاء العرض على هذه المنتجات</value>
+  </data>
+  <data name="ProductUpdated" xml:space="preserve">
+    <value>تم تحديث بيانات المنتج بنجاح</value>
+  </data>
+  <data name="PurchasePrice" xml:space="preserve">
+    <value>سعر الشراء</value>
+  </data>
+  <data name="QuantityInValid" xml:space="preserve">
+    <value>كمية المنتج لابد أن تكون أكبر من صفر</value>
+  </data>
+  <data name="QuantityRequired" xml:space="preserve">
+    <value>كمية المنتج لابد أن يتم تحديدها</value>
+  </data>
+  <data name="RegistrationFailed" xml:space="preserve">
+    <value>فشل التسجيل. الرجاء المحاولة مرة اَخرى</value>
+  </data>
+  <data name="RegistrationSuccess" xml:space="preserve">
+    <value>تم التسجيل بنجاح. يرجى تأكيد حسابك الآن</value>
+  </data>
+  <data name="Required" xml:space="preserve">
+    <value>هذا الحقل مطلوب</value>
+  </data>
+  <data name="SellingPrice" xml:space="preserve">
+    <value>سعر البيع</value>
+  </data>
+  <data name="ShortDescription" xml:space="preserve">
+    <value>الوصف المختصر</value>
+  </data>
+  <data name="SignInSuccess" xml:space="preserve">
+    <value>تم تسجيل الدخول بنجاح</value>
+  </data>
+  <data name="SoldQuantity" xml:space="preserve">
+    <value>الكمية المباعة</value>
+  </data>
+  <data name="StartDateMustBeTodayOrFuture" xml:space="preserve">
+    <value>يجب أن يكون تاريخ البداية اليوم أو في المستقبل.</value>
+  </data>
+  <data name="StartDateRequired" xml:space="preserve">
+    <value>يجب إدخال تاريخ البداية</value>
+  </data>
+  <data name="SupplierAdded" xml:space="preserve">
+    <value>تم إضافة المزود بنجاح</value>
+  </data>
+  <data name="SupplierDeleted" xml:space="preserve">
+    <value>تم حذف المزود بنجاح</value>
+  </data>
+  <data name="SupplierId" xml:space="preserve">
+    <value>رقم المورد</value>
+  </data>
+  <data name="SupplierNameExist" xml:space="preserve">
+    <value>اسم المورد موجود بالفعل</value>
+  </data>
+  <data name="SupplierNotFound" xml:space="preserve">
+    <value>هذا المزود غير موجود</value>
+  </data>
+  <data name="SupplierUpdated" xml:space="preserve">
+    <value>تم تحديث بيانات المزود بنجاح</value>
+  </data>
+  <data name="TitleLength" xml:space="preserve">
+    <value>العنوان يجب ألا يزيد عن 50 حرف</value>
+  </data>
+  <data name="UserBlocked" xml:space="preserve">
+    <value>تم إلغاء حظر المستخدم بنجاح</value>
+  </data>
+  <data name="UserDeleted" xml:space="preserve">
+    <value>تم حذف المستخدم بنجاح</value>
+  </data>
+  <data name="UserIdRequired" xml:space="preserve">
+    <value>الرقم التعريفي للمستخدم مطلوب</value>
+  </data>
+  <data name="UserNameAlreadyExists" xml:space="preserve">
+    <value>اسم المستخدم موجود بالفعل</value>
+  </data>
+  <data name="UserNameInValid" xml:space="preserve">
+    <value>اسم المستخدم لا يزيد عن 50 حرف</value>
+  </data>
+  <data name="UserNameOrEmailRequired" xml:space="preserve">
+    <value>يجب إدخال المستخدم أو البريد الالكتروني</value>
+  </data>
+  <data name="UserNameRequired" xml:space="preserve">
+    <value>اسم المستخدم مطلوب</value>
+  </data>
+  <data name="UserNotFound" xml:space="preserve">
+    <value>المستخدم غير موجود</value>
+  </data>
+  <data name="UserRetrieved" xml:space="preserve">
+    <value>تم استقبال بيانات المستخدم بنجاح</value>
+  </data>
+  <data name="UserUnBlocked" xml:space="preserve">
+    <value>تم حظر المستخدم بنجاح</value>
+  </data>
+  <data name="UserUpdated" xml:space="preserve">
+    <value>تم تحديث بيانات المستخدم بنجاح</value>
+  </data>
+  <data name="WishListCleared" xml:space="preserve">
+    <value>تم إفراغ المفضلة بنجاح</value>
+  </data>
+</root>

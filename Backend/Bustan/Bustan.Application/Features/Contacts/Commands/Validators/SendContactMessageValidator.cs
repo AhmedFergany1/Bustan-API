@@ -1,32 +1,36 @@
 ﻿using Bustan.Application.Features.Contacts.Commands.Models;
+using Bustan.Application.Resources;
 using FluentValidation;
+using Microsoft.Extensions.Localization;
 
 namespace Bustan.Application.Features.Contacts.Commands.Validators
 {
     internal class SendContactMessageValidator : AbstractValidator<SendContactMessageCommand>
     {
-        public SendContactMessageValidator()
+        private readonly IStringLocalizer<SharedResources> _stringLocalizer;
+        public SendContactMessageValidator(IStringLocalizer<SharedResources> stringLocalizer)
         {
+            _stringLocalizer = stringLocalizer;
             ApplyValidationRules();
         }
 
         public void ApplyValidationRules()
         {
             RuleFor(s => s.Name)
-                .NotEmpty().WithMessage("Name is required")
-                .MaximumLength(50).WithMessage("Name must less than 50 charachter");
+                .NotEmpty().WithMessage(_stringLocalizer[SharedResourceKeys.UserNameRequired])
+                .MaximumLength(50).WithMessage(_stringLocalizer[SharedResourceKeys.UserNameInValid]);
 
             RuleFor(s => s.PhoneNumber)
-                .NotEmpty().WithMessage("PhoneNumber is required")
-                .MaximumLength(13).WithMessage("PhoneNumber must less than 13 number");
+                .NotEmpty().WithMessage(_stringLocalizer[SharedResourceKeys.Required])
+                .MaximumLength(13).WithMessage(_stringLocalizer[SharedResourceKeys.PhoneNumberInValid]);
 
             RuleFor(s => s.Address)
-                .NotEmpty().WithMessage("Address is required")
-                .MaximumLength(150).WithMessage("Address must less than 150 charachter");
+                .NotEmpty().WithMessage(_stringLocalizer[SharedResourceKeys.Required])
+                .MaximumLength(150).WithMessage(_stringLocalizer[SharedResourceKeys.AddressInValid]);
 
             RuleFor(s => s.Message)
-                .NotEmpty().WithMessage("Message is required")
-                .MaximumLength(300).WithMessage("Message must less than 300 charachter");
+                .NotEmpty().WithMessage(_stringLocalizer[SharedResourceKeys.Required])
+                .MaximumLength(300).WithMessage(_stringLocalizer[SharedResourceKeys.MessageInValid]);
         }
     }
 }

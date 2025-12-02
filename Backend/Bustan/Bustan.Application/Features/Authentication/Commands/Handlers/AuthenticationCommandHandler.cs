@@ -1,8 +1,10 @@
 ﻿using Bustan.Application.Common.Bases;
 using Bustan.Application.Features.Authentication.Commands.Models;
+using Bustan.Application.Resources;
 using Bustan.Domain.Entities;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Localization;
 using IAuthenticationService = Bustan.Application.Interfaces.IServices.IAuthenticationService;
 
 namespace Bustan.Application.Features.Authentication.Commands.Handlers
@@ -14,15 +16,18 @@ namespace Bustan.Application.Features.Authentication.Commands.Handlers
         private readonly UserManager<AppUser> _userManager;
         private readonly SignInManager<AppUser> _signInManager;
         private readonly IAuthenticationService _authenticationService;
+        private readonly IStringLocalizer<SharedResources> _stringLocalizer;
 
         public AuthenticationCommandHandler(
             UserManager<AppUser> userManager,
             SignInManager<AppUser> signInManager,
-            IAuthenticationService authenticationService)
+            IAuthenticationService authenticationService,
+            IStringLocalizer<SharedResources> stringLocalizer)
         {
             _userManager = userManager;
             _signInManager = signInManager;
             _authenticationService = authenticationService;
+            _stringLocalizer = stringLocalizer;
         }
         public async Task<Response<string>> Handle(RegisterAppUserCommand request, CancellationToken cancellationToken)
         {
@@ -30,9 +35,9 @@ namespace Bustan.Application.Features.Authentication.Commands.Handlers
                 .RegisterUserAsync(request);
 
             if (result == null)
-                return BadRequest<string>("Registration failed. Please try again.");
+                return BadRequest<string>(_stringLocalizer[SharedResourceKeys.RegistrationFailed]);
 
-            return Created(result, "Registration successful. Please confirm your email.");
+            return Created(result, _stringLocalizer[SharedResourceKeys.RegistrationSuccess]);
         }
         public async Task<Response<string>> Handle(SignInCommand request, CancellationToken cancellationToken)
         {
@@ -40,19 +45,19 @@ namespace Bustan.Application.Features.Authentication.Commands.Handlers
                 await _userManager.FindByNameAsync(request.UserNameOrEmail);
 
             if (user == null)
-                return BadRequest<string>("User Name or password invalid");
+                return BadRequest<string>(_stringLocalizer[SharedResourceKeys.InvalidCredentials]);
 
            var result = await _signInManager
                 .CheckPasswordSignInAsync(user, request.Password, false);
 
             if(!result.Succeeded)
-                return BadRequest<string>("User Name or password invalid");
+                return BadRequest<string>(_stringLocalizer[SharedResourceKeys.InvalidCredentials]);
 
             var roles = await _userManager.GetRolesAsync(user);
 
             var token = _authenticationService.GetJWTTokenAsync(user, roles);
 
-            return Success(token, "Sign in successfully");
+            return Success(token, _stringLocalizer[SharedResourceKeys.SignInSuccess]);
         }
     }
 }

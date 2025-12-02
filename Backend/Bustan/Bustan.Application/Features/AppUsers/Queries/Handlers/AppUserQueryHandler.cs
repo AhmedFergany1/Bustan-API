@@ -4,9 +4,11 @@ using Bustan.Application.Common.Pagination;
 using Bustan.Application.Features.AppUsers.Queries.Models;
 using Bustan.Application.Features.AppUsers.Queries.Results;
 using Bustan.Application.Interfaces.IUnitOfWorks;
+using Bustan.Application.Resources;
 using Bustan.Domain.Entities;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Localization;
 
 namespace Bustan.Application.Features.AppUsers.Queries.Handlers
 {
@@ -18,24 +20,29 @@ namespace Bustan.Application.Features.AppUsers.Queries.Handlers
         private readonly IUnitOfWorkService _unit;
         private readonly IMapper _mapper;
         private readonly UserManager<AppUser> _userManager;
+        private readonly IStringLocalizer<SharedResources> _stringLocalizer;
 
         public AppUserQueryHandler
-            (IUnitOfWorkService unit, IMapper mapper, UserManager<AppUser> userManager)
+            (IUnitOfWorkService unit,
+            IMapper mapper,
+            UserManager<AppUser> userManager,
+            IStringLocalizer<SharedResources> stringLocalizer)
         {
             _unit = unit;
             _mapper = mapper;
             _userManager = userManager;
+            _stringLocalizer = stringLocalizer;
         }
         public async Task<Response<AppUserDto>> Handle(GetAppUserByIdQuery request, CancellationToken cancellationToken)
         {
             var appUser = await _userManager.FindByIdAsync(request.Id);
 
             if (appUser == null)
-                return NotFound<AppUserDto>("AppUser not found");
+                return NotFound<AppUserDto>(_stringLocalizer[SharedResourceKeys.UserNotFound]);
 
             var appUserDto = _mapper.Map<AppUserDto>(appUser);
 
-            return Success(appUserDto, "AppUser retrieved successfully");
+            return Success(appUserDto, _stringLocalizer[SharedResourceKeys.UserRetrieved]);
         }
 
         public Task<PaginatedResult<AppUserDto>> Handle(GetAppUserPaginatedQuery request, CancellationToken cancellationToken)
