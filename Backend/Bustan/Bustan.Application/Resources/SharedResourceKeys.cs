@@ -1,0 +1,219 @@
+﻿namespace Bustan.Application.Resources
+{
+    public static class SharedResourceKeys
+    {
+        //Custom
+        public const string UserNotFound = "UserNotFound";
+        public const string UserUpdated = "UserUpdated";
+        public const string UserDeleted = "UserDeleted";
+        public const string UserBlocked = "UserBlocked";
+        public const string UserUnBlocked = "UserUnBlocked";
+        public const string UserRetrieved = "UserRetrieved";
+
+
+        // CartItem
+        public const string CartItemAdded = "CartItemAdded";
+        public const string CartItemDeleted = "CartItemDeleted";
+        public const string CartItemUpdated = "CartItemUpdated";
+
+        public const string CartItemExist = "CartItemExist";
+        public const string CartItemNotExist = "CartItemNotExist";
+
+        public const string CartCleared = "CartCleared";
+
+
+
+        // Category
+        public const string CategoryCreated = "CategoryCreated";
+        public const string CategoryUpdated = "CategoryUpdated";
+        public const string CategoryDeleted = "CategoryDeleted";
+
+
+        // Contact Us
+        public const string ContactSuccess = "ContactSuccess";
+        public const string ContactFailed = "ContactFailed";
+
+
+
+        // OfferProduct
+        public const string ProductsAddedToOffer = "ProductsAddedToOffer";
+        public const string ProductsDeletedfromOffer = "ProductsDeletedfromOffer";
+        
+        
+        // Offer
+        public const string OfferAdded = "OfferAdded";
+        public const string OfferDeleted = "OfferDeleted";
+        public const string OfferUpdated = "OfferUpdated";
+        public const string OfferExpireUpdated = "OfferExpireUpdated";
+
+
+
+        // Product Image
+        public const string ProductImageAdded = "ProductImageAdded";
+        public const string ProductImageDeleted = "ProductImageDeleted";
+        public const string ImagePrimeUpdated = "ImagePrimeUpdated";
+
+
+
+        // Product
+        public const string ProductCreated = "ProductCreated";
+        public const string ProductUpdated = "ProductUpdated";
+        public const string ProductDeleted = "ProductDeleted";
+
+        public const string ProductNotFound = "ProductNotFound";
+
+
+        // Supplier
+        public const string SupplierAdded = "SupplierAdded";
+        public const string SupplierUpdated = "SupplierUpdated";
+        public const string SupplierDeleted = "SupplierDeleted";
+
+        public const string SupplierNotFound = "SupplierNotFound";
+
+
+        // WishList
+        public const string ProductAddedToWishList = "ProductAddedToWishList";
+        public const string ProductDeletedFromWishList = "ProductDeletedFromWishList";
+        
+        public const string WishListCleared = "WishListCleared";
+
+
+        public const string PhoneNumberInValid = "PhoneNumberInValid";
+        public const string AddressInValid = "AddressInValid";
+        public const string MessageInValid = "MessageInValid";
+
+
+        // AddUser Validators
+        public const string FNameRequired = "FNameRequired";
+        public const string LNameRequired = "LNameRequired";
+        public const string UserNameRequired = "UserNameRequired";
+        public const string EmailRequired = "EmailRequired";
+        public const string PasswordRequired = "PasswordRequired";
+        public const string CityRequired = "CityRequired";
+        public const string FNameInValid = "FNameInValid";
+        public const string LNameInValid = "LNameInValid";
+        public const string UserNameInValid = "UserNameInValid";
+        public const string EmailInValid = "EmailInValid";
+        public const string PasswordInValid = "PasswordInValid";
+        public const string CityInValid = "CityInValid";
+        public const string EmailAlreadyExists = "EmailAlreadyExists";
+        public const string UserNameAlreadyExists = "UserNameAlreadyExists";
+        public const string PasswordNotMatch = "PasswordNotMatch";
+        public const string PasswordSpace = "PasswordSpace";
+        public const string UserNameOrEmailRequired = "UserNameOrEmailRequired";
+        
+        public const string CodeRequired = "CodeRequired";
+        public const string UserIdRequired = "UserIdRequired";
+
+        public const string ProductIdNotFound = "ProductIdNotFound";
+        public const string QuantityRequired = "QuantityRequired";
+        public const string QuantityInValid = "QuantityInValid";
+
+        public const string CategoryExist = "CategoryExist";
+
+        public const string TitleLength = "TitleLength";
+        public const string DescriptionLength = "DescriptionLength";
+        public const string DescountLength = "DescountLength";
+        public const string InValidOfferType = "InValidOfferType";
+
+
+        public const string CategoryRequiredForCategoryOffer = "CategoryRequiredForCategoryOffer";
+        public const string CategoryMustBeEmptyForGeneralOffer = "CategoryMustBeEmptyForGeneralOffer";
+        public const string CategoryMustBeEmptyForOnlyProductOffer = "CategoryMustBeEmptyForOnlyProductOffer";
+
+        public const string CategoryNotFound = "CategoryNotFound";
+
+        public const string StartDateRequired = "StartDateRequired";
+        public const string StartDateMustBeTodayOrFuture = "StartDateMustBeTodayOrFuture";
+
+        public const string EndDateRequired = "EndDateRequired";
+        public const string EndDateMustBeGreaterThanStart = "EndDateMustBeGreaterThanStart";
+        public const string EndDateMustBeFuture = "EndDateMustBeFuture";
+
+
+
+        // General
+        public const string Required = "Required";
+        public const string Empty = "Empty";
+        public const string MustBePositive = "MustBePositive";
+        public const string AlreadyExists = "AlreadyExists";
+        public const string NotExist = "NotExist";
+        public const string NotValid = "NotValid";
+
+
+        // AddProduct specific
+        public const string ProductName = "ProductName";
+        public const string ShortDescription = "ShortDescription";
+        public const string Description = "Description";
+        public const string PurchasePrice = "PurchasePrice";
+        public const string SellingPrice = "SellingPrice";
+        public const string InStock = "InStock";
+        public const string SoldQuantity = "SoldQuantity";
+        public const string CategoryId = "CategoryId";
+        public const string SupplierId = "SupplierId";
+
+        // Supplier specific
+        public const string SupplierNameExist = "SupplierNameExist";
+
+
+
+        // General
+        public const string Success = "Success";
+        public const string Failed = "Failed";
+        public const string InvalidRequest = "InvalidRequest";
+        public const string NotFound = "NotFound";
+        public const string Unauthorized = "Unauthorized";
+        public const string Forbidden = "Forbidden";
+        public const string ServerError = "ServerError";
+
+        // Auth
+        public const string SignInSuccess = "SignInSuccess";
+        public const string RegistrationSuccess = "RegistrationSuccess";
+        public const string RegistrationFailed = "RegistrationFailed";
+        public const string PhoneAlreadyExists = "PhoneAlreadyExists";
+        public const string InvalidCredentials = "InvalidCredentials";
+        public const string AccountLocked = "AccountLocked";
+        public const string EmailNotConfirmed = "EmailNotConfirmed";
+        public const string EmailConfirmed = "EmailConfirmed";
+        public const string EmailConfirmationFailed = "EmailConfirmationFailed";
+        public const string PasswordChanged = "PasswordChanged";
+        public const string PasswordChangeFailed = "PasswordChangeFailed";
+
+        // Roles
+        public const string RoleNotFound = "RoleNotFound";
+        public const string RoleAssigned = "RoleAssigned";
+        public const string RoleAssignmentFailed = "RoleAssignmentFailed";
+
+        // CRUD
+        public const string Created = "Created";
+        public const string Updated = "Updated";
+        public const string Deleted = "Deleted";
+        public const string CreateFailed = "CreateFailed";
+        public const string UpdateFailed = "UpdateFailed";
+        public const string DeleteFailed = "DeleteFailed";
+
+        // Validation
+        public const string InvalidFormat = "InvalidFormat";
+        public const string MinLength = "MinLength";
+        public const string InvalidEmail = "InvalidEmail";
+        public const string InvalidPhoneNumber = "InvalidPhoneNumber";
+
+        // Pagination
+        public const string PageOutOfRange = "PageOutOfRange";
+
+        // Files
+        public const string FileUploaded = "FileUploaded";
+        public const string FileUploadFailed = "FileUploadFailed";
+        public const string UnsupportedFileType = "UnsupportedFileType";
+        public const string FileTooLarge = "FileTooLarge";
+
+        // Email
+        public const string EmailSent = "EmailSent";
+        public const string EmailFailed = "EmailFailed";
+
+        // System
+        public const string OperationCompleted = "OperationCompleted";
+        public const string OperationFailed = "OperationFailed";
+    }
+
+}

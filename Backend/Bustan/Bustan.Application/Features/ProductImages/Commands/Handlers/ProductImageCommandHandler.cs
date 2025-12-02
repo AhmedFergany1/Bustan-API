@@ -1,7 +1,9 @@
 ﻿using Bustan.Application.Common.Bases;
 using Bustan.Application.Features.ProductImages.Commands.Models;
 using Bustan.Application.Interfaces.IUnitOfWorks;
+using Bustan.Application.Resources;
 using MediatR;
+using Microsoft.Extensions.Localization;
 
 namespace Bustan.Application.Features.ProductImages.Commands.Handlers
 {
@@ -11,10 +13,14 @@ namespace Bustan.Application.Features.ProductImages.Commands.Handlers
         IRequestHandler<UpdatePrimeProductImageCommand, Response<string>>
     {
         private readonly IUnitOfWorkService _unit;
+        private readonly IStringLocalizer<SharedResources> _stringLocalizer;
 
-        public ProductImageCommandHandler(IUnitOfWorkService unit)
+        public ProductImageCommandHandler(
+            IUnitOfWorkService unit,
+            IStringLocalizer<SharedResources> stringLocalizer)
         {
             _unit = unit;
+            _stringLocalizer = stringLocalizer;
         }
         public async Task<Response<string>> Handle(UploadProductImageCommand request, CancellationToken cancellationToken)
         {
@@ -24,7 +30,7 @@ namespace Bustan.Application.Features.ProductImages.Commands.Handlers
             var productImageId = await _unit.ProductImageService
                 .UploadProductImage(request);
 
-            return Success(productImageId, "Product Image Added successfully");
+            return Success(productImageId, _stringLocalizer[SharedResourceKeys.ProductImageAdded]);
         }
 
         public async Task<Response<string>> Handle(DeleteProductImageCommand request, CancellationToken cancellationToken)
@@ -32,7 +38,7 @@ namespace Bustan.Application.Features.ProductImages.Commands.Handlers
             await _unit.ProductImageService
                 .DeleteProductImage(request);
 
-            return Deleted<string>("Image deleted successfully");
+            return Deleted<string>(_stringLocalizer[SharedResourceKeys.ProductImageDeleted]);
         }
 
         public async Task<Response<string>> Handle(UpdatePrimeProductImageCommand request, CancellationToken cancellationToken)
@@ -40,7 +46,7 @@ namespace Bustan.Application.Features.ProductImages.Commands.Handlers
            var imageId = await _unit.ProductImageService
                 .UpdatePrimeProductImage(request);
 
-            return Success(imageId, "Image Prime updated successfully");
+            return Success(imageId, _stringLocalizer[SharedResourceKeys.ImagePrimeUpdated]);
         }
     }
 }

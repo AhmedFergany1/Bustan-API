@@ -3,7 +3,9 @@ using Bustan.Application.Common.Pagination;
 using Bustan.Application.Features.Suppliers.Queries.Models;
 using Bustan.Application.Features.Suppliers.Queries.Results;
 using Bustan.Application.Interfaces.IUnitOfWorks;
+using Bustan.Application.Resources;
 using MediatR;
+using Microsoft.Extensions.Localization;
 
 namespace Bustan.Application.Features.Suppliers.Queries.Handlers
 {
@@ -12,10 +14,14 @@ namespace Bustan.Application.Features.Suppliers.Queries.Handlers
         IRequestHandler<GetSupplierListPaginatedQuery, PaginatedResult<SupplierDto>>
     {
         private readonly IUnitOfWorkService _unit;
+        private readonly IStringLocalizer<SharedResources> _stringLocalizer;
 
-        public SupplierQueryHandler(IUnitOfWorkService unit)
+        public SupplierQueryHandler(
+            IUnitOfWorkService unit,
+            IStringLocalizer<SharedResources> stringLocalizer)
         {
             _unit = unit;
+            _stringLocalizer = stringLocalizer;
         }
         public async Task<Response<SupplierDto>> Handle(GetSupplierByIdQuery request, CancellationToken cancellationToken)
         {
@@ -23,7 +29,7 @@ namespace Bustan.Application.Features.Suppliers.Queries.Handlers
                 .GetByIdAsync(request.Id);
 
             if (supplier is null)
-                return NotFound<SupplierDto>($"Supplier with id ({request.Id}) not found");
+                return NotFound<SupplierDto>(_stringLocalizer[SharedResourceKeys.SupplierNotFound]);
             
             return Success(supplier);
         }

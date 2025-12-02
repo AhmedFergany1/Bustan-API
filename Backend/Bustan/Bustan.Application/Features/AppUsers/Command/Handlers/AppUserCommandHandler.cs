@@ -3,9 +3,11 @@ using Bustan.Application.Common.Bases;
 using Bustan.Application.Common.Extensions;
 using Bustan.Application.Features.AppUsers.Command.Models;
 using Bustan.Application.Interfaces.IUnitOfWorks;
+using Bustan.Application.Resources;
 using Bustan.Domain.Entities;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Localization;
 
 namespace Bustan.Application.Features.AppUsers.Command.Handlers
 {
@@ -17,38 +19,32 @@ namespace Bustan.Application.Features.AppUsers.Command.Handlers
         private readonly IUnitOfWorkService _unit;
         private readonly IMapper _mapper;
         private readonly UserManager<AppUser> _userManager;
+        private readonly IStringLocalizer<SharedResources> _stringLocalizer;
 
         public AppUserCommandHandler
-            (IUnitOfWorkService unit, IMapper mapper, UserManager<AppUser> userManager)
+            (IUnitOfWorkService unit,
+            IMapper mapper,
+            UserManager<AppUser> userManager,
+            IStringLocalizer<SharedResources> stringLocalizer)
         {
             _unit = unit;
             _mapper = mapper;
             _userManager = userManager;
+            _stringLocalizer = stringLocalizer;
         }
-        //public async Task<Response<string>> Handle(AddAppUserCommand request, CancellationToken cancellationToken)
-        //{
-        //    var result = await _unit.AppUserService
-        //        .RegisterUserAsync(request);
-
-        //    if (result == "Success")
-        //        return Created("Registration successful. Please confirm your email.");
-
-        //    return BadRequest<string>("Registration failed. Please try again.");
-        //}
-
         public async Task<Response<string>> Handle(UpdateAppUserCommand request, CancellationToken cancellationToken)
         {
             var appUser = _userManager.Users.FirstOrDefault(u => u.Id == request.Id);
             
             if (appUser == null)
-                return NotFound<string>("User not found");
+                return NotFound<string>(_stringLocalizer[SharedResourceKeys.UserNotFound]);
 
             _mapper.Map(request, appUser);
             var result = await _userManager.UpdateAsync(appUser);
 
             result.ThrowIfFailed();
 
-            return Success(appUser.Id, "User updated successfully");
+            return Success(appUser.Id, _stringLocalizer[SharedResourceKeys.UserUpdated]);
         }
 
         public async Task<Response<string>> Handle(DeleteAppUserCommand request, CancellationToken cancellationToken)
@@ -56,7 +52,7 @@ namespace Bustan.Application.Features.AppUsers.Command.Handlers
             var appUser = _userManager.Users.FirstOrDefault(u => u.Id == request.Id);
 
             if (appUser == null)
-                return NotFound<string>("User not found");
+                return NotFound<string>(_stringLocalizer[SharedResourceKeys.UserNotFound]);
 
             _mapper.Map(request, appUser);
 
@@ -64,7 +60,7 @@ namespace Bustan.Application.Features.AppUsers.Command.Handlers
 
             result.ThrowIfFailed();
 
-            return Deleted<string>("User deleted successfully");
+            return Deleted<string>(_stringLocalizer[SharedResourceKeys.UserDeleted]);
         }
 
         public async Task<Response<string>> Handle(BlockAndUnBlockAppUserByIdCommand request, CancellationToken cancellationToken)
@@ -72,11 +68,14 @@ namespace Bustan.Application.Features.AppUsers.Command.Handlers
             var appUser = _userManager.Users.FirstOrDefault(u => u.Id == request.Id);
 
             if (appUser == null)
-                return NotFound<string>("User not found");
+                return NotFound<string>(_stringLocalizer[SharedResourceKeys.UserNotFound]);
 
             await _unit.AppUserService.BlockAndUnBlockAppUser(appUser, request.Block);
 
-            return Success(appUser.Id, $"User {(request.Block ? "blocked": "unblocked")} successfully");
+            if(request.Block)
+                return Success(appUser.Id, _stringLocalizer[SharedResourceKeys.UserBlocked]);
+
+            return Success(appUser.Id, _stringLocalizer[SharedResourceKeys.UserUnBlocked]);
         }
     }
 }

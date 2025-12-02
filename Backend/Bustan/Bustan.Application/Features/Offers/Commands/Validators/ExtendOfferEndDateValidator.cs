@@ -1,21 +1,26 @@
 ﻿using Bustan.Application.Features.Offers.Commands.Models;
 using Bustan.Application.Interfaces.IUnitOfWorks;
+using Bustan.Application.Resources;
 using FluentValidation;
+using Microsoft.Extensions.Localization;
 
 namespace Bustan.Application.Features.Offers.Commands.Validators
 {
     public class ExtendOfferEndDateValidator : AbstractValidator<ExtendOfferEndDateCommand>
     {
-        public ExtendOfferEndDateValidator()
+        private readonly IStringLocalizer<SharedResources> _stringLocalizer;
+
+        public ExtendOfferEndDateValidator(IStringLocalizer<SharedResources> stringLocalizer)
         {
+            _stringLocalizer = stringLocalizer;
             ApplyCustomValidationRules();
         }
         public void ApplyCustomValidationRules()
         {
             RuleFor(x => x.NewEndDate)
-                .NotEmpty().WithMessage("End date is required.")
+                .NotEmpty().WithMessage(_stringLocalizer[SharedResourceKeys.EndDateRequired])
                 .GreaterThan(DateTime.UtcNow)
-                .WithMessage("New end date must be in the future.");
+                .WithMessage(_stringLocalizer[SharedResourceKeys.EndDateMustBeFuture]);
         }
     }
 }

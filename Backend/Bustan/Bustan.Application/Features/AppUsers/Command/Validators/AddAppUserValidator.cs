@@ -1,16 +1,22 @@
 ﻿using Bustan.Application.Features.AppUsers.Command.Models;
 using Bustan.Application.Interfaces.IUnitOfWorks;
+using Bustan.Application.Resources;
 using FluentValidation;
+using Microsoft.Extensions.Localization;
 
 namespace Bustan.Application.Features.AppUsers.Command.Validators
 {
     public class AddAppUserValidator : AbstractValidator<AddAppUserCommand>
     {
         private readonly IUnitOfWorkService _unit;
+        private readonly IStringLocalizer<SharedResources> _stringLocalizer;
 
-        public AddAppUserValidator(IUnitOfWorkService unit)
+        public AddAppUserValidator(
+            IUnitOfWorkService unit,
+            IStringLocalizer<SharedResources> stringLocalizer)
         {
             _unit = unit;
+            _stringLocalizer = stringLocalizer;
             ApplyValidationRules();
             ApplyCustomValidationRules();
         }
@@ -18,30 +24,30 @@ namespace Bustan.Application.Features.AppUsers.Command.Validators
         public void ApplyValidationRules()
         {
             RuleFor(c => c.FName)
-                .NotEmpty().WithMessage("First name is required.")
-                .MaximumLength(50).WithMessage("First name must not exceed 50 characters.");
+                .NotEmpty().WithMessage(_stringLocalizer[SharedResourceKeys.FNameRequired])
+                .MaximumLength(50).WithMessage(_stringLocalizer[SharedResourceKeys.FNameInValid]);
 
             RuleFor(c => c.LName)
-                .NotEmpty().WithMessage("Last name is required.")
-                .MaximumLength(50).WithMessage("Last name must not exceed 50 characters.");
+                .NotEmpty().WithMessage(_stringLocalizer[SharedResourceKeys.LNameRequired])
+                .MaximumLength(50).WithMessage(_stringLocalizer[SharedResourceKeys.LNameInValid]);
 
             RuleFor(c => c.UserName)
-                .NotEmpty().WithMessage("Username is required.")
-                .MaximumLength(50).WithMessage("Username must not exceed 50 characters.");
+                .NotEmpty().WithMessage(_stringLocalizer[SharedResourceKeys.UserNameRequired])
+                .MaximumLength(50).WithMessage(_stringLocalizer[SharedResourceKeys.UserNameInValid]);
                 
             RuleFor(c => c.City)
-                .NotEmpty().WithMessage("City is required.")
-                .MaximumLength(100).WithMessage("City must not exceed 100 characters.");
+                .NotEmpty().WithMessage(_stringLocalizer[SharedResourceKeys.CityRequired])
+                .MaximumLength(100).WithMessage(_stringLocalizer[SharedResourceKeys.CityInValid]);
 
             RuleFor(c => c.Email)
-                .NotEmpty().WithMessage("Email is required.")
-                .EmailAddress().WithMessage("A valid email is required.")
-                .MaximumLength(100).WithMessage("Email must not exceed 100 characters.");
+                .NotEmpty().WithMessage(_stringLocalizer[SharedResourceKeys.EmailRequired])
+                .EmailAddress().WithMessage(_stringLocalizer[SharedResourceKeys.EmailInValid])
+                .MaximumLength(100).WithMessage(_stringLocalizer[SharedResourceKeys.EmailInValid]);
 
             RuleFor(c => c.Password)
-                .NotEmpty().WithMessage("Password is required.")
-                .MinimumLength(6).WithMessage("Password must be at least 6 characters long.")
-                .MaximumLength(100).WithMessage("Password must not exceed 100 characters.");
+                .NotEmpty().WithMessage(_stringLocalizer[SharedResourceKeys.PasswordRequired])
+                .MinimumLength(6).WithMessage(_stringLocalizer[SharedResourceKeys.PasswordInValid])
+                .MaximumLength(100).WithMessage(_stringLocalizer[SharedResourceKeys.PasswordInValid]);
         }
         public void ApplyCustomValidationRules()
         {
@@ -50,14 +56,14 @@ namespace Bustan.Application.Features.AppUsers.Command.Validators
                 {
                     return !await _unit.AppUserService.IsNameExistAsync(userName);
                 })
-                .WithMessage("Username already exists.");
+                .WithMessage(_stringLocalizer[SharedResourceKeys.UserNameAlreadyExists]);
 
             RuleFor(c => c.Email)
                 .MustAsync(async (email, cancellation) =>
                 {
                     return !await _unit.AppUserService.IsEmailExistAsync(email);
                 })
-                .WithMessage("Email already exists.");
+                .WithMessage(_stringLocalizer[SharedResourceKeys.EmailAlreadyExists]);
 
             RuleFor(c => c.Password)
                 .Must(password =>
@@ -73,7 +79,7 @@ namespace Bustan.Application.Features.AppUsers.Command.Validators
                     }
                     return hasUpper && hasLower && hasDigit && hasSpecial;
                 })
-                .WithMessage("Password must contain at least one uppercase letter, one lowercase letter, one digit, and one special character.");
+                .WithMessage(_stringLocalizer[SharedResourceKeys.PasswordNotMatch]);
 
             RuleFor(c => c.Password)
                 .Must(password =>
@@ -81,7 +87,7 @@ namespace Bustan.Application.Features.AppUsers.Command.Validators
                     // Example: Password must not contain whitespace
                     return !password.Any(char.IsWhiteSpace);
                 })
-                .WithMessage("Password must not contain whitespace.");
+                .WithMessage(_stringLocalizer[SharedResourceKeys.PasswordSpace]);
         }
     }
 }
