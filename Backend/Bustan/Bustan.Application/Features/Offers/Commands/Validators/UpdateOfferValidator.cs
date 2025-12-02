@@ -1,17 +1,24 @@
 ﻿using Bustan.Application.Features.Offers.Commands.Models;
 using Bustan.Application.Interfaces.IUnitOfWorks;
+using Bustan.Application.Resources;
 using Bustan.Domain.Enum;
 using FluentValidation;
+using Microsoft.Extensions.Localization;
 
 namespace Bustan.Application.Features.Offers.Commands.Validators
 {
     public class UpdateOfferValidator : AbstractValidator<UpdateOfferCommand>
     {
         private readonly IUnitOfWorkService _unit;
+        private readonly IStringLocalizer<SharedResources> _stringLocalizer;
 
-        public UpdateOfferValidator(IUnitOfWorkService unit)
+
+        public UpdateOfferValidator(
+            IUnitOfWorkService unit,
+            IStringLocalizer<SharedResources> stringLocalizer)
         {
             _unit = unit;
+            _stringLocalizer = stringLocalizer;
             ApplyValidationRules();
             ApplyCustomValidationRules();
         }
@@ -19,23 +26,23 @@ namespace Bustan.Application.Features.Offers.Commands.Validators
         public void ApplyValidationRules()
         {
             RuleFor(s => s.Title)
-                .NotEmpty().WithMessage("Title is empty!")
-                .NotNull().WithMessage("Title is required")
-                .MaximumLength(50).WithMessage("Length must less than 50 charachter");
+                .NotEmpty().WithMessage(_stringLocalizer[SharedResourceKeys.Required])
+                .NotNull().WithMessage(_stringLocalizer[SharedResourceKeys.Required])
+                .MaximumLength(50).WithMessage(_stringLocalizer[SharedResourceKeys.TitleLength]);
 
             RuleFor(s => s.Description)
-                .NotEmpty().WithMessage("Description is empty!")
-                .NotNull().WithMessage("Description is required")
-                .MaximumLength(200).WithMessage("Description must less than 200 charachter");
+                .NotEmpty().WithMessage(_stringLocalizer[SharedResourceKeys.Required])
+                .NotNull().WithMessage(_stringLocalizer[SharedResourceKeys.Required])
+                .MaximumLength(200).WithMessage(_stringLocalizer[SharedResourceKeys.DescriptionLength]);
 
             RuleFor(s => s.Discount)
-                .NotEmpty().WithMessage("Discount is empty!")
-                .NotNull().WithMessage("Discount is required")
-                .GreaterThan(0).WithMessage("Discount must greater than 0")
-                .LessThanOrEqualTo(100).WithMessage("Discount must less than 100");
+                .NotEmpty().WithMessage(_stringLocalizer[SharedResourceKeys.Required])
+                .NotNull().WithMessage(_stringLocalizer[SharedResourceKeys.Required])
+                .GreaterThan(0).WithMessage(_stringLocalizer[SharedResourceKeys.DescountLength])
+                .LessThanOrEqualTo(100).WithMessage(_stringLocalizer[SharedResourceKeys.DescountLength]);
 
             RuleFor(o => o.Type)
-                .IsInEnum().WithMessage("Invalid offer type. Allowed types: General, Category, OnlyProduct.");
+                .IsInEnum().WithMessage(_stringLocalizer[SharedResourceKeys.InValidOfferType]);
 
         }
         public void ApplyCustomValidationRules()
@@ -44,33 +51,33 @@ namespace Bustan.Application.Features.Offers.Commands.Validators
             {
                 RuleFor(o => o.CategoryId)
                     .NotEmpty().NotNull()
-                    .WithMessage("CategoryId is required when offer type is 'Category'.")
+                    .WithMessage(_stringLocalizer[SharedResourceKeys.CategoryRequiredForCategoryOffer])
                     .MustAsync(async (id, _) => await _unit.CategoryService.IsExistAsync(id))
-                    .WithMessage("CategoryId not Found!");
+                    .WithMessage(_stringLocalizer[SharedResourceKeys.CategoryNotFound]);
             });
 
             When(o => o.Type == OfferType.General, () =>
             {
                 RuleFor(o => o.CategoryId)
                     .Empty()
-                    .WithMessage("CategoryId must not be sent when offer type is 'General'.");
+                    .WithMessage(_stringLocalizer[SharedResourceKeys.CategoryMustBeEmptyForGeneralOffer]);
             });
 
             When(o => o.Type == OfferType.OnlyProduct, () =>
             {
                 RuleFor(o => o.CategoryId)
                     .Empty()
-                    .WithMessage("CategoryId must not be sent when offer type is 'OnlyProduct'.");
+                    .WithMessage(_stringLocalizer[SharedResourceKeys.CategoryMustBeEmptyForOnlyProductOffer]);
             });
 
             RuleFor(o => o.StartDate)
-               .NotEmpty().WithMessage("Start date is required.")
-               .Must(BeTodayOrFuture).WithMessage("Start date must be today or a future date.");
+               .NotEmpty().WithMessage(_stringLocalizer[SharedResourceKeys.StartDateRequired])
+               .Must(BeTodayOrFuture).WithMessage(_stringLocalizer[SharedResourceKeys.StartDateMustBeTodayOrFuture]);
 
             RuleFor(o => o.EndDate)
-                .NotEmpty().WithMessage("End date is required.")
-                .GreaterThan(o => o.StartDate).WithMessage("End date must be greater than start date.")
-                .Must(BeFuture).WithMessage("End date must be a future date.");
+                .NotEmpty().WithMessage(_stringLocalizer[SharedResourceKeys.EndDateRequired])
+                .GreaterThan(o => o.StartDate).WithMessage(_stringLocalizer[SharedResourceKeys.EndDateMustBeGreaterThanStart])
+                .Must(BeFuture).WithMessage(_stringLocalizer[SharedResourceKeys.EndDateMustBeFuture]);
         }
 
         private bool BeTodayOrFuture(DateTime date)

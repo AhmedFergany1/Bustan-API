@@ -1,16 +1,23 @@
 ﻿using Bustan.Application.Features.Products.Commands.Models;
 using Bustan.Application.Interfaces.IUnitOfWorks;
+using Bustan.Application.Resources;
 using FluentValidation;
+using Microsoft.Extensions.Localization;
 
 namespace Bustan.Application.Features.Products.Commands.Validators
 {
     public class UpdateProductValidator : AbstractValidator<UpdateProductCommand>
     {
         private readonly IUnitOfWorkService _unit;
+        private readonly IStringLocalizer<SharedResources> _localizer;
 
-        public UpdateProductValidator(IUnitOfWorkService unit) 
+
+        public UpdateProductValidator(
+            IUnitOfWorkService unit,
+            IStringLocalizer<SharedResources> localizer) 
         {
             _unit = unit;
+            _localizer = localizer;
             ApplyValidationRules();
             ApplyCustomValidationRules();
         }
@@ -18,57 +25,57 @@ namespace Bustan.Application.Features.Products.Commands.Validators
         public void ApplyValidationRules()
         {
             RuleFor(p => p.Name)
-                 .NotEmpty().WithMessage("Product Name is empty!")
-                 .NotNull().WithMessage("Product Name is required");
+                 .NotEmpty().WithMessage(_localizer[SharedResourceKeys.Empty, _localizer[SharedResourceKeys.ProductName]])
+                 .NotNull().WithMessage(_localizer[SharedResourceKeys.Required, _localizer[SharedResourceKeys.ProductName]]);
 
             RuleFor(p => p.ShortDescription)
-                 .NotEmpty().WithMessage("Short Description is empty!")
-                 .NotNull().WithMessage("Short Description is required");
+                 .NotEmpty().WithMessage(_localizer[SharedResourceKeys.Empty, _localizer[SharedResourceKeys.ShortDescription]])
+                 .NotNull().WithMessage(_localizer[SharedResourceKeys.Required, _localizer[SharedResourceKeys.ShortDescription]]);
 
             RuleFor(p => p.Description)
-                 .NotEmpty().WithMessage("Description is empty!")
-                 .NotNull().WithMessage("Description is required");
+                 .NotEmpty().WithMessage(_localizer[SharedResourceKeys.Empty, _localizer[SharedResourceKeys.Description]])
+                 .NotNull().WithMessage(_localizer[SharedResourceKeys.Required, _localizer[SharedResourceKeys.Description]]);
 
             RuleFor(p => p.PurchasePrice)
-                 .NotEmpty().WithMessage("Purchase Price is empty!")
-                 .NotNull().WithMessage("Purchase Price is required")
-                 .GreaterThan(-1).WithMessage("Purchase Price must be positive");
+                 .NotEmpty().WithMessage(_localizer[SharedResourceKeys.Empty, _localizer[SharedResourceKeys.PurchasePrice]])
+                 .NotNull().WithMessage(_localizer[SharedResourceKeys.Required, _localizer[SharedResourceKeys.PurchasePrice]])
+                 .GreaterThan(-1).WithMessage(_localizer[SharedResourceKeys.MustBePositive, _localizer[SharedResourceKeys.PurchasePrice]]);
 
             RuleFor(p => p.SellingPrice)
-                .NotEmpty().WithMessage("Selling Price is empty!")
-                .NotNull().WithMessage("Selling Price is required")
-                .GreaterThan(-1).WithMessage("Selling Price must be positive");
+                .NotEmpty().WithMessage(_localizer[SharedResourceKeys.Empty, _localizer[SharedResourceKeys.SellingPrice]])
+                .NotNull().WithMessage(_localizer[SharedResourceKeys.Required, _localizer[SharedResourceKeys.SellingPrice]])
+                .GreaterThan(-1).WithMessage(_localizer[SharedResourceKeys.MustBePositive, _localizer[SharedResourceKeys.SellingPrice]]);
 
             RuleFor(p => p.InStock)
-                .NotEmpty().WithMessage("InStock is empty!")
-                .NotNull().WithMessage("InStock is required")
-                .GreaterThan(-1).WithMessage("InStock must be positive");
+                .NotEmpty().WithMessage(_localizer[SharedResourceKeys.Empty, _localizer[SharedResourceKeys.InStock]])
+                .NotNull().WithMessage(_localizer[SharedResourceKeys.Required, _localizer[SharedResourceKeys.InStock]])
+                .GreaterThan(-1).WithMessage(_localizer[SharedResourceKeys.MustBePositive, _localizer[SharedResourceKeys.InStock]]);
 
             RuleFor(p => p.SoldQuantity)
-                .GreaterThan(-1).WithMessage("Sold Quantity must be positive");
+                .GreaterThan(-1).WithMessage(_localizer[SharedResourceKeys.MustBePositive, _localizer[SharedResourceKeys.SoldQuantity]]);
 
             RuleFor(p => p.CategoryId)
-                .NotEmpty().WithMessage("CategoryId is empty!")
-                .NotNull().WithMessage("CategoryId is required");
+                .NotEmpty().WithMessage(_localizer[SharedResourceKeys.Empty, _localizer[SharedResourceKeys.CategoryId]])
+                .NotNull().WithMessage(_localizer[SharedResourceKeys.Required, _localizer[SharedResourceKeys.CategoryId]]);
 
             RuleFor(p => p.SupplierId)
-                .NotEmpty().WithMessage("SupplierId is empty!")
-                .NotNull().WithMessage("SupplierId is required");
+                .NotEmpty().WithMessage(_localizer[SharedResourceKeys.Empty, _localizer[SharedResourceKeys.SupplierId]])
+                .NotNull().WithMessage(_localizer[SharedResourceKeys.Required, _localizer[SharedResourceKeys.SupplierId]]);
         }
 
         public void ApplyCustomValidationRules()
         {
             RuleFor(p => p.Name)
                 .MustAsync(async (model, name, _) => !await _unit.ProductService.IsNameExistAsync(name, model.Id))
-                .WithMessage("Product Name already exists!");
+                .WithMessage(_localizer[SharedResourceKeys.AlreadyExists, _localizer[SharedResourceKeys.ProductName]]);
 
             RuleFor(p => p.CategoryId)
                .MustAsync(async (id, _) => await _unit.CategoryService.IsExistAsync(id))
-               .WithMessage("CategoryId is not exist");
+               .WithMessage(_localizer[SharedResourceKeys.NotExist, _localizer[SharedResourceKeys.CategoryId]]);
 
             RuleFor(p => p.SupplierId)
                .MustAsync(async (id, _) => await _unit.SupplierService.IsExistAsync(id))
-               .WithMessage("SupplierId is not exist");
+               .WithMessage(_localizer[SharedResourceKeys.NotExist, _localizer[SharedResourceKeys.SupplierId]]);
         }
     }
 }

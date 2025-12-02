@@ -1,16 +1,22 @@
 ﻿using Bustan.Application.Features.Suppliers.Commands.Models;
 using Bustan.Application.Interfaces.IUnitOfWorks;
+using Bustan.Application.Resources;
 using FluentValidation;
+using Microsoft.Extensions.Localization;
 
 namespace Bustan.Application.Features.Suppliers.Commands.Validators
 {
     public class UpdateSupplierValidator : AbstractValidator<UpdateSupplierCommand>
     {
         private readonly IUnitOfWorkService _unit;
+        private readonly IStringLocalizer<SharedResources> _localizer;
 
-        public UpdateSupplierValidator(IUnitOfWorkService unit)
+        public UpdateSupplierValidator(
+            IUnitOfWorkService unit,
+            IStringLocalizer<SharedResources> localizer)
         {
             _unit = unit;
+            _localizer = localizer;
             ApplyValidationRules();
             ApplyCustomValidationRules();
         }
@@ -18,21 +24,21 @@ namespace Bustan.Application.Features.Suppliers.Commands.Validators
         public void ApplyValidationRules()
         {
             RuleFor(s => s.Name)
-                 .NotEmpty().WithMessage("Supplier Name is empty!")
-                 .NotNull().WithMessage("Supplier Name is required");
+                .NotEmpty().WithMessage(_localizer[SharedResourceKeys.Empty])
+                .NotNull().WithMessage(_localizer[SharedResourceKeys.Required]);
 
             RuleFor(p => p.PhoneNumber)
-                 .NotEmpty().WithMessage("Phone Number is empty!")
-                 .NotNull().WithMessage("Phone Number is required")
-                 .Matches(@"^\+?[1-9]\d{1,14}$").WithMessage("Phone Number is not valid");
+                 .NotEmpty().WithMessage(_localizer[SharedResourceKeys.Empty])
+                 .NotNull().WithMessage(_localizer[SharedResourceKeys.Required])
+                 .Matches(@"^\+?[1-9]\d{1,14}$").WithMessage(_localizer[SharedResourceKeys.PhoneNumberInValid]);
 
             RuleFor(p => p.Address)
-                 .NotEmpty().WithMessage("Address is empty!")
-                 .NotNull().WithMessage("Address is required")
-                 .MaximumLength(500).WithMessage("Address must not exceed 500 characters");
+                 .NotEmpty().WithMessage(_localizer[SharedResourceKeys.Empty])
+                 .NotNull().WithMessage(_localizer[SharedResourceKeys.Required])
+                 .MaximumLength(150).WithMessage(_localizer[SharedResourceKeys.AddressInValid]);
 
             RuleFor(p => p.Email)
-                .EmailAddress().WithMessage("Email is not valid")
+                .EmailAddress().WithMessage(_localizer[SharedResourceKeys.EmailInValid])
                 .When(p => !string.IsNullOrWhiteSpace(p.Email));
         }
 
@@ -40,7 +46,7 @@ namespace Bustan.Application.Features.Suppliers.Commands.Validators
         {
             RuleFor(p => p.Name)
                 .MustAsync(async (model, name, _) => !await _unit.SupplierService.IsNameExistAsync(name, model.Id))
-                .WithMessage("Supplier Name already exists!");
+                .WithMessage(_localizer[SharedResourceKeys.SupplierNameExist]);
         }
     }
 }
