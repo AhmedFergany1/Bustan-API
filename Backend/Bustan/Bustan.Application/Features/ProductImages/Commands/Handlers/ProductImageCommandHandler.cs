@@ -24,8 +24,8 @@ namespace Bustan.Application.Features.ProductImages.Commands.Handlers
         }
         public async Task<Response<string>> Handle(UploadProductImageCommand request, CancellationToken cancellationToken)
         {
-            if(request.ImageUrl == null || request.ImageUrl.Length == 0)
-                return BadRequest<string>("No file uploaded.");
+            if(request.File == null || request.File.Length == 0)
+                return BadRequest<string>(_stringLocalizer[SharedResourceKeys.NoImageUploaded]);
 
             var productImageId = await _unit.ProductImageService
                 .UploadProductImage(request);

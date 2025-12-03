@@ -231,6 +231,9 @@
   <data name="ImagePrimeUpdated" xml:space="preserve">
     <value>Product Image Prime updated successfully</value>
   </data>
+  <data name="ImageValid" xml:space="preserve">
+    <value>Only image files are allowed (jpg, jpeg, png, gif, webp).</value>
+  </data>
   <data name="InStock" xml:space="preserve">
     <value>InStock</value>
   </data>
