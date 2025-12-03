@@ -23,8 +23,9 @@ namespace Bustan.Infrastructure
 
             services.AddScoped<IUnitOfWorkRepository, UnitOfWorkRepository>();
             services.AddScoped<IUnitOfWorkService, UnitOfWorkService>();
-            services.AddScoped<IProductService, ProductService>();
+            //services.AddScoped<IProductService, ProductService>();
             services.AddScoped<IContactService, ContactService>();
+            services.AddScoped<IFileService, FileService>();
 
 
             return services;

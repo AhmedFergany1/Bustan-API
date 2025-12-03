@@ -10,10 +10,16 @@ namespace Bustan.Infrastructure.Implementations.UnitOfWorks
     {
         private readonly IUnitOfWorkRepository _unit;
         private readonly IMapper _mapper;
-        public UnitOfWorkService(IUnitOfWorkRepository unit, IMapper mapper)
+        private readonly IFileService _fileService;
+
+        public UnitOfWorkService(
+            IUnitOfWorkRepository unit,
+            IMapper mapper,
+            IFileService fileService)
         {
             _unit = unit;
             _mapper = mapper;
+            _fileService = fileService;
         }
 
         private IProductService productService;
@@ -29,7 +35,7 @@ namespace Bustan.Infrastructure.Implementations.UnitOfWorks
         {
             get
             {
-                return productImageService ??= new ProductImageService(_unit, _mapper);
+                return productImageService ??= new ProductImageService(_unit, _mapper, _fileService);
             }
         }
         private ICategoryService categoryService;
@@ -37,7 +43,7 @@ namespace Bustan.Infrastructure.Implementations.UnitOfWorks
         {
             get
             {
-                return categoryService ??= new CategoryService(_unit, _mapper);
+                return categoryService ??= new CategoryService(_unit, _mapper, _fileService);
             }
         }
         private IAppUserService appUserService;
@@ -128,6 +134,5 @@ namespace Bustan.Infrastructure.Implementations.UnitOfWorks
                 return cartItemService ??= new CartItemService(_unit, _mapper, ProductService);
             }
         }
-
     }
 }

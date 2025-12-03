@@ -12,12 +12,15 @@ namespace Bustan.Infrastructure.Implementations.Services
     {
         private readonly IUnitOfWorkRepository _unit;
         private readonly IMapper _mapper;
-
+        private readonly IFileService _fileService;
         public ProductImageService(
-            IUnitOfWorkRepository unit, IMapper mapper)
+            IUnitOfWorkRepository unit,
+            IMapper mapper,
+            IFileService fileService)
         {
             _unit = unit;
             _mapper = mapper;
+            _fileService = fileService;
         }
 
         public async Task<bool> IsExistAsync(string id)
@@ -32,24 +35,13 @@ namespace Bustan.Infrastructure.Implementations.Services
                 .FindAsync(p => p.Id == command.ProductId, ["Images"]) ??
                 throw new NotFoundException("Product", command.ProductId);
 
-            var folderPath = Path.Combine(
-                Directory.GetCurrentDirectory(), "wwwroot", "uploads", "products");
-
-            if (!Directory.Exists(folderPath))
-                Directory.CreateDirectory(folderPath);
-
-            var fileName = $"{Guid.NewGuid()}{Path.GetExtension(command.ImageUrl.FileName)}";
-            var filePath = Path.Combine(folderPath, fileName);
-
-            using (var stream = new FileStream(filePath, FileMode.Create))
-            {
-                await command.ImageUrl.CopyToAsync(stream);
-            }
+            var fileUrl = await _fileService
+                .UploadFileAsync(command.File, "products");
 
             var productImage = new ProductImage
             {
                 ProductId = command.ProductId,
-                ImageUrl = $"/uploads/products/{fileName}",
+                ImageUrl = fileUrl,
                 IsPrimary = command.IsPrimary
             };
 
@@ -80,12 +72,7 @@ namespace Bustan.Infrastructure.Implementations.Services
             if (image.ProductId != command.ProductId)
                 throw new ForbiddenException("Image", "Product");
 
-            var folderPath = Path.Combine(
-                Directory.GetCurrentDirectory(), "wwwroot", image.ImageUrl.TrimStart('/'));
-
-            if (File.Exists(folderPath))
-                File.Delete(folderPath);
-
+            _fileService.DeleteFileUrl(image.ImageUrl);
 
             _unit.ProductImageRepository.Delete(image);
             await _unit.CompleteAsync();

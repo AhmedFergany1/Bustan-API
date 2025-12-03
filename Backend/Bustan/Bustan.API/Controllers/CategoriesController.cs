@@ -24,6 +24,14 @@ namespace Bustan.API.Controllers
             return NewResult(result);
         }
 
+        [HttpGet("paginated")]
+        public async Task<IActionResult> GetAllPaginatedCategory(
+            [FromQuery]GetCategoryListPaginatedQuery query)
+        {
+            var result = await Mediator.Send(query);
+            return Ok(result);
+        }
+
         [Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<IActionResult> AddCategory([FromBody] AddCategoryCommand command)

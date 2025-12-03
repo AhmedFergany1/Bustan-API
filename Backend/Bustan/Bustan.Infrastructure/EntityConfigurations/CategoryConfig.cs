@@ -1,11 +1,6 @@
 ﻿using Bustan.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Bustan.Infrastructure.EntityConfigurations
 {
@@ -18,6 +13,14 @@ namespace Bustan.Infrastructure.EntityConfigurations
             builder.Property(c => c.Name)
                .HasColumnType("nvarchar(100)")
                .IsRequired();
+
+            builder.Property(c => c.ImageUrl)
+                .HasColumnType("nvarchar(300)")
+                .IsRequired();
+
+            builder.Property(c => c.CreatedAt)
+                .HasColumnType("datetime2")
+                .HasDefaultValueSql("GETDATE()");
         }
     }
 }
