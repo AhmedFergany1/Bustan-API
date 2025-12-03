@@ -1,4 +1,5 @@
 ﻿using Bustan.Application.Common.Bases;
+using Bustan.Application.Common.Pagination;
 using Bustan.Application.Features.Categories.Queries.Models;
 using Bustan.Application.Features.Categories.Queries.Results;
 using Bustan.Application.Interfaces.IUnitOfWorks;
@@ -8,7 +9,8 @@ namespace Bustan.Application.Features.Categories.Queries.Handlers
 {
     public class CategoryQueryHandler : ResponseHandler,
         IRequestHandler<GetCategoryByIdQuery, Response<CategoryDto>>,
-        IRequestHandler<GetCategoryListQuery, Response<IEnumerable<CategoryDto>>>
+        IRequestHandler<GetCategoryListQuery, Response<IEnumerable<CategoryDto>>>,
+        IRequestHandler<GetCategoryListPaginatedQuery, PaginatedResult<CategoryDto>>
     {
         private readonly IUnitOfWorkService _unit;
 
@@ -30,6 +32,14 @@ namespace Bustan.Application.Features.Categories.Queries.Handlers
                 .GetAllAsync();
 
             return Success(categoryDtos);
+        }
+
+        public Task<PaginatedResult<CategoryDto>> Handle(GetCategoryListPaginatedQuery request, CancellationToken cancellationToken)
+        {
+            var paginatedResult = _unit.CategoryService
+                .GetCategoriesWithPaginated(request);
+
+            return paginatedResult;
         }
     }
 }

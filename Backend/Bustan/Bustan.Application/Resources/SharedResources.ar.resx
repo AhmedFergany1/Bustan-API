@@ -231,6 +231,9 @@
   <data name="ImagePrimeUpdated" xml:space="preserve">
     <value>تم تحديث الصورة الأساسية للمنتج</value>
   </data>
+  <data name="ImageValid" xml:space="preserve">
+    <value>يجب اختيار ملف بامتداد يدعم الصور فقط</value>
+  </data>
   <data name="InStock" xml:space="preserve">
     <value>الكمية المتاحة</value>
   </data>

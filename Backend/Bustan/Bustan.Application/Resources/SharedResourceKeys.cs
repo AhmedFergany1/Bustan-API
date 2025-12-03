@@ -53,6 +53,11 @@
         public const string ProductImageDeleted = "ProductImageDeleted";
         public const string ImagePrimeUpdated = "ImagePrimeUpdated";
 
+        public const string NoImageUploaded = "NoImageUploaded";
+
+
+        public const string ImageValid = "ImageValid";
+
 
 
         // Product

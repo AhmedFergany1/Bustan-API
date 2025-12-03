@@ -66,7 +66,7 @@ namespace Bustan.API.Controllers
             var command = new UploadProductImageCommand
             {
                 ProductId = "665ca51a-149d-4e9e-a9d5-c99827826af8",
-                ImageUrl = fakeFile,
+                File = fakeFile,
                 IsPrimary = true
             };
 

@@ -1,11 +1,14 @@
 ﻿using AutoMapper;
+using AutoMapper.QueryableExtensions;
 using Bustan.Application.Common.Exceptions;
+using Bustan.Application.Common.Pagination;
 using Bustan.Application.Features.Categories.Commands.Models;
+using Bustan.Application.Features.Categories.Queries.Models;
 using Bustan.Application.Features.Categories.Queries.Results;
-using Bustan.Application.Features.Suppliers.Queries.Results;
 using Bustan.Application.Interfaces.IServices;
 using Bustan.Application.Interfaces.IUnitOfWorks;
 using Bustan.Domain.Entities;
+using Bustan.Infrastructure.Persistence.Extensions;
 
 namespace Bustan.Infrastructure.Implementations.Services
 {
@@ -13,11 +16,15 @@ namespace Bustan.Infrastructure.Implementations.Services
     {
         private readonly IUnitOfWorkRepository _unit;
         private readonly IMapper _mapper;
+        private readonly IFileService _fileService;
 
-        public CategoryService(IUnitOfWorkRepository unit, IMapper mapper) 
+        public CategoryService(
+            IUnitOfWorkRepository unit,
+            IMapper mapper, IFileService fileService) 
         {
             _unit = unit;
             _mapper = mapper;
+            _fileService = fileService;
         }
         public async Task<bool> IsNameExistAsync(string name, string? id = null)
         {
@@ -53,9 +60,46 @@ namespace Bustan.Infrastructure.Implementations.Services
             return categoryDtos.OrderBy(c => c.Name);
         }
 
+        public async Task<PaginatedResult<CategoryDto>> GetCategoriesWithPaginated(
+            GetCategoryListPaginatedQuery query)
+        {
+            var term = query.SearchTerm?.Trim();
+
+            IQueryable<Category> queryableCategories = _unit.CategoryRepository
+                .FindAllAsQuarable(c =>
+                (
+                    string.IsNullOrWhiteSpace(term) ||
+                    c.Name.Contains(term)
+                ), ["Products"]);
+
+            queryableCategories = (query.OrderField.Trim().ToLower(),
+                query.OrderBy.Trim().ToLower())
+               switch
+            {
+                ("name", "asc") => queryableCategories.OrderBy(c => c.Name),
+                ("name", "desc") => queryableCategories.OrderByDescending(c => c.Name),
+                ("productcount", "asc") => queryableCategories.OrderBy(c => c.Products.Count),
+                ("productcount", "desc") => queryableCategories.OrderByDescending(c => c.Products.Count),
+                ("createdat", "asc") => queryableCategories.OrderBy(c => c.CreatedAt),
+                ("createdat", "desc") => queryableCategories.OrderByDescending(c => c.CreatedAt),
+                _ => queryableCategories.OrderByDescending(c => c.Products.Count),
+            };
+
+            var paginated = await queryableCategories
+                   .ProjectTo<CategoryDto>(_mapper.ConfigurationProvider)
+                   .ToPaginatedListAsync(query.PageNumber, query.PageSize);
+
+            return paginated;
+        }
+
         public async Task<string> AddCategoryAsync(AddCategoryCommand categoryCommand)
         {
-            var category = _mapper.Map<Category>(categoryCommand);
+            var category = new Category
+            {
+                Name =  categoryCommand.Name,
+                ImageUrl =  await _fileService
+                    .UploadFileAsync(categoryCommand.File, "categories")
+            };
 
             await _unit.CategoryRepository.AddAsync(category);
             await _unit.CompleteAsync();
@@ -69,7 +113,13 @@ namespace Bustan.Infrastructure.Implementations.Services
                 .GetByIdAsync(categoryCommand.Id) ?? 
                 throw new NotFoundException("Category", categoryCommand.Id);
 
-            _mapper.Map(categoryCommand, category);
+            var newImageUrl = await _fileService.UpdateFileAsync(
+                categoryCommand.File,
+                "categories",
+                category.ImageUrl);
+
+            category.Name = categoryCommand.Name;
+            category.ImageUrl = newImageUrl;
 
             _unit.CategoryRepository.Update(category);
             await _unit.CompleteAsync();
@@ -80,6 +130,8 @@ namespace Bustan.Infrastructure.Implementations.Services
             var category = await _unit.CategoryRepository
                 .GetByIdAsync(id) ?? 
                 throw new NotFoundException("Category", id);
+
+            _fileService.DeleteFileUrl(category.ImageUrl);
 
             _unit.CategoryRepository.Delete(category);
             await _unit.CompleteAsync();

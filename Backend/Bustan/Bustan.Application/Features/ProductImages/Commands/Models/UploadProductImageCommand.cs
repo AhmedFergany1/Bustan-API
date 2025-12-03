@@ -10,6 +10,6 @@ namespace Bustan.Application.Features.ProductImages.Commands.Models
         [JsonIgnore]
         public string ProductId { get; set; } = string.Empty;
         public bool IsPrimary { get; set; } = false;
-        public IFormFile ImageUrl { get; set; } = null!;
+        public IFormFile File { get; set; } = null!;
     }
 }

@@ -26,7 +26,6 @@
     <Folder Include="Features\OfferProducts\Commands\Validators\" />
     <Folder Include="Features\OfferProducts\Queries\Models\" />
     <Folder Include="Features\OfferProducts\Queries\Handlers\" />
-    <Folder Include="Features\ProductImages\Commands\Validators\" />
     <Folder Include="Features\ProductImages\Queries\Handlers\" />
     <Folder Include="Features\ProductImages\Queries\Models\" />
     <Folder Include="Mappings\ProductImages\Commands\" />

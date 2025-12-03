@@ -8,7 +8,10 @@ namespace Bustan.Application.Mappings.Categories
     {
         public void GetCategoryByIdMapping()
         {
-            CreateMap<Category, CategoryDto>();
+            CreateMap<Category, CategoryDto>()
+                .ForMember(
+                    dest => dest.ProductCount,
+                    opt => opt.MapFrom(src => src.Products.Count));
         }
     }
 }
