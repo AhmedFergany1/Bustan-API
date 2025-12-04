@@ -16,12 +16,18 @@ namespace Bustan.Infrastructure.Implementations.Services
         private readonly IUnitOfWorkRepository _unit;
         private readonly IProductService _productService;
         private readonly IMapper _mapper;
+        private readonly ICurrentUserService _currentUserService;
 
-        public WishListService(IUnitOfWorkRepository unit, IMapper mapper, IProductService productService)
+        public WishListService(
+            IUnitOfWorkRepository unit,
+            IMapper mapper,
+            IProductService productService,
+            ICurrentUserService currentUserService)
         {
             _unit = unit;
             _mapper = mapper;
             _productService = productService;
+            _currentUserService = currentUserService;
         }
         public async Task<bool> IsExistAsync(string id)
         {
@@ -30,9 +36,11 @@ namespace Bustan.Infrastructure.Implementations.Services
         }
         public async Task<WishListProductsDto> GetWishListWithPaginatedItems(GetWishListProductsPaginatedByUserIdQuery request)
         {
+            var userId = _currentUserService.UserId;
+
             var wishList = await _unit.WishlistRepository
-                .FindAsync(w => w.AppUserId == request.AppUserId) ??
-                throw new NotFoundException("WishList of User", request.AppUserId);
+                .FindAsync(w => w.AppUserId == userId) ??
+                throw new NotFoundException("WishListOfUser", userId);
 
             IQueryable<WishlistProduct> querableWishListProduct = string.IsNullOrWhiteSpace(request.SearchTerm) ?
              _unit.WishlistProductRepository
@@ -89,18 +97,20 @@ namespace Bustan.Infrastructure.Implementations.Services
             var wishListProductsDto = new WishListProductsDto
             {
                 Id = wishList.Id,
-                AppUserId = request.AppUserId,
+                AppUserId = userId,
                 Items = cleanPaginated
             };
 
             return wishListProductsDto;
         }
 
-        public async Task ClearWishListByUserId(string userId)
+        public async Task ClearWishListByUserId()
         {
+            var userId = _currentUserService.UserId;
+
             var wishList = await _unit.WishlistRepository
                 .FindAsync(w => w.AppUserId == userId, ["WishlistProducts"]) ??
-                throw new NotFoundException("WishList of User", userId);
+                throw new NotFoundException("WishListOfUser", userId);
 
             foreach (var wish in wishList.WishlistProducts.ToList())
                 _unit.WishlistProductRepository.Delete(wish);

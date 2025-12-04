@@ -1,5 +1,5 @@
 ﻿using Bustan.Application.Features.CartItems.Commands.Models;
-using Bustan.Application.Interfaces.IUnitOfWorks;
+using Bustan.Application.Interfaces.IServices;
 using Bustan.Application.Resources;
 using FluentValidation;
 using Microsoft.Extensions.Localization;
@@ -8,15 +8,15 @@ namespace Bustan.Application.Features.CartItems.Commands.Validators
 {
     public class AddCartItemValidator : AbstractValidator<AddCartItemCommand>
     {
-        private readonly IUnitOfWorkService _unit;
+        private readonly IProductService _productService;
         private readonly IStringLocalizer<SharedResources> _stringLocalizer;
 
 
         public AddCartItemValidator(
-            IUnitOfWorkService unit,
+            IProductService productService,
             IStringLocalizer<SharedResources> stringLocalizer)
         {
-            _unit = unit;
+            _productService = productService;
             _stringLocalizer = stringLocalizer;
             ApplyValidationRules();
             ApplyCustomValidationRules();
@@ -33,7 +33,7 @@ namespace Bustan.Application.Features.CartItems.Commands.Validators
             RuleFor(ci => ci.ProductId)
                 .MustAsync(async (productId, cancellation) =>
                 {
-                    return await _unit.ProductService.IsExistAsync(productId);
+                    return await _productService.IsExistAsync(productId);
                 }).WithMessage(_stringLocalizer[SharedResourceKeys.ProductIdNotFound]);
         }
     }

@@ -15,12 +15,18 @@ namespace Bustan.Infrastructure.Implementations.Services
         private readonly IUnitOfWorkRepository _unit;
         private readonly IProductService _productService;
         private readonly IMapper _mapper;
+        private readonly ICurrentUserService _currentUserService;
 
-        public CartItemService(IUnitOfWorkRepository unit, IMapper mapper, IProductService productService)
+        public CartItemService(
+            IUnitOfWorkRepository unit,
+            IMapper mapper,
+            IProductService productService,
+            ICurrentUserService currentUserService)
         {
             _unit = unit;
             _mapper = mapper;
             _productService = productService;
+            _currentUserService = currentUserService;
         }
 
         public async Task<bool> IsExistAsync(string id)
@@ -41,9 +47,11 @@ namespace Bustan.Infrastructure.Implementations.Services
 
         public async Task<string> AddCartItemAsync(AddCartItemCommand cartItemCommand)
         {
+            var userId = _currentUserService.UserId;
+
             var cart = await _unit.CartRepository
-                .FindAsync(c => c.AppUserId == cartItemCommand.AppUserId, ["CartItems"])
-                ?? throw new NotFoundException("Cart of User", cartItemCommand.AppUserId);
+                .FindAsync(c => c.AppUserId == userId, ["CartItems"])
+                ?? throw new NotFoundException("CartOfUser", userId);
 
             var product = await _unit.ProductRepository.GetByIdAsync(cartItemCommand.ProductId)
                 ?? throw new NotFoundException("Product", cartItemCommand.ProductId);
@@ -81,9 +89,11 @@ namespace Bustan.Infrastructure.Implementations.Services
 
         public async Task UpdateCartItemAsync(UpdateCartItemCommand command)
         {
+            var userId = _currentUserService.UserId;
+
             var cart = await _unit.CartRepository
-                .FindAsync(c => c.AppUserId == command.AppUserId, ["CartItems"])
-                ?? throw new NotFoundException("Cart of User", command.AppUserId);
+                .FindAsync(c => c.AppUserId == userId, ["CartItems"])
+                ?? throw new NotFoundException("CartOfUser", userId);
 
             var cartItem = await _unit.CartItemRepository
                 .FindAsync(ci =>
@@ -119,11 +129,13 @@ namespace Bustan.Infrastructure.Implementations.Services
         }
 
 
-        public async Task DeleteCartItemAsync(string appUserId, string itemId)
+        public async Task DeleteCartItemAsync(string itemId)
         {
+            var appUserId = _currentUserService.UserId;
+
             var cart = await _unit.CartRepository
                 .FindAsync(c => c.AppUserId == appUserId, ["CartItems"])
-                ?? throw new NotFoundException("Cart of User", appUserId);
+                ?? throw new NotFoundException("CartOfUser", appUserId);
 
             var cartItem = await _unit.CartItemRepository
                .FindAsync(ci =>
@@ -141,9 +153,11 @@ namespace Bustan.Infrastructure.Implementations.Services
 
         public async Task<bool> CheckProductInCartItem(CheckProductInCartItemQuery query)
         {
+            var userId = _currentUserService.UserId;
+
             var cart = await _unit.CartRepository
-                 .FindAsync(c => c.AppUserId == query.AppUserId)
-                 ?? throw new NotFoundException("Cart of User", query.AppUserId);
+                 .FindAsync(c => c.AppUserId == userId)
+                 ?? throw new NotFoundException("CartOfUser", userId);
 
             var cartItem = await _unit.CartItemRepository
                .FindAsync(ci =>

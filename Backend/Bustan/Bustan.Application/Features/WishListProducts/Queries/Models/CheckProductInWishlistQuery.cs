@@ -3,7 +3,7 @@ using MediatR;
 
 namespace Bustan.Application.Features.WishListProducts.Queries.Models
 {
-    public record CheckProductInWishlistQuery(string AppUserId, string ProductId)
+    public record CheckProductInWishlistQuery(string ProductId)
         : IRequest<Response<bool>>
     {
     }

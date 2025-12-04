@@ -25,9 +25,9 @@ namespace Bustan.Application.Features.ProductImages.Commands.Validators
         public void ApplyCustomValidationRules()
         {
             RuleFor(c => c.File)
-                .NotNull().WithMessage(_stringLocalizer[SharedResourceKeys.Required])
+                .NotNull().WithMessage(_stringLocalizer[SharedResourceKeys.Required, _stringLocalizer[SharedResourceKeys.Image]])
                 .Must(file => file.Length > 0)
-                    .WithMessage(_stringLocalizer[SharedResourceKeys.Empty])
+                    .WithMessage(_stringLocalizer[SharedResourceKeys.Empty, _stringLocalizer[SharedResourceKeys.Image]])
                 .Must(BeAValidImage)
                     .WithMessage(_stringLocalizer[SharedResourceKeys.ImageValid]);
         }

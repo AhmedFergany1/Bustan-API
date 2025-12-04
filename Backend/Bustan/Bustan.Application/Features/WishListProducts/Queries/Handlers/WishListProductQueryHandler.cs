@@ -1,27 +1,22 @@
 ﻿using Bustan.Application.Common.Bases;
 using Bustan.Application.Features.WishListProducts.Queries.Models;
-using Bustan.Application.Interfaces.IUnitOfWorks;
+using Bustan.Application.Interfaces.IServices;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Bustan.Application.Features.WishListProducts.Queries.Handlers
 {
     public class WishListProductQueryHandler : ResponseHandler,
         IRequestHandler<CheckProductInWishlistQuery, Response<bool>>
     {
-        private readonly IUnitOfWorkService _unit;
+        private readonly IWishListProductService _wishListProductService;
 
-        public WishListProductQueryHandler(IUnitOfWorkService unit)
+        public WishListProductQueryHandler(IWishListProductService wishListProductService)
         {
-            _unit = unit;
+            _wishListProductService = wishListProductService;
         }
         public async Task<Response<bool>> Handle(CheckProductInWishlistQuery request, CancellationToken cancellationToken)
         {
-            var ifExist = await _unit.WishListProductService.CheckProductInWishlist(request);
+            var ifExist = await _wishListProductService.CheckProductInWishlist(request);
 
             return Success(ifExist);
         }

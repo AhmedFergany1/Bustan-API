@@ -1,6 +1,6 @@
 ﻿using Bustan.Application.Common.Bases;
 using Bustan.Application.Features.Products.Commands.Models;
-using Bustan.Application.Interfaces.IUnitOfWorks;
+using Bustan.Application.Interfaces.IServices;
 using Bustan.Application.Resources;
 using MediatR;
 using Microsoft.Extensions.Localization;
@@ -12,31 +12,31 @@ namespace Bustan.Application.Features.Products.Commands.Handlers
         IRequestHandler<UpdateProductCommand, Response<string>>,
         IRequestHandler<DeleteProductCommand, Response<string>>
     {
-        private readonly IUnitOfWorkService _unitOfWorkService;
+        private readonly IProductService _productService;
         private readonly IStringLocalizer<SharedResources> _stringLocalizer;
 
         public ProductCommandHandler(
-            IUnitOfWorkService unitOfWorkService,
+            IProductService productService,
             IStringLocalizer<SharedResources> stringLocalizer)
         {
-            _unitOfWorkService = unitOfWorkService;
+            _productService = productService;
             _stringLocalizer = stringLocalizer;
         }
         public async Task<Response<string>> Handle(AddProductCommand request, CancellationToken cancellationToken)
         {
-            var id = await _unitOfWorkService.ProductService.AddAsync(request);
+            var id = await _productService.AddAsync(request);
             return Created(id, _stringLocalizer[SharedResourceKeys.ProductCreated]);
         }
 
         public async Task<Response<string>> Handle(UpdateProductCommand request, CancellationToken cancellationToken)
         {
-            await _unitOfWorkService.ProductService.UpdateAsync(request);
+            await _productService.UpdateAsync(request);
             return Success(request.Id, _stringLocalizer[SharedResourceKeys.ProductUpdated]);
         }
 
         public async Task<Response<string>> Handle(DeleteProductCommand request, CancellationToken cancellationToken)
         {
-            await _unitOfWorkService.ProductService.DeleteAsync(request.Id);
+            await _productService.DeleteAsync(request.Id);
             return Deleted<string>(_stringLocalizer[SharedResourceKeys.ProductDeleted]);
         }
     }

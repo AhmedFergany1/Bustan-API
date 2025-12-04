@@ -1,5 +1,5 @@
 ﻿using Bustan.Application.Features.Offers.Commands.Models;
-using Bustan.Application.Interfaces.IUnitOfWorks;
+using Bustan.Application.Interfaces.IServices;
 using Bustan.Application.Resources;
 using Bustan.Domain.Enum;
 using FluentValidation;
@@ -9,15 +9,15 @@ namespace Bustan.Application.Features.Offers.Commands.Validators
 {
     public class AddOfferValidator : AbstractValidator<AddOfferCommand>
     {
-        private readonly IUnitOfWorkService _unit;
+        private readonly ICategoryService _categoryService;
         private readonly IStringLocalizer<SharedResources> _stringLocalizer;
 
 
         public AddOfferValidator(
-            IUnitOfWorkService unit,
+            ICategoryService categoryService,
             IStringLocalizer<SharedResources> stringLocalizer)
         {
-            _unit = unit;
+            _categoryService = categoryService;
             _stringLocalizer = stringLocalizer;
             ApplyValidationRules();
             ApplyCustomValidationRules();
@@ -26,18 +26,18 @@ namespace Bustan.Application.Features.Offers.Commands.Validators
         public void ApplyValidationRules()
         {
             RuleFor(s => s.Title)
-                .NotEmpty().WithMessage(_stringLocalizer[SharedResourceKeys.Required])
-                .NotNull().WithMessage(_stringLocalizer[SharedResourceKeys.Required])
+                .NotEmpty().WithMessage(_stringLocalizer[SharedResourceKeys.Empty, _stringLocalizer[SharedResourceKeys.Title]])
+                .NotNull().WithMessage(_stringLocalizer[SharedResourceKeys.Required, _stringLocalizer[SharedResourceKeys.Title]])
                 .MaximumLength(50).WithMessage(_stringLocalizer[SharedResourceKeys.TitleLength]);
 
             RuleFor(s => s.Description)
-                .NotEmpty().WithMessage(_stringLocalizer[SharedResourceKeys.Required])
-                .NotNull().WithMessage(_stringLocalizer[SharedResourceKeys.Required])
+                .NotEmpty().WithMessage(_stringLocalizer[SharedResourceKeys.Empty, _stringLocalizer[SharedResourceKeys.Description]])
+                .NotNull().WithMessage(_stringLocalizer[SharedResourceKeys.Required, _stringLocalizer[SharedResourceKeys.Description]])
                 .MaximumLength(200).WithMessage(_stringLocalizer[SharedResourceKeys.DescriptionLength]);
 
             RuleFor(s => s.Discount)
-                .NotEmpty().WithMessage(_stringLocalizer[SharedResourceKeys.Required])
-                .NotNull().WithMessage(_stringLocalizer[SharedResourceKeys.Required])
+                .NotEmpty().WithMessage(_stringLocalizer[SharedResourceKeys.Empty, _stringLocalizer[SharedResourceKeys.Discount]])
+                .NotNull().WithMessage(_stringLocalizer[SharedResourceKeys.Required, _stringLocalizer[SharedResourceKeys.Discount]])
                 .GreaterThan(0).WithMessage(_stringLocalizer[SharedResourceKeys.DescountLength])
                 .LessThanOrEqualTo(100).WithMessage(_stringLocalizer[SharedResourceKeys.DescountLength]);
 
@@ -52,7 +52,7 @@ namespace Bustan.Application.Features.Offers.Commands.Validators
                 RuleFor(o => o.CategoryId)
                     .NotEmpty().NotNull()
                     .WithMessage(_stringLocalizer[SharedResourceKeys.CategoryRequiredForCategoryOffer])
-                    .MustAsync(async (id, _) => await _unit.CategoryService.IsExistAsync(id))
+                    .MustAsync(async (id, _) => await _categoryService.IsExistAsync(id))
                     .WithMessage(_stringLocalizer[SharedResourceKeys.CategoryNotFound]);
             });
 

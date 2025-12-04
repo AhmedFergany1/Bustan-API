@@ -8,9 +8,12 @@ namespace Bustan.Domain.Enum
 {
     public enum OrderStatus
     {
-        Pending = 1,
-        Confirmed = 2,
-        Delivered = 3,
-        Cancelled = 4
+        Pending = 1,     // لسه داخل
+        Confirmed = 2,   // الأدمن قبله
+        Preparing = 3,   // بيتجهز
+        Shipped = 4,     // في الطريق
+        Delivered = 5,  // تم التسليم
+        Cancelled = 6,
+        Returned = 7
     }
 }

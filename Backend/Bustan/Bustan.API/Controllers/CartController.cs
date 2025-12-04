@@ -15,9 +15,6 @@ namespace Bustan.API.Controllers
         [HttpGet("paginated")]
         public async Task<IActionResult> GetCartItems([FromQuery]GetCartItemsPaginatedByUserId command)
         {
-            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            command.UserId = userId;
-
             var result = await Mediator.Send(command);
             return NewResult(result);
         }
@@ -25,9 +22,7 @@ namespace Bustan.API.Controllers
         [HttpGet("clear")]
         public async Task<IActionResult> ClearCart()
         {
-            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-
-            var result = await Mediator.Send(new ClearCartByUserId(userId));
+            var result = await Mediator.Send(new ClearCartByUserId());
             return NewResult(result);
         }
     }

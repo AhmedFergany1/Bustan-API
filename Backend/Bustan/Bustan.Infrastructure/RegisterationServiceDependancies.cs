@@ -11,6 +11,7 @@ using Microsoft.AspNetCore.Mvc.Routing;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
+using System.Security.Claims;
 using System.Text;
 
 namespace Bustan.Infrastructure
@@ -43,9 +44,6 @@ namespace Bustan.Infrastructure
             configuration.GetSection(nameof(jwtSettings)).Bind(jwtSettings);
             services.AddSingleton(jwtSettings);
 
-            // Email Service 
-            services.Configure<EmailSettings>(configuration.GetSection("EmailSettings"));
-            services.AddScoped<IEmailService, EmailService>();
 
             services.AddScoped<IAuthenticationService, AuthenticationService>();
 
@@ -87,6 +85,7 @@ namespace Bustan.Infrastructure
                    ValidAudience = jwtSettings.Audience,
                    ValidateAudience = jwtSettings.ValidateAudience,
                    ValidateLifetime = jwtSettings.ValidateLifeTime,
+                   RoleClaimType = ClaimTypes.Role
                };
            });
 

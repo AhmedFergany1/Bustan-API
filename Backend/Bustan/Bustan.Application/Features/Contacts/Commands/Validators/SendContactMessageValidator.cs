@@ -17,19 +17,19 @@ namespace Bustan.Application.Features.Contacts.Commands.Validators
         public void ApplyValidationRules()
         {
             RuleFor(s => s.Name)
-                .NotEmpty().WithMessage(_stringLocalizer[SharedResourceKeys.UserNameRequired])
+                .NotEmpty().WithMessage(_stringLocalizer[SharedResourceKeys.Empty, _stringLocalizer[SharedResourceKeys.Name]])
                 .MaximumLength(50).WithMessage(_stringLocalizer[SharedResourceKeys.UserNameInValid]);
 
             RuleFor(s => s.PhoneNumber)
-                .NotEmpty().WithMessage(_stringLocalizer[SharedResourceKeys.Required])
+                .NotEmpty().WithMessage(_stringLocalizer[SharedResourceKeys.Empty, _stringLocalizer[SharedResourceKeys.PhoneNumber]])
                 .MaximumLength(13).WithMessage(_stringLocalizer[SharedResourceKeys.PhoneNumberInValid]);
 
             RuleFor(s => s.Address)
-                .NotEmpty().WithMessage(_stringLocalizer[SharedResourceKeys.Required])
+                .NotEmpty().WithMessage(_stringLocalizer[SharedResourceKeys.Empty, _stringLocalizer[SharedResourceKeys.Address]])
                 .MaximumLength(150).WithMessage(_stringLocalizer[SharedResourceKeys.AddressInValid]);
 
             RuleFor(s => s.Message)
-                .NotEmpty().WithMessage(_stringLocalizer[SharedResourceKeys.Required])
+                .NotEmpty().WithMessage(_stringLocalizer[SharedResourceKeys.Empty, _stringLocalizer[SharedResourceKeys.Message]])
                 .MaximumLength(300).WithMessage(_stringLocalizer[SharedResourceKeys.MessageInValid]);
         }
     }

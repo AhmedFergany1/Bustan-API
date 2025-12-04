@@ -1,6 +1,6 @@
 ﻿using Bustan.Application.Common.Bases;
 using Bustan.Application.Features.ProductImages.Commands.Models;
-using Bustan.Application.Interfaces.IUnitOfWorks;
+using Bustan.Application.Interfaces.IServices;
 using Bustan.Application.Resources;
 using MediatR;
 using Microsoft.Extensions.Localization;
@@ -12,14 +12,14 @@ namespace Bustan.Application.Features.ProductImages.Commands.Handlers
         IRequestHandler<DeleteProductImageCommand, Response<string>>,
         IRequestHandler<UpdatePrimeProductImageCommand, Response<string>>
     {
-        private readonly IUnitOfWorkService _unit;
+        private readonly IProductImageService _productImageService;
         private readonly IStringLocalizer<SharedResources> _stringLocalizer;
 
         public ProductImageCommandHandler(
-            IUnitOfWorkService unit,
+            IProductImageService productImageService,
             IStringLocalizer<SharedResources> stringLocalizer)
         {
-            _unit = unit;
+            _productImageService = productImageService;
             _stringLocalizer = stringLocalizer;
         }
         public async Task<Response<string>> Handle(UploadProductImageCommand request, CancellationToken cancellationToken)
@@ -27,7 +27,7 @@ namespace Bustan.Application.Features.ProductImages.Commands.Handlers
             if(request.File == null || request.File.Length == 0)
                 return BadRequest<string>(_stringLocalizer[SharedResourceKeys.NoImageUploaded]);
 
-            var productImageId = await _unit.ProductImageService
+            var productImageId = await _productImageService
                 .UploadProductImage(request);
 
             return Success(productImageId, _stringLocalizer[SharedResourceKeys.ProductImageAdded]);
@@ -35,7 +35,7 @@ namespace Bustan.Application.Features.ProductImages.Commands.Handlers
 
         public async Task<Response<string>> Handle(DeleteProductImageCommand request, CancellationToken cancellationToken)
         {
-            await _unit.ProductImageService
+            await _productImageService
                 .DeleteProductImage(request);
 
             return Deleted<string>(_stringLocalizer[SharedResourceKeys.ProductImageDeleted]);
@@ -43,7 +43,7 @@ namespace Bustan.Application.Features.ProductImages.Commands.Handlers
 
         public async Task<Response<string>> Handle(UpdatePrimeProductImageCommand request, CancellationToken cancellationToken)
         {
-           var imageId = await _unit.ProductImageService
+           var imageId = await _productImageService
                 .UpdatePrimeProductImage(request);
 
             return Success(imageId, _stringLocalizer[SharedResourceKeys.ImagePrimeUpdated]);

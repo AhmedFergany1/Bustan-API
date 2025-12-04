@@ -1,5 +1,5 @@
 ﻿using Bustan.Application.Features.Products.Commands.Models;
-using Bustan.Application.Interfaces.IUnitOfWorks;
+using Bustan.Application.Interfaces.IServices;
 using Bustan.Application.Resources;
 using FluentValidation;
 using Microsoft.Extensions.Localization;
@@ -8,16 +8,22 @@ namespace Bustan.Application.Features.Products.Commands.Validators
 {
     public class UpdateProductValidator : AbstractValidator<UpdateProductCommand>
     {
-        private readonly IUnitOfWorkService _unit;
+        private readonly IProductService _productService;
+        private readonly ICategoryService _categoryService;
+        private readonly ISupplierService _supplierService;
         private readonly IStringLocalizer<SharedResources> _localizer;
 
-
         public UpdateProductValidator(
-            IUnitOfWorkService unit,
-            IStringLocalizer<SharedResources> localizer) 
+            IProductService productService,
+            ICategoryService categoryService,
+            ISupplierService supplierService,
+            IStringLocalizer<SharedResources> localizer)
         {
-            _unit = unit;
+            _productService = productService;
+            _categoryService = categoryService;
+            _supplierService = supplierService;
             _localizer = localizer;
+
             ApplyValidationRules();
             ApplyCustomValidationRules();
         }
@@ -66,15 +72,15 @@ namespace Bustan.Application.Features.Products.Commands.Validators
         public void ApplyCustomValidationRules()
         {
             RuleFor(p => p.Name)
-                .MustAsync(async (model, name, _) => !await _unit.ProductService.IsNameExistAsync(name, model.Id))
+                .MustAsync(async (model, name, _) => !await _productService.IsNameExistAsync(name, model.Id))
                 .WithMessage(_localizer[SharedResourceKeys.AlreadyExists, _localizer[SharedResourceKeys.ProductName]]);
 
             RuleFor(p => p.CategoryId)
-               .MustAsync(async (id, _) => await _unit.CategoryService.IsExistAsync(id))
+               .MustAsync(async (id, _) => await _categoryService.IsExistAsync(id))
                .WithMessage(_localizer[SharedResourceKeys.NotExist, _localizer[SharedResourceKeys.CategoryId]]);
 
             RuleFor(p => p.SupplierId)
-               .MustAsync(async (id, _) => await _unit.SupplierService.IsExistAsync(id))
+               .MustAsync(async (id, _) => await _supplierService.IsExistAsync(id))
                .WithMessage(_localizer[SharedResourceKeys.NotExist, _localizer[SharedResourceKeys.SupplierId]]);
         }
     }
