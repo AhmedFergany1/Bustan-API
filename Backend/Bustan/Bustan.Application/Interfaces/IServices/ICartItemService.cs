@@ -10,7 +10,7 @@ namespace Bustan.Application.Interfaces.IServices
         Task<bool> IsExistAsync(string id);
         Task<string> AddCartItemAsync(AddCartItemCommand cartItemCommand);
         Task UpdateCartItemAsync(UpdateCartItemCommand cartItemCommand);
-        Task DeleteCartItemAsync(string appUserId, string itemId);
+        Task DeleteCartItemAsync(string itemId);
         Task<bool> CheckProductInCartItem(CheckProductInCartItemQuery query);
     }
 }

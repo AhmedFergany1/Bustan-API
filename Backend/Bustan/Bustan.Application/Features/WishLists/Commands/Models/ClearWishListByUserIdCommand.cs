@@ -3,7 +3,7 @@ using MediatR;
 
 namespace Bustan.Application.Features.WishLists.Commands.Models
 {
-    public record ClearWishListByUserIdCommand(string AppUserId)
+    public record ClearWishListByUserIdCommand()
         : IRequest<Response<string>>
     {
     }

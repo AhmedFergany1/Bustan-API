@@ -1,5 +1,5 @@
 ﻿using Bustan.Application.Features.AppUsers.Command.Models;
-using Bustan.Application.Interfaces.IUnitOfWorks;
+using Bustan.Application.Interfaces.IServices;
 using Bustan.Application.Resources;
 using FluentValidation;
 using Microsoft.Extensions.Localization;
@@ -8,14 +8,14 @@ namespace Bustan.Application.Features.AppUsers.Command.Validators
 {
     public class AddAppUserValidator : AbstractValidator<AddAppUserCommand>
     {
-        private readonly IUnitOfWorkService _unit;
+        private readonly IAppUserService _appUserService;
         private readonly IStringLocalizer<SharedResources> _stringLocalizer;
 
         public AddAppUserValidator(
-            IUnitOfWorkService unit,
+            IAppUserService appUserService,
             IStringLocalizer<SharedResources> stringLocalizer)
         {
-            _unit = unit;
+            _appUserService = appUserService;
             _stringLocalizer = stringLocalizer;
             ApplyValidationRules();
             ApplyCustomValidationRules();
@@ -54,14 +54,14 @@ namespace Bustan.Application.Features.AppUsers.Command.Validators
             RuleFor(c => c.UserName)
                 .MustAsync(async (userName, cancellation) =>
                 {
-                    return !await _unit.AppUserService.IsNameExistAsync(userName);
+                    return !await _appUserService.IsNameExistAsync(userName);
                 })
                 .WithMessage(_stringLocalizer[SharedResourceKeys.UserNameAlreadyExists]);
 
             RuleFor(c => c.Email)
                 .MustAsync(async (email, cancellation) =>
                 {
-                    return !await _unit.AppUserService.IsEmailExistAsync(email);
+                    return !await _appUserService.IsEmailExistAsync(email);
                 })
                 .WithMessage(_stringLocalizer[SharedResourceKeys.EmailAlreadyExists]);
 

@@ -1,5 +1,5 @@
 ﻿using Bustan.Application.Features.AppUsers.Command.Models;
-using Bustan.Application.Interfaces.IUnitOfWorks;
+using Bustan.Application.Interfaces.IServices;
 using Bustan.Application.Resources;
 using FluentValidation;
 using Microsoft.Extensions.Localization;
@@ -8,14 +8,14 @@ namespace Bustan.Application.Features.AppUsers.Command.Validators
 {
     public class UpdateAppUserValidator : AbstractValidator<UpdateAppUserCommand>
     {
-        private readonly IUnitOfWorkService _unit;
+        private readonly IAppUserService _appUserService;
         private readonly IStringLocalizer<SharedResources> _stringLocalizer;
 
         public UpdateAppUserValidator(
-            IUnitOfWorkService unit,
+            IAppUserService appUserService,
             IStringLocalizer<SharedResources> stringLocalizer)
         {
-            _unit = unit;
+            _appUserService = appUserService;
             _stringLocalizer = stringLocalizer;
             ApplyValidationRules();
             ApplyCustomValidationRules();
@@ -44,7 +44,7 @@ namespace Bustan.Application.Features.AppUsers.Command.Validators
             RuleFor(c => c.UserName)
                 .MustAsync(async (model, userName, cancellation) =>
                 {
-                    return !await _unit.AppUserService.IsNameExistAsync(userName, model.Id);
+                    return !await _appUserService.IsNameExistAsync(userName, model.Id);
                 })
                 .WithMessage(_stringLocalizer[SharedResourceKeys.UserNameAlreadyExists]);
         }

@@ -15,11 +15,9 @@ namespace Bustan.API.Controllers
     public class WishListProductsController : AppControllerBase
     {
         [HttpGet("products/paginated")]
-        public async Task<IActionResult> GetAllWishListProducts([FromQuery] GetWishListProductsPaginatedByUserIdQuery command)
+        public async Task<IActionResult> GetAllWishListProducts(
+            [FromQuery] GetWishListProductsPaginatedByUserIdQuery command)
         {
-            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            command.AppUserId = userId;
-
             var result = await Mediator.Send(command);
             return NewResult(result);
         }
@@ -27,27 +25,20 @@ namespace Bustan.API.Controllers
         [HttpGet("products/clear")]
         public async Task<IActionResult> ClearWishListProducts()
         {
-            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-
-            var result = await Mediator.Send(new ClearWishListByUserIdCommand(userId));
+            var result = await Mediator.Send(new ClearWishListByUserIdCommand());
             return NewResult(result);
         }
 
         [HttpGet("products/{productId}/exists")]
         public async Task<IActionResult> IsProductExistsInWishList([FromRoute] string productId)
         {
-            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-
-            var result = await Mediator.Send(new CheckProductInWishlistQuery(userId, productId));
+            var result = await Mediator.Send(new CheckProductInWishlistQuery(productId));
             return NewResult(result);
         }
 
         [HttpPost("products")]
         public async Task<IActionResult> AddProductToWishList([FromBody] AddWishListProductCommand command)
         {
-            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            command.AppUserId = userId;
-
             var result = await Mediator.Send(command);
             return NewResult(result);
         }
@@ -55,9 +46,8 @@ namespace Bustan.API.Controllers
         [HttpDelete("products/{ProductId}")]
         public async Task<IActionResult> DeleteProductFromWishList([FromRoute] string productId)
         {
-            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-
-            var result = await Mediator.Send(new DeleteWishListProductCommand(productId, userId));
+            var result = await Mediator.Send(
+                new DeleteWishListProductCommand(productId));
             return NewResult(result);
         }
     }

@@ -16,11 +16,15 @@ namespace Bustan.Infrastructure.Implementations.Services
     {
         private readonly IUnitOfWorkRepository _unit;
         private readonly IMapper _mapper;
-
-        public CartService(IUnitOfWorkRepository unit, IMapper mapper)
+        private readonly ICurrentUserService _currentUserService;
+        public CartService(
+            IUnitOfWorkRepository unit,
+            IMapper mapper,
+            ICurrentUserService currentUserService)
         {
             _unit = unit;
             _mapper = mapper;
+            _currentUserService = currentUserService;
         }
 
         public async Task<bool> IsExistAsync(string id)
@@ -29,10 +33,13 @@ namespace Bustan.Infrastructure.Implementations.Services
                 .IsExistByIdAsync(id);
         }
 
-        public async Task ClearCartByUserId(string userId)
+        public async Task ClearCartByUserId()
         {
-            var cart = await _unit.CartRepository.FindAsync(c => c.AppUserId == userId, ["CartItems"]) ??
-                throw new NotFoundException("Cart of User", userId);
+            var userId = _currentUserService.UserId;
+
+            var cart = await _unit.CartRepository
+                .FindAsync(c => c.AppUserId == userId, ["CartItems"]) ??
+                throw new NotFoundException("CartOfUser", userId);
 
             foreach (var item in cart.CartItems.ToList())
                 _unit.CartItemRepository.Delete(item);
@@ -46,9 +53,11 @@ namespace Bustan.Infrastructure.Implementations.Services
 
         public async Task<CartDto> GetCartWithPaginatedItems(GetCartItemsPaginatedByUserId request)
         {
+            var userId = _currentUserService.UserId;
+
             var cart = await _unit.CartRepository
-                .FindAsync(c => c.AppUserId == request.UserId)
-                ?? throw new NotFoundException("Cart of User", request.UserId);
+                .FindAsync(c => c.AppUserId == userId)
+                ?? throw new NotFoundException("CartOfUser", userId);
 
             IQueryable<CartItem> query = _unit.CartItemRepository
                 .FindAllAsQuarable(c => c.CartId == cart.Id)

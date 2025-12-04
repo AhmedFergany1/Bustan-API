@@ -11,16 +11,41 @@ namespace Bustan.Infrastructure.EntityConfigurations
             builder.HasKey(oi => oi.Id);
 
             builder.Property(oi => oi.Quantity)
-               .IsRequired();
+                .IsRequired()
+                .HasDefaultValue(1);
 
             builder.Property(oi => oi.UnitPrice)
-               .HasColumnType("decimal(18,2)");
+                .IsRequired()
+                .HasPrecision(18, 2);
+            
+            builder.Property(oi => oi.FinalUnitPrice)
+                .IsRequired()
+                .HasPrecision(18, 2);  
 
             builder.Property(oi => oi.SubTotal)
-               .HasColumnType("decimal(18,2)");
+                .IsRequired()
+                .HasPrecision(18, 2);
+
+            builder.Property(oi => oi.FinalSubTotal)
+                .IsRequired()
+                .HasPrecision(18, 2);
 
             builder.Property(oi => oi.Discount)
-               .HasColumnType("decimal(18,2)");
+                .HasPrecision(5, 2)   
+                .HasDefaultValue(0); 
+
+            builder.Property(oi => oi.DiscountAmount)
+                .HasPrecision(18, 2)
+                .HasDefaultValue(0);
+
+            builder.HasIndex(oi => oi.OrderId);
+            builder.HasIndex(oi => oi.ProductId);
+
+            builder.ToTable(t =>
+            {
+                t.HasCheckConstraint("CK_OrderItem_Discount_Percentage",
+                    "Discount >= 0 AND Discount <= 100");
+            });
         }
     }
 }

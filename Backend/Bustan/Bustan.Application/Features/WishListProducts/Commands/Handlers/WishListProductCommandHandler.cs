@@ -1,6 +1,6 @@
 ﻿using Bustan.Application.Common.Bases;
 using Bustan.Application.Features.WishListProducts.Commands.Models;
-using Bustan.Application.Interfaces.IUnitOfWorks;
+using Bustan.Application.Interfaces.IServices;
 using Bustan.Application.Resources;
 using MediatR;
 using Microsoft.Extensions.Localization;
@@ -11,20 +11,20 @@ namespace Bustan.Application.Features.WishListProducts.Commands.Handlers
         IRequestHandler<AddWishListProductCommand, Response<string>>,
         IRequestHandler<DeleteWishListProductCommand, Response<string>>
     {
-        private readonly IUnitOfWorkService _unit;
+        private readonly IWishListProductService _wishListProduct;
         private readonly IStringLocalizer<SharedResources> _stringLocalizer;
 
 
         public WishListProductCommandHandler(
-            IUnitOfWorkService unit,
+            IWishListProductService wishListProduct,
             IStringLocalizer<SharedResources> stringLocalizer)
         {
-            _unit = unit;
+            _wishListProduct = wishListProduct;
             _stringLocalizer = stringLocalizer;
         }
         public async Task<Response<string>> Handle(AddWishListProductCommand request, CancellationToken cancellationToken)
         {
-            var wishListProductId = await _unit.WishListProductService
+            var wishListProductId = await _wishListProduct
                 .AddWishListProductAsync(request);
 
             return Success(wishListProductId, _stringLocalizer[SharedResourceKeys.ProductAddedToWishList]);
@@ -32,7 +32,7 @@ namespace Bustan.Application.Features.WishListProducts.Commands.Handlers
 
         public async Task<Response<string>> Handle(DeleteWishListProductCommand request, CancellationToken cancellationToken)
         {
-           await _unit.WishListProductService
+           await _wishListProduct
                 .DeleteWishListProductAsync(request);
 
             return Deleted<string>(_stringLocalizer[SharedResourceKeys.ProductDeletedFromWishList]);

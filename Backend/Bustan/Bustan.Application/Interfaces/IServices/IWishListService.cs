@@ -7,6 +7,6 @@ namespace Bustan.Application.Interfaces.IServices
     {
         Task<bool> IsExistAsync(string id);
         Task<WishListProductsDto> GetWishListWithPaginatedItems(GetWishListProductsPaginatedByUserIdQuery request);
-        Task ClearWishListByUserId(string userId);
+        Task ClearWishListByUserId();
     }
 }

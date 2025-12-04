@@ -1,5 +1,6 @@
 ﻿using Bustan.Application.Common.Bases;
 using Bustan.Application.Features.CartItems.Commands.Models;
+using Bustan.Application.Interfaces.IServices;
 using Bustan.Application.Interfaces.IUnitOfWorks;
 using Bustan.Application.Resources;
 using MediatR;
@@ -12,34 +13,34 @@ namespace Bustan.Application.Features.CartItems.Commands.Handlers
         IRequestHandler<UpdateCartItemCommand, Response<string>>,
         IRequestHandler<DeleteCartItemCommand, Response<string>>
     {
-        private readonly IUnitOfWorkService _unit;
+        private readonly ICartItemService _cartItemService;
         private readonly IStringLocalizer<SharedResources> _stringLocalizer;
 
 
         public CartItemCommandHandler(
-            IUnitOfWorkService unit,
+            ICartItemService cartItemService,
             IStringLocalizer<SharedResources> stringLocalizer)
         {
-            _unit = unit;
+            _cartItemService = cartItemService;
             _stringLocalizer = stringLocalizer;
         }
         public async Task<Response<string>> Handle(AddCartItemCommand request, CancellationToken cancellationToken)
         {
-            var cartId = await _unit.CartItemService.AddCartItemAsync(request);
+            var cartId = await _cartItemService.AddCartItemAsync(request);
 
             return Success(cartId, _stringLocalizer[SharedResourceKeys.CartItemAdded]);
         }
 
         public async Task<Response<string>> Handle(UpdateCartItemCommand request, CancellationToken cancellationToken)
         {
-            await _unit.CartItemService.UpdateCartItemAsync(request);
+            await _cartItemService.UpdateCartItemAsync(request);
 
             return Success(request.ItemId, _stringLocalizer[SharedResourceKeys.CartItemUpdated]);
         }
 
         public async Task<Response<string>> Handle(DeleteCartItemCommand request, CancellationToken cancellationToken)
         {
-            await _unit.CartItemService.DeleteCartItemAsync(request.AppUserId, request.ItemId);
+            await _cartItemService.DeleteCartItemAsync(request.ItemId);
 
             return Deleted<string>(_stringLocalizer[SharedResourceKeys.CartItemDeleted]);
         }

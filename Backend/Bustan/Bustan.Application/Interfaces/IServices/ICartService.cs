@@ -6,7 +6,7 @@ namespace Bustan.Application.Interfaces.IServices
     public interface ICartService
     {
         Task<bool> IsExistAsync(string id);
-        Task ClearCartByUserId(string userId);
+        Task ClearCartByUserId();
         Task<CartDto> GetCartWithPaginatedItems(GetCartItemsPaginatedByUserId request);
     }
 }

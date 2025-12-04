@@ -3,6 +3,7 @@ using Bustan.Application.Common.Bases;
 using Bustan.Application.Common.Pagination;
 using Bustan.Application.Features.AppUsers.Queries.Models;
 using Bustan.Application.Features.AppUsers.Queries.Results;
+using Bustan.Application.Interfaces.IServices;
 using Bustan.Application.Interfaces.IUnitOfWorks;
 using Bustan.Application.Resources;
 using Bustan.Domain.Entities;
@@ -17,18 +18,18 @@ namespace Bustan.Application.Features.AppUsers.Queries.Handlers
         IRequestHandler<GetAppUserPaginatedQuery, PaginatedResult<AppUserDto>>
 
     {
-        private readonly IUnitOfWorkService _unit;
+        private readonly IAppUserService _userService;
         private readonly IMapper _mapper;
         private readonly UserManager<AppUser> _userManager;
         private readonly IStringLocalizer<SharedResources> _stringLocalizer;
 
-        public AppUserQueryHandler
-            (IUnitOfWorkService unit,
+        public AppUserQueryHandler(
+            IAppUserService userService,
             IMapper mapper,
             UserManager<AppUser> userManager,
             IStringLocalizer<SharedResources> stringLocalizer)
         {
-            _unit = unit;
+            _userService = userService;
             _mapper = mapper;
             _userManager = userManager;
             _stringLocalizer = stringLocalizer;
@@ -47,7 +48,7 @@ namespace Bustan.Application.Features.AppUsers.Queries.Handlers
 
         public Task<PaginatedResult<AppUserDto>> Handle(GetAppUserPaginatedQuery request, CancellationToken cancellationToken)
         {
-            var paginatedAppUsers = _unit.AppUserService
+            var paginatedAppUsers = _userService
                 .GetAppUserDtoPaginatedResponse(request, request.IsBlocked);
 
             return paginatedAppUsers;
