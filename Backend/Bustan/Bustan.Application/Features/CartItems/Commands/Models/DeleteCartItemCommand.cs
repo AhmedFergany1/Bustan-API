@@ -3,7 +3,7 @@ using MediatR;
 
 namespace Bustan.Application.Features.CartItems.Commands.Models
 {
-    public record DeleteCartItemCommand(string AppUserId, string ItemId)
+    public record DeleteCartItemCommand(string ItemId)
         : IRequest<Response<string>>
     {
     }

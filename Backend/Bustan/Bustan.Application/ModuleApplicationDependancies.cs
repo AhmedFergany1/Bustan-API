@@ -6,6 +6,7 @@ using Bustan.Application.Mappings.Carts;
 using Bustan.Application.Mappings.Categories;
 using Bustan.Application.Mappings.OfferProducts;
 using Bustan.Application.Mappings.Offers;
+using Bustan.Application.Mappings.Orders;
 using Bustan.Application.Mappings.ProductImages;
 using Bustan.Application.Mappings.Products;
 using Bustan.Application.Mappings.Suppliers;
@@ -36,6 +37,7 @@ namespace Bustan.Application
                 op.AddProfile<OfferProductProfile>();
                 op.AddProfile<ProductImageProfile>();
                 op.AddProfile<AuthenticationProfile>();
+                op.AddProfile<OrderProfile>();
             });
 
             //Configuration Of Mediator

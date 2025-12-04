@@ -80,11 +80,6 @@ namespace Bustan.Infrastructure.Implementations.Services
         {
             IQueryable<Product> queryableProducts;
 
-            if (request == null)
-            {
-                throw new Exception("Request Is Null!");
-            }
-
             queryableProducts = string.IsNullOrWhiteSpace(request.SearchTerm) ?
              _unit.ProductRepository
                 .FindAllAsQuarable()

@@ -2,7 +2,7 @@
 using Bustan.Application.Common.Pagination;
 using Bustan.Application.Features.Suppliers.Queries.Models;
 using Bustan.Application.Features.Suppliers.Queries.Results;
-using Bustan.Application.Interfaces.IUnitOfWorks;
+using Bustan.Application.Interfaces.IServices;
 using Bustan.Application.Resources;
 using MediatR;
 using Microsoft.Extensions.Localization;
@@ -13,19 +13,19 @@ namespace Bustan.Application.Features.Suppliers.Queries.Handlers
         IRequestHandler<GetSupplierByIdQuery, Response<SupplierDto>>,
         IRequestHandler<GetSupplierListPaginatedQuery, PaginatedResult<SupplierDto>>
     {
-        private readonly IUnitOfWorkService _unit;
+        private readonly ISupplierService _supplierService;
         private readonly IStringLocalizer<SharedResources> _stringLocalizer;
 
         public SupplierQueryHandler(
-            IUnitOfWorkService unit,
+            ISupplierService supplierService,
             IStringLocalizer<SharedResources> stringLocalizer)
         {
-            _unit = unit;
+            _supplierService = supplierService;
             _stringLocalizer = stringLocalizer;
         }
         public async Task<Response<SupplierDto>> Handle(GetSupplierByIdQuery request, CancellationToken cancellationToken)
         {
-            var supplier = await _unit.SupplierService
+            var supplier = await _supplierService
                 .GetByIdAsync(request.Id);
 
             if (supplier is null)
@@ -36,7 +36,7 @@ namespace Bustan.Application.Features.Suppliers.Queries.Handlers
 
         public Task<PaginatedResult<SupplierDto>> Handle(GetSupplierListPaginatedQuery request, CancellationToken cancellationToken)
         {
-            var paginatedSuppliers = _unit.SupplierService
+            var paginatedSuppliers = _supplierService
                 .GetSupplierDtoPaginatedResponse(request);
 
             return paginatedSuppliers;

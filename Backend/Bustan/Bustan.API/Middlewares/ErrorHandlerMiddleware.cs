@@ -1,7 +1,9 @@
 ﻿using Bustan.Application.Common.Bases;
 using Bustan.Application.Common.Exceptions;
 using Bustan.Application.Common.Extensions;
+using Bustan.Application.Resources;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 using System.Net;
 using System.Text.Json;
 using ValidationException = FluentValidation.ValidationException;
@@ -11,10 +13,14 @@ namespace Bustan.API.Middlewares
     public class ErrorHandlerMiddleware
     {
         private readonly RequestDelegate _next;
+        private readonly IStringLocalizer<SharedResources> _localizer;
 
-        public ErrorHandlerMiddleware(RequestDelegate next)
+        public ErrorHandlerMiddleware(
+            RequestDelegate next,
+            IStringLocalizer<SharedResources> localizer)
         {
             _next = next;
+            _localizer = localizer;
         }
 
         public async Task InvokeAsync(HttpContext context)
@@ -46,9 +52,38 @@ namespace Bustan.API.Middlewares
                         break;
 
                     case NotFoundException e:
-                        responseModel.Message = e.Message;
+                        var message = e.Key != null
+                            ? _localizer[SharedResourceKeys.NotFoundExWithKey,
+                                e.EntityName, e.Key]
+                            : _localizer[SharedResourceKeys.NotFoundEx, e.EntityName];
+
+                        responseModel.Message = message;
                         responseModel.StatusCode = HttpStatusCode.NotFound;
                         response.StatusCode = (int)HttpStatusCode.NotFound;
+                        break;
+
+                    case InsufficientStockException e:
+
+                        responseModel.Message =_localizer[SharedResourceKeys
+                            .InsufficientStock,
+                                e.ProductName,
+                                e.Available,
+                                e.Requested
+                            ];
+                        responseModel.StatusCode = HttpStatusCode.Conflict;
+                        response.StatusCode = (int)HttpStatusCode.Conflict;
+                        break;
+
+                    case PriceChangedException e:
+
+                        responseModel.Message =_localizer[SharedResourceKeys
+                            .PriceChanged,
+                                e.ProductName,
+                                e.OldPrice.ToString("0.00"),
+                                e.NewPrice.ToString("0.00")
+                            ];
+                        responseModel.StatusCode = HttpStatusCode.Conflict;
+                        response.StatusCode = (int)HttpStatusCode.Conflict;
                         break;
 
                     case ForbiddenException e:

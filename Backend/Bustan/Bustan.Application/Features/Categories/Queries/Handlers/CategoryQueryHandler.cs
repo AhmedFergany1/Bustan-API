@@ -2,7 +2,7 @@
 using Bustan.Application.Common.Pagination;
 using Bustan.Application.Features.Categories.Queries.Models;
 using Bustan.Application.Features.Categories.Queries.Results;
-using Bustan.Application.Interfaces.IUnitOfWorks;
+using Bustan.Application.Interfaces.IServices;
 using MediatR;
 
 namespace Bustan.Application.Features.Categories.Queries.Handlers
@@ -12,15 +12,15 @@ namespace Bustan.Application.Features.Categories.Queries.Handlers
         IRequestHandler<GetCategoryListQuery, Response<IEnumerable<CategoryDto>>>,
         IRequestHandler<GetCategoryListPaginatedQuery, PaginatedResult<CategoryDto>>
     {
-        private readonly IUnitOfWorkService _unit;
+        private readonly ICategoryService _categoryService;
 
-        public CategoryQueryHandler(IUnitOfWorkService unit)
+        public CategoryQueryHandler(ICategoryService categoryService)
         {
-            _unit = unit;
+            _categoryService = categoryService;
         }
         public async Task<Response<CategoryDto>> Handle(GetCategoryByIdQuery request, CancellationToken cancellationToken)
         {
-            var categoryDto = await _unit.CategoryService
+            var categoryDto = await _categoryService
                 .GetByIdAsync(request.Id);
 
             return Success(categoryDto);
@@ -28,7 +28,7 @@ namespace Bustan.Application.Features.Categories.Queries.Handlers
 
         public async Task<Response<IEnumerable<CategoryDto>>> Handle(GetCategoryListQuery request, CancellationToken cancellationToken)
         {
-            var categoryDtos = await _unit.CategoryService
+            var categoryDtos = await _categoryService
                 .GetAllAsync();
 
             return Success(categoryDtos);
@@ -36,7 +36,7 @@ namespace Bustan.Application.Features.Categories.Queries.Handlers
 
         public Task<PaginatedResult<CategoryDto>> Handle(GetCategoryListPaginatedQuery request, CancellationToken cancellationToken)
         {
-            var paginatedResult = _unit.CategoryService
+            var paginatedResult = _categoryService
                 .GetCategoriesWithPaginated(request);
 
             return paginatedResult;

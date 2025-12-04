@@ -121,7 +121,7 @@
     <value>العنوان يجب ألا يزيد عن 150 حرف</value>
   </data>
   <data name="AlreadyExists" xml:space="preserve">
-    <value>موجود بالفعل</value>
+    <value>{0} موجود بالفعل.</value>
   </data>
   <data name="CartCleared" xml:space="preserve">
     <value>تم إفراغ السلة بنجاح</value>
@@ -183,6 +183,12 @@
   <data name="ContactSuccess" xml:space="preserve">
     <value>تم التواصل معنا بنجاح</value>
   </data>
+  <data name="DataRetrievedSuccessfully" xml:space="preserve">
+    <value>تم استقبال البيانات بنجاح</value>
+  </data>
+  <data name="DeliveryFee" xml:space="preserve">
+    <value>سعر التوصيل لابد أن يكون موجبا</value>
+  </data>
   <data name="Description" xml:space="preserve">
     <value>الوصف</value>
   </data>
@@ -211,7 +217,7 @@
     <value>البريد الالكتروني مطلوب</value>
   </data>
   <data name="Empty" xml:space="preserve">
-    <value>الحقل لا يمكن أن يكون فارغًا</value>
+    <value>الحقل {0} لا يمكن أن يكون فارغًا.</value>
   </data>
   <data name="EndDateMustBeFuture" xml:space="preserve">
     <value>يجب أن يكون تاريخ النهاية في المستقبل.</value>
@@ -228,6 +234,9 @@
   <data name="FNameRequired" xml:space="preserve">
     <value>الاسم الأول مطلوب</value>
   </data>
+  <data name="Image" xml:space="preserve">
+    <value>الصورة</value>
+  </data>
   <data name="ImagePrimeUpdated" xml:space="preserve">
     <value>تم تحديث الصورة الأساسية للمنتج</value>
   </data>
@@ -237,11 +246,17 @@
   <data name="InStock" xml:space="preserve">
     <value>الكمية المتاحة</value>
   </data>
+  <data name="InsufficientStock" xml:space="preserve">
+    <value>{الكمية المتاحة من المنتج '{1}' هي {0} فقط، بينما المطلوب {2</value>
+  </data>
   <data name="InvalidCredentials" xml:space="preserve">
     <value>البريد الإلكتروني أو كلمة المرور غير صحيحة</value>
   </data>
   <data name="InValidOfferType" xml:space="preserve">
     <value>نوع العرض غير صحيح</value>
+  </data>
+  <data name="InvalidOrderStatus" xml:space="preserve">
+    <value>حالة الطلب غير صحيحة.</value>
   </data>
   <data name="LNameInValid" xml:space="preserve">
     <value>الاسم الأخير لا يزيد عن 50 حرف</value>
@@ -253,13 +268,16 @@
     <value>الرسالة يجب أن لا تتخطى 300 حرف</value>
   </data>
   <data name="MustBePositive" xml:space="preserve">
-    <value>يجب أن يكون رقمًا موجبًا.</value>
+    <value>{0} يجب أن يكون رقمًا موجبًا.</value>
+  </data>
+  <data name="CategoryName" xml:space="preserve">
+    <value>اسم الفئة</value>
   </data>
   <data name="NoImageUploaded" xml:space="preserve">
     <value>لم يتم اختيار صورة لرفعها</value>
   </data>
   <data name="NotExist" xml:space="preserve">
-    <value>غير موجود</value>
+    <value>{0} غير موجود.</value>
   </data>
   <data name="OfferAdded" xml:space="preserve">
     <value>تم إضافة العرض بنجاح</value>
@@ -272,6 +290,21 @@
   </data>
   <data name="OfferUpdated" xml:space="preserve">
     <value>تم تحديث بيانات العرض بنجاح</value>
+  </data>
+  <data name="OrderAdded" xml:space="preserve">
+    <value>تم إضافة الطلب بنجاح يرجى انتظار التأكيد من الموقع</value>
+  </data>
+  <data name="OrderAddressInValid" xml:space="preserve">
+    <value>العنوان ينبغي ألا يزيد عن 500 حرف</value>
+  </data>
+  <data name="OrderAddressRequired" xml:space="preserve">
+    <value>العنوان بالتفصيل مطلوب</value>
+  </data>
+  <data name="OrderItemsRequired" xml:space="preserve">
+    <value>لابد من وجود عناصر لطلب الاوردر</value>
+  </data>
+  <data name="OrderStatusUpdated" xml:space="preserve">
+    <value>تم تغيير حالة الطلب بنجاح</value>
   </data>
   <data name="PasswordInValid" xml:space="preserve">
     <value>كلمة السر ينبغى أن تكون من 6 إلى 100 حرف </value>
@@ -286,7 +319,13 @@
     <value>كلمة السر لا يجب أن تحتوى على مسافة</value>
   </data>
   <data name="PhoneNumberInValid" xml:space="preserve">
-    <value>رقم الهاتف غير صحيح , لابد أن لا يتعدى 13 رقم</value>
+    <value>رقم الهاتف غير صحيح </value>
+  </data>
+  <data name="PhoneNumberRequired" xml:space="preserve">
+    <value>رقم الهاتف مطلوب</value>
+  </data>
+  <data name="PriceChanged" xml:space="preserve">
+    <value> تم تغيير سعر المنتج '{0}' من {1} إلى {2}. برجاء مراجعة سلة المشتريات قبل تأكيد الطلب.</value>
   </data>
   <data name="ProductAddedToWishList" xml:space="preserve">
     <value>تم إضافة المنتج إلى المفضلة بنجاح</value>
@@ -340,7 +379,7 @@
     <value>تم التسجيل بنجاح. يرجى تأكيد حسابك الآن</value>
   </data>
   <data name="Required" xml:space="preserve">
-    <value>هذا الحقل مطلوب</value>
+    <value>الحقل {0} مطلوب</value>
   </data>
   <data name="SellingPrice" xml:space="preserve">
     <value>سعر البيع</value>
@@ -416,5 +455,83 @@
   </data>
   <data name="WishListCleared" xml:space="preserve">
     <value>تم إفراغ المفضلة بنجاح</value>
+  </data>
+  <data name="PhoneNumber" xml:space="preserve">
+    <value>رقم الهاتف</value>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>العنوان</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>الرسالة</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>العنوان</value>
+  </data>
+  <data name="Discount" xml:space="preserve">
+    <value>نسبة الخصم</value>
+  </data>
+  <data name="InvoicePdfUploaded" xml:space="preserve">
+    <value>تم رفع فاتورة الطلب بنجاح</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>ملف الفاتورة</value>
+  </data>
+  <data name="FilePdfInvalid" xml:space="preserve">
+    <value>الملف يجب أن يكون من امتداد pdf</value>
+  </data>
+  <data name="FileLength" xml:space="preserve">
+    <value>حجم الملف لابد ألا يزيد عن 5 ميجابايت</value>
+  </data>
+  <data name="OrderStatusChangedSubject" xml:space="preserve">
+    <value>{تم تحديث حالة طلبك #{0</value>
+  </data>
+  <data name="OrderStatusChangedBodyHtml" xml:space="preserve">
+    <value>&lt;p&gt;حالة الطلب رقم #{0} الآن: &lt;strong&gt;{1}&lt;/strong&gt;.&lt;/p&gt;&lt;p&gt;راجع حالة الطلب من حسابك.&lt;/p&gt;</value>
+  </data>
+  <data name="NotFoundExWithKey" xml:space="preserve">
+    <value>لم يتم العثور على {0} بالمعرّف ({1}).</value>
+  </data>
+  <data name="NotFoundEx" xml:space="preserve">
+    <value>لم يتم العثور على {0}</value>
+  </data>
+  <data name="User" xml:space="preserve">
+    <value>المستخدم</value>
+  </data>
+  <data name="CartOfUser" xml:space="preserve">
+    <value>السلة الخاصة بالمستخدم</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>المنتج</value>
+  </data>
+  <data name="CartItem" xml:space="preserve">
+    <value>عنصر السلة</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>الفئة</value>
+  </data>
+  <data name="Offer" xml:space="preserve">
+    <value>العرض</value>
+  </data>
+  <data name="OfferProduct" xml:space="preserve">
+    <value>منتج العرض</value>
+  </data>
+  <data name="Order" xml:space="preserve">
+    <value>الطلب</value>
+  </data>
+  <data name="OrderItem" xml:space="preserve">
+    <value>عنصر الطلب</value>
+  </data>
+  <data name="Supplier" xml:space="preserve">
+    <value>المزارع</value>
+  </data>
+  <data name="WishlistOfUser" xml:space="preserve">
+    <value>قائمة مفضلة المستخدم</value>
+  </data>
+  <data name="WishlistProduct" xml:space="preserve">
+    <value>المنتج المفضل</value>
   </data>
 </root>

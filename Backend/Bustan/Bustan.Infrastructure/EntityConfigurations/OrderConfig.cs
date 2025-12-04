@@ -19,6 +19,9 @@ namespace Bustan.Infrastructure.EntityConfigurations
                    .HasColumnType("datetime2")
                    .HasDefaultValueSql("GETDATE()");
 
+            builder.Property(o => o.UpdatedAt)
+                   .HasColumnType("datetime2");
+
             builder.Property(o => o.Status)
                .HasConversion<string>()
                .HasMaxLength(10);
@@ -35,6 +38,10 @@ namespace Bustan.Infrastructure.EntityConfigurations
             builder.Property(o => o.Address)
                  .HasColumnType("nvarchar(300)")
                  .IsRequired();
+
+            builder.Property(o => o.PhoneNumber)
+                .HasColumnType("nvarchar(15)")
+                .IsRequired();
 
             builder.Property(o => o.PdfUrl)
                 .HasColumnType("nvarchar(255)")

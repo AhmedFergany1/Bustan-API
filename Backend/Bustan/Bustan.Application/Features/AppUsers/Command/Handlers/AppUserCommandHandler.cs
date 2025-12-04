@@ -2,7 +2,7 @@
 using Bustan.Application.Common.Bases;
 using Bustan.Application.Common.Extensions;
 using Bustan.Application.Features.AppUsers.Command.Models;
-using Bustan.Application.Interfaces.IUnitOfWorks;
+using Bustan.Application.Interfaces.IServices;
 using Bustan.Application.Resources;
 using Bustan.Domain.Entities;
 using MediatR;
@@ -16,18 +16,18 @@ namespace Bustan.Application.Features.AppUsers.Command.Handlers
         IRequestHandler<DeleteAppUserCommand, Response<string>>,
         IRequestHandler<BlockAndUnBlockAppUserByIdCommand, Response<string>>
     {
-        private readonly IUnitOfWorkService _unit;
+        private readonly IAppUserService _userService;
         private readonly IMapper _mapper;
         private readonly UserManager<AppUser> _userManager;
         private readonly IStringLocalizer<SharedResources> _stringLocalizer;
 
-        public AppUserCommandHandler
-            (IUnitOfWorkService unit,
+        public AppUserCommandHandler(
+            IAppUserService userService,
             IMapper mapper,
             UserManager<AppUser> userManager,
             IStringLocalizer<SharedResources> stringLocalizer)
         {
-            _unit = unit;
+            _userService = userService;
             _mapper = mapper;
             _userManager = userManager;
             _stringLocalizer = stringLocalizer;
@@ -70,7 +70,7 @@ namespace Bustan.Application.Features.AppUsers.Command.Handlers
             if (appUser == null)
                 return NotFound<string>(_stringLocalizer[SharedResourceKeys.UserNotFound]);
 
-            await _unit.AppUserService.BlockAndUnBlockAppUser(appUser, request.Block);
+            await _userService.BlockAndUnBlockAppUser(appUser, request.Block);
 
             if(request.Block)
                 return Success(appUser.Id, _stringLocalizer[SharedResourceKeys.UserBlocked]);

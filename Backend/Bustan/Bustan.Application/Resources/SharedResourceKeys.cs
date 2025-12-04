@@ -2,6 +2,27 @@
 {
     public static class SharedResourceKeys
     {
+        // Exceptions
+        public const string InsufficientStock = "InsufficientStock";
+        public const string PriceChanged = "PriceChanged";
+
+        public const string NotFoundExWithKey = "NotFoundWithKey";
+        public const string NotFoundEx = "NotFound";
+
+        public const string User = "User";
+        public const string CartOfUser = "CartOfUser";
+        public const string Product = "Product";
+        public const string CartItem = "CartItem";
+        public const string Category = "Category";
+        public const string Offer = "Offer";
+        public const string OfferProduct = "OfferProduct";
+        public const string Order = "Order";
+        public const string OrderItem = "OrderItem";
+        public const string Supplier = "Supplier";
+        public const string WishlistOfUser = "WishlistOfUser";
+        public const string WishlistProduct = "WishlistProduct";
+
+
         //Custom
         public const string UserNotFound = "UserNotFound";
         public const string UserUpdated = "UserUpdated";
@@ -9,6 +30,14 @@
         public const string UserBlocked = "UserBlocked";
         public const string UserUnBlocked = "UserUnBlocked";
         public const string UserRetrieved = "UserRetrieved";
+        public const string Image = "Image";
+        public const string CategoryName = "CategoryName";
+        public const string PhoneNumber = "PhoneNumber";
+        public const string Address = "Address";
+        public const string Message = "Message";
+        public const string Name = "Name";
+        public const string Title = "Title";
+        public const string Discount = "Discount";
 
 
         // CartItem
@@ -22,7 +51,6 @@
         public const string CartCleared = "CartCleared";
 
 
-
         // Category
         public const string CategoryCreated = "CategoryCreated";
         public const string CategoryUpdated = "CategoryUpdated";
@@ -32,7 +60,6 @@
         // Contact Us
         public const string ContactSuccess = "ContactSuccess";
         public const string ContactFailed = "ContactFailed";
-
 
 
         // OfferProduct
@@ -45,7 +72,6 @@
         public const string OfferDeleted = "OfferDeleted";
         public const string OfferUpdated = "OfferUpdated";
         public const string OfferExpireUpdated = "OfferExpireUpdated";
-
 
 
         // Product Image
@@ -86,6 +112,30 @@
         public const string PhoneNumberInValid = "PhoneNumberInValid";
         public const string AddressInValid = "AddressInValid";
         public const string MessageInValid = "MessageInValid";
+
+
+        // Order
+        public const string OrderAddressInValid = "OrderAddressInValid";
+        public const string OrderAddressRequired = "OrderAddressRequired";
+        public const string PhoneNumberRequired = "PhoneNumberRequired";
+        public const string DeliveryFee = "DeliveryFee";
+        public const string OrderItemsRequired = "OrderItemsRequired";
+        public const string OrderAdded = "OrderAdded";
+        public const string OrderStatusUpdated = "OrderStatusUpdated";
+        public const string InvalidOrderStatus = "InvalidOrderStatus";
+        public const string DataRetrievedSuccessfully = "DataRetrievedSuccessfully";
+        public const string InvoicePdfUploaded = "InvoicePdfUploaded";
+        public const string File = "File";
+        public const string FilePdfInvalid = "FilePdfInvalid";
+        public const string FileLength = "FileLength";
+
+
+        public const string OrderStatusChangedSubject = "OrderStatusChangedSubject ";
+        public const string OrderStatusChangedBodyHtml = "OrderStatusChangedBodyHtml ";
+
+
+
+
 
 
         // AddUser Validators

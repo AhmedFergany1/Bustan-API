@@ -2,7 +2,7 @@
 using Bustan.Application.Common.Pagination;
 using Bustan.Application.Features.Products.Queries.Models;
 using Bustan.Application.Features.Products.Queries.Results;
-using Bustan.Application.Interfaces.IUnitOfWorks;
+using Bustan.Application.Interfaces.IServices;
 using Bustan.Application.Resources;
 using MediatR;
 using Microsoft.Extensions.Localization;
@@ -14,20 +14,20 @@ namespace Bustan.Application.Features.Products.Queries.Handlers
         IRequestHandler<GetProductByIdQuery, Response<ProductDto>>,
         IRequestHandler<GetProductListPaginatedQuery, PaginatedResult<ProductDto>>
     {
-        private readonly IUnitOfWorkService _unitService;
+        private readonly IProductService _productService;
         private readonly IStringLocalizer<SharedResources> _stringLocalizer;
 
 
         public ProductQueryHandler(
-            IUnitOfWorkService unitService,
+            IProductService productService,
             IStringLocalizer<SharedResources> stringLocalizer)
         {
-            _unitService = unitService;
+            _productService = productService;
             _stringLocalizer = stringLocalizer;
         }
         public async Task<Response<ProductDto>> Handle(GetProductByIdQuery request, CancellationToken cancellationToken)
         {
-            var finalProductDto = await _unitService.ProductService
+            var finalProductDto = await _productService
                 .GetProductDtoByIdAsync(request.Id);
 
             if (finalProductDto == null)
@@ -38,7 +38,7 @@ namespace Bustan.Application.Features.Products.Queries.Handlers
 
         public async Task<PaginatedResult<ProductDto>> Handle(GetProductListPaginatedQuery request, CancellationToken cancellationToken)
         {
-            var paginatedProducts = _unitService.ProductService
+            var paginatedProducts = _productService
                 .GetProductDtoPaginatedResponse(request);
 
             return await paginatedProducts;

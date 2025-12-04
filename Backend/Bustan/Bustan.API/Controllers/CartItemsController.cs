@@ -15,28 +15,22 @@ namespace Bustan.API.Controllers
         [HttpGet("items/{productId}/exists")]
         public async Task<IActionResult> IsCartItemExists([FromRoute] string productId)
         {
-            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-
-            var result = await Mediator.Send(new CheckProductInCartItemQuery(userId, productId));
+            var result = await Mediator.Send(new CheckProductInCartItemQuery(productId));
             return NewResult(result);
         }
 
         [HttpPost("items")]
         public async Task<IActionResult> AddCartItem([FromBody] AddCartItemCommand command)
         {
-            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            command.AppUserId = userId;
-
             var result = await Mediator.Send(command);
             return NewResult(result);
         }
 
         [HttpPut("items/{productId}")]
-        public async Task<IActionResult> UpdateCartItem([FromRoute]string productId, [FromBody] UpdateCartItemCommand command)
+        public async Task<IActionResult> UpdateCartItem(
+            [FromRoute]string productId,
+            [FromBody] UpdateCartItemCommand command)
         {
-            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            command.AppUserId = userId;
-
             command.ItemId = productId;
 
             var result = await Mediator.Send(command);
@@ -46,9 +40,7 @@ namespace Bustan.API.Controllers
         [HttpDelete("items/{productId}")]
         public async Task<IActionResult> DeleteCartItem([FromRoute]string productId)
         {
-            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-
-            var result = await Mediator.Send(new DeleteCartItemCommand(userId, productId));
+            var result = await Mediator.Send(new DeleteCartItemCommand(productId));
             return NewResult(result);
         }
     }

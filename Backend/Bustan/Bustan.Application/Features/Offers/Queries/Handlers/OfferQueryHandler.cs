@@ -2,7 +2,7 @@
 using Bustan.Application.Common.Pagination;
 using Bustan.Application.Features.Offers.Queries.Models;
 using Bustan.Application.Features.Offers.Queries.Results;
-using Bustan.Application.Interfaces.IUnitOfWorks;
+using Bustan.Application.Interfaces.IServices;
 using MediatR;
 
 namespace Bustan.Application.Features.Offers.Queries.Handlers
@@ -11,15 +11,15 @@ namespace Bustan.Application.Features.Offers.Queries.Handlers
         IRequestHandler<GetOfferByIdQuery, Response<OfferDto>>,
         IRequestHandler<GetOfferListPaginatedQuery, PaginatedResult<OfferDto>>
     {
-        private readonly IUnitOfWorkService _unit;
+        private readonly IOfferService _offerService;
 
-        public OfferQueryHandler(IUnitOfWorkService unit)
+        public OfferQueryHandler(IOfferService offerService)
         {
-            _unit = unit;
+            _offerService = offerService;
         }
         public async Task<Response<OfferDto>> Handle(GetOfferByIdQuery request, CancellationToken cancellationToken)
         {
-            var offerDto = await _unit.OfferService
+            var offerDto = await _offerService
                 .GetOfferByIdAsync(request.Id);
 
             return Success(offerDto);
@@ -27,7 +27,7 @@ namespace Bustan.Application.Features.Offers.Queries.Handlers
 
         public Task<PaginatedResult<OfferDto>> Handle(GetOfferListPaginatedQuery request, CancellationToken cancellationToken)
         {
-            var paginated = _unit.OfferService
+            var paginated = _offerService
                 .GetOfferListPaginatedAsync(request);
 
             return paginated;

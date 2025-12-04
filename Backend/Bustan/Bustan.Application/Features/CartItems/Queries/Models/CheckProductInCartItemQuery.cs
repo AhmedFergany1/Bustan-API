@@ -3,7 +3,7 @@ using MediatR;
 
 namespace Bustan.Application.Features.CartItems.Queries.Models
 {
-    public record CheckProductInCartItemQuery(string AppUserId, string ProductId)
+    public record CheckProductInCartItemQuery(string ProductId)
         : IRequest<Response<bool>>
     {
     }
