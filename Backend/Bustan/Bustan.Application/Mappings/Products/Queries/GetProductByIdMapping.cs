@@ -10,13 +10,7 @@ namespace Bustan.Application.Mappings.Products
             CreateMap<Product, ProductDto>()
                 .ForMember(
                     dest => dest.OriginalPrice,
-                    opt => opt.MapFrom(src => src.SellingPrice))
-                .ForMember(
-                    dest => dest.AverageRating,
-                    opt => opt.MapFrom(src => src.Reviews.Any() ? src.Reviews.Average(r => r.Rating) : null))
-                .ForMember(
-                    dest => dest.TotalReviews,
-                    opt => opt.MapFrom(src => src.Reviews.Count));
+                    opt => opt.MapFrom(src => src.SellingPrice));
         }
     }
 }

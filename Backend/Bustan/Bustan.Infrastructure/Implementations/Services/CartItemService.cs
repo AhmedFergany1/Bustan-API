@@ -34,7 +34,8 @@ namespace Bustan.Infrastructure.Implementations.Services
             return await _unit.CartItemRepository
                 .IsExistByIdAsync(id);
         }
-        public async Task<bool> IsProductInCartAsync(string cartId, string prodId)
+        public async Task<bool> IsProductInCartAsync(
+            string cartId, string prodId)
         {
             var cartExist = await _unit.CartItemRepository
                  .FindAsync(ci =>
@@ -45,7 +46,8 @@ namespace Bustan.Infrastructure.Implementations.Services
             return cartExist != null;
         }
 
-        public async Task<string> AddCartItemAsync(AddCartItemCommand cartItemCommand)
+        public async Task<string> AddCartItemAsync(
+            AddCartItemCommand cartItemCommand)
         {
             var userId = _currentUserService.UserId;
 
@@ -53,26 +55,31 @@ namespace Bustan.Infrastructure.Implementations.Services
                 .FindAsync(c => c.AppUserId == userId, ["CartItems"])
                 ?? throw new NotFoundException("CartOfUser", userId);
 
-            var product = await _unit.ProductRepository.GetByIdAsync(cartItemCommand.ProductId)
-                ?? throw new NotFoundException("Product", cartItemCommand.ProductId);
+            var product = await _unit.ProductRepository
+                .GetByIdAsync(cartItemCommand.ProductId)
+                ?? throw new NotFoundException("Product", 
+                    cartItemCommand.ProductId);
 
-            var productExistBefore = await IsProductInCartAsync(cart.Id, product.Id);
+            var productExistBefore = await IsProductInCartAsync(
+                cart.Id, product.Id);
             if (productExistBefore)
-                throw new ValidationException("This product already exist in Cart");
+                throw new ConflictException("ProductExistInCart");
 
 
-            var productDto = _mapper.Map<ProductDto>(product);
             var offer = await _productService
-                .GetMaxOfferAsync(product.Id, product.Category.Id);
-            _productService.MapOfferWithProductDto(offer, productDto);
+                .GetMaxOfferAsync(product.Id, product.CategoryId);
 
-            var finalPrice = productDto.FinalPrice; 
+            var finalUnitPrice = product.SellingPrice;
+
+            if (offer != null)
+                finalUnitPrice = product.SellingPrice -
+                    (product.SellingPrice * offer.Discount / 100);
 
             var cartItem = new CartItem
             {
                 Quantity = cartItemCommand.Quantity,
-                UnitPrice = finalPrice,
-                SubTotal = cartItemCommand.Quantity * finalPrice,
+                UnitPrice = finalUnitPrice,
+                SubTotal = cartItemCommand.Quantity * finalUnitPrice,
                 CartId = cart.Id,
                 ProductId = product.Id,
             };
@@ -98,7 +105,7 @@ namespace Bustan.Infrastructure.Implementations.Services
             var cartItem = await _unit.CartItemRepository
                 .FindAsync(ci =>
                     ci.CartId == cart.Id &&
-                    ci.ProductId == command.ItemId)
+                    ci.Id == command.ItemId)
                 ?? throw new NotFoundException("CartItem", command.ItemId);
 
             if (command.Quantity <= 0)
@@ -140,7 +147,7 @@ namespace Bustan.Infrastructure.Implementations.Services
             var cartItem = await _unit.CartItemRepository
                .FindAsync(ci =>
                    ci.CartId == cart.Id &&
-                   ci.ProductId == itemId)
+                   ci.Id == itemId)
                ?? throw new NotFoundException("CartItem", itemId);
 
             _unit.CartItemRepository.Delete(cartItem);
@@ -151,7 +158,7 @@ namespace Bustan.Infrastructure.Implementations.Services
             await _unit.CompleteAsync();
         }
 
-        public async Task<bool> CheckProductInCartItem(CheckProductInCartItemQuery query)
+        public async Task<bool> CheckProductInCartItem(string productId)
         {
             var userId = _currentUserService.UserId;
 
@@ -162,7 +169,7 @@ namespace Bustan.Infrastructure.Implementations.Services
             var cartItem = await _unit.CartItemRepository
                .FindAsync(ci =>
                    ci.CartId == cart.Id &&
-                   ci.ProductId == query.ProductId);
+                   ci.ProductId == productId);
 
             return cartItem != null;
         }

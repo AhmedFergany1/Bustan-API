@@ -6,7 +6,7 @@ namespace Bustan.Domain.Entities
     {
         public string Id { get; set; } = Guid.NewGuid().ToString();
         public DateTime OrderDate { get; set; } = DateTime.UtcNow;
-        public DateTime UpdatedAt { get; set; }
+        public DateTime? UpdatedAt { get; set; }
         public OrderStatus Status { get; set; }
         public decimal TotalOrder { get; set; }
         public decimal DeliveryFee { get; set; }

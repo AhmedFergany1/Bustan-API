@@ -1,7 +1,9 @@
 ﻿using AutoMapper;
 using AutoMapper.QueryableExtensions;
+using Bustan.Application.Common.Enums;
 using Bustan.Application.Common.Exceptions;
 using Bustan.Application.Features.CartItems.Queries.Results;
+using Bustan.Application.Features.Carts.Enums;
 using Bustan.Application.Features.Carts.Queries.Models;
 using Bustan.Application.Features.Carts.Queries.Results;
 using Bustan.Application.Interfaces.IServices;
@@ -51,7 +53,8 @@ namespace Bustan.Infrastructure.Implementations.Services
             await _unit.CompleteAsync();
         }
 
-        public async Task<CartDto> GetCartWithPaginatedItems(GetCartItemsPaginatedByUserId request)
+        public async Task<CartDto> GetCartWithPaginatedItems(
+            GetCartItemsPaginatedByUserId request)
         {
             var userId = _currentUserService.UserId;
 
@@ -71,22 +74,27 @@ namespace Bustan.Infrastructure.Implementations.Services
                     ci.Product.Category.Name.Contains(request.SearchTerm.Trim()));
             }
 
-            query = (request.OrderField.Trim().ToLower(), request.OrderBy.Trim().ToLower()) switch
+            query = (request.OrderField) switch
             {
-                ("name", "asc") => query.OrderBy(ci => ci.Product.Name),
-                ("name", "desc") => query.OrderByDescending(ci => ci.Product.Name),
+                CartSortField.Name => request.OrderBy == SortDirection.Asc ?
+                    query.OrderBy(ci => ci.Product.Name) :
+                    query.OrderByDescending(ci => ci.Product.Name),
 
-                ("quantity", "asc") => query.OrderBy(ci => ci.Quantity),
-                ("quantity", "desc") => query.OrderByDescending(ci => ci.Quantity),
+                CartSortField.Quantity => request.OrderBy == SortDirection.Asc ?
+                    query.OrderBy(ci => ci.Quantity) :
+                    query.OrderByDescending(ci => ci.Quantity),
 
-                ("unitprice", "asc") => query.OrderBy(ci => ci.UnitPrice),
-                ("unitprice", "desc") => query.OrderByDescending(ci => ci.UnitPrice),
+                CartSortField.UnitPrice => request.OrderBy == SortDirection.Asc ?
+                    query.OrderBy(ci => ci.UnitPrice) :
+                    query.OrderByDescending(ci => ci.UnitPrice),
 
-                ("subtotal", "asc") => query.OrderBy(ci => ci.SubTotal),
-                ("subtotal", "desc") => query.OrderByDescending(ci => ci.SubTotal),
+                CartSortField.Subtotal => request.OrderBy == SortDirection.Asc ?
+                    query.OrderBy(ci => ci.SubTotal) :
+                    query.OrderByDescending(ci => ci.SubTotal),
 
-                ("category", "asc") => query.OrderBy(ci => ci.Product.Category.Name),
-                ("category", "desc") => query.OrderByDescending(ci => ci.Product.Category.Name),
+                CartSortField.Category => request.OrderBy == SortDirection.Asc ?
+                    query.OrderBy(ci => ci.Product.Category.Name) :
+                    query.OrderByDescending(ci => ci.Product.Category.Name),
 
                 _ => query.OrderByDescending(ci => ci.SubTotal)
             };

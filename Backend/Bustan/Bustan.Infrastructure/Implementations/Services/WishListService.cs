@@ -1,7 +1,9 @@
 ﻿using AutoMapper;
 using AutoMapper.QueryableExtensions;
+using Bustan.Application.Common.Enums;
 using Bustan.Application.Common.Exceptions;
 using Bustan.Application.Features.WishListProducts.Queries.Results;
+using Bustan.Application.Features.WishLists.Enums;
 using Bustan.Application.Features.WishLists.Queries.Models;
 using Bustan.Application.Features.WishLists.Queries.Results;
 using Bustan.Application.Interfaces.IServices;
@@ -14,19 +16,16 @@ namespace Bustan.Infrastructure.Implementations.Services
     public class WishListService : IWishListService
     {
         private readonly IUnitOfWorkRepository _unit;
-        private readonly IProductService _productService;
         private readonly IMapper _mapper;
         private readonly ICurrentUserService _currentUserService;
 
         public WishListService(
             IUnitOfWorkRepository unit,
             IMapper mapper,
-            IProductService productService,
             ICurrentUserService currentUserService)
         {
             _unit = unit;
             _mapper = mapper;
-            _productService = productService;
             _currentUserService = currentUserService;
         }
         public async Task<bool> IsExistAsync(string id)
@@ -34,7 +33,8 @@ namespace Bustan.Infrastructure.Implementations.Services
             return await _unit.WishlistProductRepository
                 .IsExistByIdAsync(id);
         }
-        public async Task<WishListProductsDto> GetWishListWithPaginatedItems(GetWishListProductsPaginatedByUserIdQuery request)
+        public async Task<WishListProductsDto> GetWishListWithPaginatedItems(
+            GetWishListProductsPaginatedQuery request)
         {
             var userId = _currentUserService.UserId;
 
@@ -42,48 +42,31 @@ namespace Bustan.Infrastructure.Implementations.Services
                 .FindAsync(w => w.AppUserId == userId) ??
                 throw new NotFoundException("WishListOfUser", userId);
 
-            IQueryable<WishlistProduct> querableWishListProduct = string.IsNullOrWhiteSpace(request.SearchTerm) ?
-             _unit.WishlistProductRepository
-                .FindAllAsQuarable(wp => wp.WishlistId == wishList.Id)
-             :
-             _unit.WishlistProductRepository
-                .FindAllAsQuarable(wp =>
-                    wp.WishlistId == wishList.Id &&
-                    (
-                        wp.Product.Name.Contains(request.SearchTerm.Trim()) ||
-                        wp.Product.Category.Name.Contains(request.SearchTerm.Trim())
-                    )
-                );
+            IQueryable<WishlistProduct> querableWishListProduct = _unit
+                .WishlistProductRepository
+                .FindAllAsQuarable(wp => wp.WishlistId == wishList.Id);
 
-            querableWishListProduct = (request.OrderField.Trim().ToLower(), request.OrderBy.Trim().ToLower())
-                switch
+            if (!string.IsNullOrWhiteSpace(request.SearchTerm))
             {
-                ("addedat", "asc") => querableWishListProduct.OrderBy(wp => wp.AddedAt),
-                ("addedat", "desc") => querableWishListProduct.OrderByDescending(wp => wp.AddedAt),
-                ("name", "asc") => querableWishListProduct.OrderBy(wp => wp.Product.Name),
-                ("name", "desc") => querableWishListProduct.OrderByDescending(wp => wp.Product.Name),
-                ("price", "asc") => querableWishListProduct.OrderBy(wp => wp.Product.SellingPrice),
-                ("price", "desc") => querableWishListProduct.OrderByDescending(wp => wp.Product.SellingPrice),
-                ("createdat", "asc") => querableWishListProduct.OrderBy(wp => wp.Product.CreatedAt),
-                ("createdat", "desc") => querableWishListProduct.OrderByDescending(wp => wp.Product.CreatedAt),
-                ("category", "asc") => querableWishListProduct.OrderBy(wp => wp.Product.Category.Name),
-                ("category", "desc") => querableWishListProduct.OrderByDescending(wp => wp.Product.Category.Name),
-                ("rating", "asc") => querableWishListProduct.OrderBy(wp => wp.Product.Reviews.Any() ? wp.Product.Reviews.Average(r => r.Rating) : null),
-                ("rating", "desc") => querableWishListProduct.OrderByDescending(wp => wp.Product.Reviews.Any() ? wp.Product.Reviews.Average(r => r.Rating) : null),
-                _ => querableWishListProduct.OrderByDescending(wp => wp.AddedAt),
-            };
+                var searchTerm = request.SearchTerm.Trim();
+                querableWishListProduct = querableWishListProduct
+                    .Where(wp => wp.Product.Name.Contains(searchTerm));
+            }
+
+            if (!string.IsNullOrWhiteSpace(request.CategoryId))
+            {
+                querableWishListProduct = querableWishListProduct
+                    .Where(p => p.Product.CategoryId == request.CategoryId);
+            }
+
+            querableWishListProduct = ApplySorting(querableWishListProduct,
+                request.SortField, request.SortDirection);
 
             var paginated = await querableWishListProduct
                   .ProjectTo<WishlistItemDto>(_mapper.ConfigurationProvider)
                   .ToPaginatedListAsync(request.PageNumber, request.PageSize);
 
-            foreach (var item in paginated.Data)
-            {
-                var offer = await _productService
-                    .GetMaxOfferAsync(item.ProductDto.Id, item.ProductDto.Category.Id);
-
-                _productService.MapOfferWithProductDto(offer, item.ProductDto);
-            }
+            await ApplyUserOffersAsync(paginated.Data);
 
             var cleanPaginated = new WishListPaginatedResult<WishlistItemDto>
             {
@@ -119,6 +102,66 @@ namespace Bustan.Infrastructure.Implementations.Services
             _unit.WishlistRepository.Update(wishList);
 
             await _unit.CompleteAsync();
+        }
+
+        private IQueryable<WishlistProduct> ApplySorting(
+            IQueryable<WishlistProduct> query, WishlistSortField sortField,
+            SortDirection sortDirection)
+        {
+            return sortField switch
+            {
+                WishlistSortField.AddedAt => sortDirection == SortDirection.Asc ?
+                    query.OrderBy(wp => wp.AddedAt) :
+                    query.OrderByDescending(wp => wp.AddedAt),
+
+                WishlistSortField.ProductName => sortDirection == SortDirection.Asc ?
+                    query.OrderBy(wp => wp.Product.Name) :
+                    query.OrderByDescending(wp => wp.Product.Name),
+
+                WishlistSortField.SellingPrice => sortDirection == SortDirection.Asc ?
+                    query.OrderBy(wp => wp.Product.SellingPrice) :
+                    query.OrderByDescending(wp => wp.Product.SellingPrice),
+
+                WishlistSortField.CreatedAt => sortDirection == SortDirection.Asc ?
+                    query.OrderBy(wp => wp.Product.CreatedAt) :
+                    query.OrderByDescending(wp => wp.Product.CreatedAt),
+
+                WishlistSortField.CategoryName => sortDirection == SortDirection.Asc ?
+                    query.OrderBy(wp => wp.Product.Category.Name) :
+                    query.OrderByDescending(wp => wp.Product.Category.Name),
+
+                WishlistSortField.AverageRating => sortDirection == SortDirection.Asc ?
+                    query.OrderBy(wp => wp.Product.AverageRating) :
+                    query.OrderByDescending(wp => wp.Product.AverageRating),
+
+                _ => query.OrderByDescending(wp => wp.AddedAt),
+            };
+
+        }
+
+        private async Task ApplyUserOffersAsync(
+            IEnumerable<WishlistItemDto> favorites)
+        {
+            var offers = await _unit.OfferRepository
+                .GetDictionariesActiveOffersAsync();
+
+            foreach (var item in favorites)
+            {
+                int? discount = null;
+
+                if (offers.ProductOffers.TryGetValue(item.ProductDto.ProductId, out var p))
+                    discount = p;
+                else if (offers.CategoryOffers.TryGetValue(
+                    item.ProductDto.CategoryId, out var c))
+                    discount = c;
+                else
+                    discount = offers.GeneralOfferDiscount;
+
+                item.ProductDto.HasActiveOffer = discount.HasValue;
+                item.ProductDto.FinalPrice = discount.HasValue
+                    ? item.ProductDto.OriginalPrice - (item.ProductDto.OriginalPrice * discount.Value / 100)
+                    : item.ProductDto.OriginalPrice;
+            }
         }
     }
 }

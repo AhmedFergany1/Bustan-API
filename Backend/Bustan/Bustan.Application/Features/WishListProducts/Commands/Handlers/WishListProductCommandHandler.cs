@@ -25,17 +25,19 @@ namespace Bustan.Application.Features.WishListProducts.Commands.Handlers
         public async Task<Response<string>> Handle(AddWishListProductCommand request, CancellationToken cancellationToken)
         {
             var wishListProductId = await _wishListProduct
-                .AddWishListProductAsync(request);
+                .AddWishListProductAsync(request.ProductId);
 
-            return Success(wishListProductId, _stringLocalizer[SharedResourceKeys.ProductAddedToWishList]);
+            return Success(wishListProductId,
+                _stringLocalizer[SharedResourceKeys.ProductAddedToWishList]);
         }
 
         public async Task<Response<string>> Handle(DeleteWishListProductCommand request, CancellationToken cancellationToken)
         {
            await _wishListProduct
-                .DeleteWishListProductAsync(request);
+                .DeleteWishListProductAsync(request.ProductId);
 
-            return Deleted<string>(_stringLocalizer[SharedResourceKeys.ProductDeletedFromWishList]);
+            return Deleted<string>(
+                _stringLocalizer[SharedResourceKeys.ProductDeletedFromWishList]);
         }
     }
 }

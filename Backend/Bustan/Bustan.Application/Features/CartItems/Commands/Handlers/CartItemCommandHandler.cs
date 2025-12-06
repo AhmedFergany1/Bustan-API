@@ -24,25 +24,30 @@ namespace Bustan.Application.Features.CartItems.Commands.Handlers
             _cartItemService = cartItemService;
             _stringLocalizer = stringLocalizer;
         }
-        public async Task<Response<string>> Handle(AddCartItemCommand request, CancellationToken cancellationToken)
+        public async Task<Response<string>> Handle(
+            AddCartItemCommand request, CancellationToken cancellationToken)
         {
             var cartId = await _cartItemService.AddCartItemAsync(request);
 
             return Success(cartId, _stringLocalizer[SharedResourceKeys.CartItemAdded]);
         }
 
-        public async Task<Response<string>> Handle(UpdateCartItemCommand request, CancellationToken cancellationToken)
+        public async Task<Response<string>> Handle(
+            UpdateCartItemCommand request, CancellationToken cancellationToken)
         {
             await _cartItemService.UpdateCartItemAsync(request);
 
-            return Success(request.ItemId, _stringLocalizer[SharedResourceKeys.CartItemUpdated]);
+            return Success(request.ItemId, 
+                _stringLocalizer[SharedResourceKeys.CartItemUpdated]);
         }
 
-        public async Task<Response<string>> Handle(DeleteCartItemCommand request, CancellationToken cancellationToken)
+        public async Task<Response<string>> Handle(
+            DeleteCartItemCommand request, CancellationToken cancellationToken)
         {
             await _cartItemService.DeleteCartItemAsync(request.ItemId);
 
-            return Deleted<string>(_stringLocalizer[SharedResourceKeys.CartItemDeleted]);
+            return Deleted<string>(
+                _stringLocalizer[SharedResourceKeys.CartItemDeleted]);
         }
     }
 }

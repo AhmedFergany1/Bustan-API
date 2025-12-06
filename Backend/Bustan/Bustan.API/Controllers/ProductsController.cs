@@ -6,35 +6,43 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Bustan.API.Controllers
 {
-    [Route("api/v1/products")]
+    [Route("api/v1")]
     [ApiController]
     public class ProductsController : AppControllerBase
     {
-        [HttpGet("{id}")]
-        public async Task<IActionResult> GetProductById([FromRoute] string id)
+        [HttpGet("admin/products/{id}")]
+        public async Task<IActionResult> GetAdminProductDetailsById(
+            [FromRoute] string id)
         {
-            var result = await Mediator.Send(new GetProductByIdQuery(id));
+            var result = await Mediator.Send(
+                new GetAdminProductDetailsQuery(id));
+
             return NewResult(result);
         }
 
-        [HttpGet("paginated")]
-        public async Task<IActionResult> GetAllProductsPaginated([FromQuery] GetProductListPaginatedQuery request)
+        [HttpGet("products/{id}")]
+        public async Task<IActionResult> GetPublicProductDetailsById(
+            [FromRoute] string id)
         {
-            var result = await Mediator.Send(request);
-            return Ok(result);
-        }
+            var result = await Mediator.Send(
+                new GetPublicProductDetailsQuery(id));
 
-        [Authorize(Roles = "Admin")]
-        [HttpPost]
-        public async Task<IActionResult> AddProduct([FromBody] AddProductCommand request)
-        {
-            var result = await Mediator.Send(request);
             return NewResult(result);
         }
 
         [Authorize(Roles = "Admin")]
-        [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateProduct([FromRoute] string id,[FromBody] UpdateProductCommand request)
+        [HttpPost("admin/products")]
+        public async Task<IActionResult> AddProduct(
+            [FromBody] AddProductCommand request)
+        {
+            var result = await Mediator.Send(request);
+            return NewResult(result);
+        }
+
+        [Authorize(Roles = "Admin")]
+        [HttpPut("admin/products/{id}")]
+        public async Task<IActionResult> UpdateProduct(
+            [FromRoute] string id,[FromBody] UpdateProductCommand request)
         {
             request.Id = id;
             var result = await Mediator.Send(request);
@@ -42,11 +50,27 @@ namespace Bustan.API.Controllers
         }
 
         [Authorize(Roles = "Admin")]
-        [HttpDelete("{id}")]
+        [HttpDelete("admin/products/{id}")]
         public async Task<IActionResult> DeleteProduct([FromRoute] string id)
         {
             var result = await Mediator.Send(new DeleteProductCommand(id));
             return NewResult(result);
+        }
+
+        [HttpGet("admin/products/paginated")]
+        public async Task<IActionResult> GetAdminProductsPaginated(
+            [FromQuery] GetAdminProductPaginatedQuery request)
+        {
+            var result = await Mediator.Send(request);
+            return Ok(result);
+        }
+
+        [HttpGet("products/paginated")]
+        public async Task<IActionResult> GetPublicProductsPaginated(
+            [FromQuery] GetPublicProductPaginatedQuery request)
+        {
+            var result = await Mediator.Send(request);
+            return Ok(result);
         }
     }
 }

@@ -1,8 +1,10 @@
 ﻿using AutoMapper;
 using AutoMapper.QueryableExtensions;
+using Bustan.Application.Common.Enums;
 using Bustan.Application.Common.Exceptions;
 using Bustan.Application.Common.Pagination;
 using Bustan.Application.Features.Offers.Commands.Models;
+using Bustan.Application.Features.Offers.Enums;
 using Bustan.Application.Features.Offers.Queries.Models;
 using Bustan.Application.Features.Offers.Queries.Results;
 using Bustan.Application.Interfaces.IServices;
@@ -72,15 +74,18 @@ namespace Bustan.Infrastructure.Implementations.Services
             return offerDto;
         }
 
-        public async Task<PaginatedResult<OfferDto>> GetOfferListPaginatedAsync(GetOfferListPaginatedQuery query)
+        public async Task<PaginatedResult<OfferDto>> GetOfferListPaginatedAsync(
+            GetOfferListPaginatedQuery query)
         {
             var term = query.SearchTerm?.Trim();
+            var now = DateTime.UtcNow;
 
-            IQueryable<Offer> queryableOffers = _unit.OfferRepository.FindAllAsQuarable(o =>
+            IQueryable<Offer> queryableOffers = _unit.OfferRepository
+                .FindAllAsQuarable(o =>
                 (
                     query.IsActive == null || 
-                    (query.IsActive == true && o.EndDate >= DateTime.UtcNow) ||
-                    (query.IsActive == false && o.EndDate < DateTime.UtcNow)
+                    (query.IsActive == true && o.EndDate >= now && o.StartDate <= now) ||
+                    (query.IsActive == false && o.EndDate < now)
                 ) &&
                 (
                     string.IsNullOrWhiteSpace(term) ||
@@ -88,20 +93,35 @@ namespace Bustan.Infrastructure.Implementations.Services
                     o.Category.Name.StartsWith(term)
                 ), ["Category"]);
 
-            queryableOffers = (query.OrderField.Trim().ToLower(), query.OrderBy.Trim().ToLower())
+            queryableOffers = (query.OrderField, query.OrderBy)
                 switch
             {
-                ("title", "asc") => queryableOffers.OrderBy(o => o.Title),
-                ("title", "desc") => queryableOffers.OrderByDescending(o => o.Title),
-                ("discount", "asc") => queryableOffers.OrderBy(o => o.Discount),
-                ("discount", "desc") => queryableOffers.OrderByDescending(o => o.Discount),
-                ("startdate", "asc") => queryableOffers.OrderBy(o => o.StartDate),
-                ("startdate", "desc") => queryableOffers.OrderByDescending(o => o.StartDate),
-                ("enddate", "asc") => queryableOffers.OrderBy(o => o.EndDate),
-                ("enddate", "desc") => queryableOffers.OrderByDescending(o => o.EndDate),
-                ("active", "asc") => queryableOffers.OrderBy(o => o.EndDate >= DateTime.UtcNow),
-                ("active", "desc") => queryableOffers.OrderByDescending(o => o.EndDate >= DateTime.UtcNow),
-                _ => queryableOffers.OrderByDescending(o => o.EndDate >= DateTime.UtcNow),
+                (OfferSortField.Title, SortDirection.Asc) =>
+                    queryableOffers.OrderBy(o => o.Title),
+                (OfferSortField.Title, SortDirection.Desc) =>
+                    queryableOffers.OrderByDescending(o => o.Title),
+
+                (OfferSortField.DiscountPercentage, SortDirection.Asc) =>
+                    queryableOffers.OrderBy(o => o.Discount),
+                (OfferSortField.DiscountPercentage, SortDirection.Desc) =>
+                    queryableOffers.OrderByDescending(o => o.Discount),
+
+                (OfferSortField.StartDate, SortDirection.Asc) =>
+                    queryableOffers.OrderBy(o => o.StartDate),
+                (OfferSortField.StartDate, SortDirection.Desc) =>
+                    queryableOffers.OrderByDescending(o => o.StartDate),
+
+                (OfferSortField.EndDate, SortDirection.Asc) =>
+                    queryableOffers.OrderBy(o => o.EndDate),
+                (OfferSortField.EndDate, SortDirection.Desc) =>
+                    queryableOffers.OrderByDescending(o => o.EndDate),
+
+                (OfferSortField.Active, SortDirection.Asc) =>
+                    queryableOffers.OrderBy(o => o.EndDate >= now && o.StartDate <= now),
+                (OfferSortField.Active, SortDirection.Desc) =>
+                    queryableOffers.OrderByDescending(o => o.EndDate >= now && o.StartDate <= now),
+
+                _ => queryableOffers.OrderByDescending(o => o.EndDate >= now),
             };
 
             var paginated = await queryableOffers

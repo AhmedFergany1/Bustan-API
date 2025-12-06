@@ -534,4 +534,94 @@
   <data name="WishlistProduct" xml:space="preserve">
     <value>Wishlist Product</value>
   </data>
+  <data name="DataCreatedSuccessfully" xml:space="preserve">
+    <value>Data Created Successfully</value>
+  </data>
+  <data name="Rating" xml:space="preserve">
+    <value>Rating</value>
+  </data>
+  <data name="RatingInvalid" xml:space="preserve">
+    <value>Rating must be between 1 and 5.</value>
+  </data>
+  <data name="CommentInValid" xml:space="preserve">
+    <value>Comment must not exceed 500 characters.</value>
+  </data>
+  <data name="Review" xml:space="preserve">
+    <value>Review</value>
+  </data>
+  <data name="DataDeletedSuccessfully" xml:space="preserve">
+    <value>Data Deleted Successfully</value>
+  </data>
+  <data name="DataUpdatedSuccessfully" xml:space="preserve">
+    <value>Data Updated Successfully</value>
+  </data>
+  <data name="ReviewAlreadyApproved" xml:space="preserve">
+    <value>This review has already been approved.</value>
+  </data>
+  <data name="ReviewRejectedCannotBeApproved" xml:space="preserve">
+    <value>This review was rejected and cannot be approved.</value>
+  </data>
+  <data name="ReviewHiddenCannotBeRejected" xml:space="preserve">
+    <value>Hidden reviews cannot be rejected.</value>
+  </data>
+  <data name="ReviewAlreadyRejected" xml:space="preserve">
+    <value>This review has already been rejected.</value>
+  </data>
+  <data name="ReviewInvalidState" xml:space="preserve">
+    <value>The review is in an invalid state.</value>
+  </data>
+  <data name="DataHiddenSuccessfully" xml:space="preserve">
+    <value>Data Hidden Successfully</value>
+  </data>
+  <data name="ReviewAlreadyHidden" xml:space="preserve">
+    <value>This review has already been hidden</value>
+  </data>
+  <data name="ReviewRejectedCannotBeHidden" xml:space="preserve">
+    <value>This review was rejected and cannot be hidden.</value>
+  </data>
+  <data name="ReviewRejectedCannotBeEdited" xml:space="preserve">
+    <value>This review was rejected and cannot be edited</value>
+  </data>
+  <data name="DeliveryOrderReviewInvalid" xml:space="preserve">
+    <value>You can only review products you have purchased and received.</value>
+  </data>
+  <data name="FromDateToDate" xml:space="preserve">
+    <value>FromDate must be before ToDate.</value>
+  </data>
+  <data name="PageNumber" xml:space="preserve">
+    <value>Page Number must be positive</value>
+  </data>
+  <data name="PageSize" xml:space="preserve">
+    <value>Page Size must be between 1 to 50</value>
+  </data>
+  <data name="ValidationFailed" xml:space="preserve">
+    <value>Validation Failed!</value>
+  </data>
+  <data name="ProductExistInCart" xml:space="preserve">
+    <value>This product already exist in Cart</value>
+  </data>
+  <data name="SomeProductsDoNotExist" xml:space="preserve">
+    <value>Some products do not exist</value>
+  </data>
+  <data name="OnlyProductAssignManual" xml:space="preserve">
+    <value>This offer type does not accept manual product assignment</value>
+  </data>
+  <data name="AllProductsAssignedAlready" xml:space="preserve">
+    <value>All products already assigned to this offer</value>
+  </data>
+  <data name="ProductCannotRemoveFromOffer" xml:space="preserve">
+    <value>Product can not removed from this offer type</value>
+  </data>
+  <data name="NotAllowedToChangeOrderStatus" xml:space="preserve">
+    <value>You are not allowed to change this order status.</value>
+  </data>
+  <data name="ProductNotOwnedImage" xml:space="preserve">
+    <value>This image not belong to this product</value>
+  </data>
+  <data name="ProductMustHaveAPrime" xml:space="preserve">
+    <value>Product must have one primary image</value>
+  </data>
+  <data name="ParentHasChildrenDB" xml:space="preserve">
+    <value>Cannot delete resource because it is referenced by other records</value>
+  </data>
 </root>

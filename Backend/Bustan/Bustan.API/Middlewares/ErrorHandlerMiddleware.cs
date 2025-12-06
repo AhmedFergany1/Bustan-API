@@ -2,6 +2,7 @@
 using Bustan.Application.Common.Exceptions;
 using Bustan.Application.Common.Extensions;
 using Bustan.Application.Resources;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
 using System.Net;
@@ -45,10 +46,17 @@ namespace Bustan.API.Middlewares
                         break;
 
                     case ValidationException e:
-                        responseModel.Message = e.Message ?? "Validation Failed";
+                        responseModel.Message = _localizer[SharedResourceKeys.ValidationFailed];
                         responseModel.Errors = e.Errors.ToErrorDictionary();
                         responseModel.StatusCode = HttpStatusCode.UnprocessableEntity;
                         response.StatusCode = (int)HttpStatusCode.UnprocessableEntity;
+                        break;
+
+                    case ConflictException e:
+                        responseModel.Message = _localizer[e.Message];
+                        responseModel.Errors = null;
+                        responseModel.StatusCode = HttpStatusCode.Conflict;
+                        response.StatusCode = (int)HttpStatusCode.Conflict;
                         break;
 
                     case NotFoundException e:
@@ -60,6 +68,12 @@ namespace Bustan.API.Middlewares
                         responseModel.Message = message;
                         responseModel.StatusCode = HttpStatusCode.NotFound;
                         response.StatusCode = (int)HttpStatusCode.NotFound;
+                        break;
+
+                    case BadRequestException e:
+                        responseModel.Message = _localizer[e.MessageKey, e.Args];
+                        responseModel.StatusCode = HttpStatusCode.BadRequest;
+                        response.StatusCode = (int)HttpStatusCode.BadRequest;
                         break;
 
                     case InsufficientStockException e:
@@ -87,13 +101,13 @@ namespace Bustan.API.Middlewares
                         break;
 
                     case ForbiddenException e:
-                        responseModel.Message = e.Message;
+                        responseModel.Message = _localizer[e.Message];
                         responseModel.StatusCode = HttpStatusCode.Forbidden;
                         response.StatusCode = (int)HttpStatusCode.Forbidden;
                         break;
 
                     case DbUpdateException e when (e.InnerException?.Message.Contains("FK") == true):
-                        responseModel.Message = "Cannot delete resource because it is referenced by other records";
+                        responseModel.Message = _localizer[SharedResourceKeys.ParentHasChildrenDB];
                         responseModel.StatusCode = HttpStatusCode.BadRequest;
                         response.StatusCode = 409;
                         break;

@@ -9,6 +9,10 @@ namespace Bustan.Application.Mappings.Products
             GetProductByIdMapping();
             AddProductMapping();
             UpdateProductMapping();
+            GetAdminProductPaginatedMapping();
+            GetPublicProductPaginatedMapping();
+            GetAdminProductDetailsMapping();
+            GetPublicProductDetailsMapping();
         }
     }
 }

@@ -9,7 +9,8 @@ namespace Bustan.Infrastructure.Implementations.Services
         {
             
         }
-        public async Task<string> UploadFileAsync(IFormFile file, string folderName)
+        public async Task<string> UploadFileAsync(
+            IFormFile file, string folderName)
         {
             var folderPath = Path.Combine(
                 Directory.GetCurrentDirectory(), "wwwroot", "uploads", folderName);
@@ -31,13 +32,15 @@ namespace Bustan.Infrastructure.Implementations.Services
         public void DeleteFileUrl(string fileUrl)
         {
             var folderPath = Path.Combine(
-                Directory.GetCurrentDirectory(), "wwwroot", fileUrl.TrimStart('/'));
+                Directory.GetCurrentDirectory(), "wwwroot", 
+                fileUrl.TrimStart('/'));
 
             if (File.Exists(folderPath))
                 File.Delete(folderPath);
         }
 
-        public async Task<string> UpdateFileAsync(IFormFile file, string folderName, string existingFileUrl)
+        public async Task<string> UpdateFileAsync(IFormFile file, 
+            string folderName, string existingFileUrl)
         {
             if (!string.IsNullOrEmpty(existingFileUrl))
             {

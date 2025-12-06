@@ -20,7 +20,8 @@ namespace Bustan.Infrastructure.EntityConfigurations
                    .HasDefaultValueSql("GETDATE()");
 
             builder.Property(o => o.UpdatedAt)
-                   .HasColumnType("datetime2");
+                   .HasColumnType("datetime2")
+                   .IsRequired(false);
 
             builder.Property(o => o.Status)
                .HasConversion<string>()

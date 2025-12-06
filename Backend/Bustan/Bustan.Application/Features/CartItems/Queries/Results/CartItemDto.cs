@@ -9,6 +9,7 @@ namespace Bustan.Application.Features.CartItems.Queries.Results
         public decimal UnitPrice { get; set; }
         public decimal SubTotal { get; set; }
         //public ProductDto Product { get; set; }
+        public string ProductId { get; set; }
         public string ProductName { get; set; }
         public string CategoryName { get; set; }
     }
