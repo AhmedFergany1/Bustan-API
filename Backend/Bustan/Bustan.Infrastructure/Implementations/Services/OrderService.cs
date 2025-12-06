@@ -1,10 +1,12 @@
 ﻿using AutoMapper;
 using AutoMapper.QueryableExtensions;
+using Bustan.Application.Common.Enums;
 using Bustan.Application.Common.Exceptions;
 using Bustan.Application.Common.Pagination;
 using Bustan.Application.Features.Orders.Commands.Dtos;
 using Bustan.Application.Features.Orders.Commands.Models;
 using Bustan.Application.Features.Orders.Commands.Results;
+using Bustan.Application.Features.Orders.Enums;
 using Bustan.Application.Features.Orders.Queries.Models;
 using Bustan.Application.Features.Orders.Queries.Results;
 using Bustan.Application.Interfaces.IServices;
@@ -43,7 +45,8 @@ namespace Bustan.Infrastructure.Implementations.Services
                 .IsExistByIdAsync(id);
         }
 
-        public async Task<OrderDetailsDto> AddOrderAsync(AddOrderCommand request)
+        public async Task<OrderDetailsDto> AddOrderAsync(
+            AddOrderCommand request)
         {
             var userId = _currentUserService.UserId;
 
@@ -142,7 +145,8 @@ namespace Bustan.Infrastructure.Implementations.Services
             return totalOrder;
         }
 
-        public async Task<Order> UpdateOrderStatusAsync(UpdateOrderStatusCommand command)
+        public async Task<Order> UpdateOrderStatusAsync(
+            UpdateOrderStatusCommand command)
         {
             var order = await _unit.OrderRepository
                 .FirstOrDefaultAsync(o => o.Id == command.OrderId) ??
@@ -153,7 +157,7 @@ namespace Bustan.Infrastructure.Implementations.Services
                 if(order.Status != OrderStatus.Pending ||
                    command.NewStatus != OrderStatus.Cancelled)
                 {
-                    throw new ForbiddenException("You are not allowed to change this order status.");
+                    throw new ForbiddenException("NotAllowedToChangeOrderStatus");
                 }
             }
 
@@ -237,16 +241,27 @@ namespace Bustan.Infrastructure.Implementations.Services
                     .Where(o => o.AppUserId == _currentUserService.UserId);
             }
 
-            querableOrder = (query.OrderField.Trim().ToLower(),
-                query.OrderBy.Trim().ToLower())
+            querableOrder = (query.OrderField,query.OrderBy)
                 switch
             {
-                ("orderdate", "asc") => querableOrder.OrderBy(o => o.OrderDate),
-                ("orderdate", "desc") => querableOrder.OrderByDescending(o => o.OrderDate),
-                ("finalorder", "asc") => querableOrder.OrderBy(o => o.FinalOrder),
-                ("finalorder", "desc") => querableOrder.OrderByDescending(o => o.FinalOrder),
-                ("state", "asc") => querableOrder.OrderBy(o => o.Status),
-                ("state", "desc") => querableOrder.OrderByDescending(o => o.Status),
+                (OrderSortField.CreatedAt, SortDirection.Asc) =>
+                    querableOrder.OrderBy(o => o.OrderDate),
+
+                (OrderSortField.CreatedAt, SortDirection.Desc) =>
+                    querableOrder.OrderByDescending(o => o.OrderDate),
+
+                (OrderSortField.TotalAmount, SortDirection.Asc) =>
+                    querableOrder.OrderBy(o => o.FinalOrder),
+
+                (OrderSortField.TotalAmount, SortDirection.Desc) =>
+                    querableOrder.OrderByDescending(o => o.FinalOrder),
+
+                (OrderSortField.Status, SortDirection.Asc) =>
+                    querableOrder.OrderBy(o => o.Status),
+
+                (OrderSortField.Status, SortDirection.Desc) =>
+                    querableOrder.OrderByDescending(o => o.Status),
+
                 _ => querableOrder.OrderByDescending(o => o.OrderDate),
             };
 
@@ -257,7 +272,8 @@ namespace Bustan.Infrastructure.Implementations.Services
             return paginated;
         }
 
-        public async Task UploadInvoicePdfAsync(UploadInvoicePdfCommand command)
+        public async Task UploadInvoicePdfAsync(
+            UploadInvoicePdfCommand command)
         {
             var order = await _unit.OrderRepository
                 .GetByIdAsync(command.OrderId) ??

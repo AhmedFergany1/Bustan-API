@@ -1,5 +1,6 @@
 ﻿using Bustan.Application.Features.Categories.Queries.Results;
 using Bustan.Application.Features.ProductImages.Queries.Results;
+using Bustan.Application.Features.Reviews.Queries.Results;
 using Bustan.Application.Features.Suppliers.Queries.Results;
 
 namespace Bustan.Application.Features.Products.Queries.Results
@@ -13,7 +14,6 @@ namespace Bustan.Application.Features.Products.Queries.Results
 
         public int InStock { get; set; }
         public int SoldQuantity { get; set; }
-        //public string StockStatus { get; set; }  // InStock / LowStock / OutOfStock
 
         public DateTime CreatedAt { get; set; }
         public DateTime? UpdatedAt { get; set; }
@@ -31,8 +31,8 @@ namespace Bustan.Application.Features.Products.Queries.Results
 
         public SupplierDto Supplier { get; set; }
         public CategoryDto Category { get; set; }
-
-        public double? AverageRating { get; set; }
-        public int TotalReviews { get; set; }
+        public ReviewPublicDto Review { get; set; }
+        public double AverageRating { get; set; }
+        public int ReviewsCount { get; set; }
     }
 }

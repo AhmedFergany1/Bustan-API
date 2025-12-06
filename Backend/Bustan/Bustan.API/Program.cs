@@ -6,6 +6,7 @@ using Bustan.Infrastructure;
 using Bustan.Infrastructure.Implementations.Services;
 using Microsoft.AspNetCore.Localization;
 using System.Globalization;
+using System.Text.Json.Serialization;
 
 namespace Bustan.API
 {
@@ -16,7 +17,12 @@ namespace Bustan.API
             var builder = WebApplication.CreateBuilder(args);
 
 
-            builder.Services.AddControllers();
+            builder.Services.AddControllers()
+                .AddJsonOptions(options =>
+                {
+                    options.JsonSerializerOptions.Converters.Add(
+                        new JsonStringEnumConverter());
+                });
 
             builder.Services.AddOpenApi();
 

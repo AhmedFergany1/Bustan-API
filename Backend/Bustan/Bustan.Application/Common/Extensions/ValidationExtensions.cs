@@ -4,7 +4,8 @@ namespace Bustan.Application.Common.Extensions
 {
     public static class FluentValidationExtensions
     {
-        public static Dictionary<string, List<string>> ToErrorDictionary(this IEnumerable<ValidationFailure> failures)
+        public static Dictionary<string, List<string>> ToErrorDictionary(
+            this IEnumerable<ValidationFailure> failures)
         {
             return failures
                 .GroupBy(e => e.PropertyName)

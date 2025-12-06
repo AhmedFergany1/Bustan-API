@@ -29,7 +29,7 @@ namespace Bustan.Infrastructure.Implementations.Services
                 .IsExistByIdAsync(id);
         }
 
-        public async Task<string> AddWishListProductAsync(AddWishListProductCommand command)
+        public async Task<string> AddWishListProductAsync(string productId)
         {
             var userId = _currentUserService.UserId;
 
@@ -39,7 +39,7 @@ namespace Bustan.Infrastructure.Implementations.Services
 
             var wishListProduct = new WishlistProduct
             {
-                ProductId = command.ProductId,
+                ProductId = productId,
                 WishlistId = wishList.Id
             };
 
@@ -48,7 +48,7 @@ namespace Bustan.Infrastructure.Implementations.Services
 
             return wishListProduct.Id;
         }
-        public async Task DeleteWishListProductAsync(DeleteWishListProductCommand command)
+        public async Task DeleteWishListProductAsync(string productId)
         {
             var userId = _currentUserService.UserId;
 
@@ -59,14 +59,14 @@ namespace Bustan.Infrastructure.Implementations.Services
             var wishListProduct = await _unit.WishlistProductRepository
                 .FindAsync(wp =>
                 wp.WishlistId == wishList.Id &&
-                wp.ProductId == command.ProductId) ??
-                throw new NotFoundException("WishlistProduct", command.ProductId);
+                wp.ProductId == productId) ??
+                throw new NotFoundException("WishlistProduct", productId);
 
             _unit.WishlistProductRepository.Delete(wishListProduct);
             await _unit.CompleteAsync();
         }
 
-        public async Task<bool> CheckProductInWishlist(CheckProductInWishlistQuery query)
+        public async Task<bool> CheckProductInWishlist(string productId)
         {
             var userId = _currentUserService.UserId;
 
@@ -77,7 +77,7 @@ namespace Bustan.Infrastructure.Implementations.Services
             var wishListProduct = await _unit.WishlistProductRepository
                 .FindAsync(wp =>
                     wp.WishlistId == wishList.Id &&
-                    wp.ProductId == query.ProductId
+                    wp.ProductId == productId
                 );
 
             return wishListProduct != null;

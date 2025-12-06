@@ -38,7 +38,8 @@ namespace Bustan.Infrastructure.EntityConfigurations
                 .HasDefaultValueSql("GETDATE()");
 
             builder.Property(p => p.UpdatedAt)
-                .HasColumnType("datetime2");
+                .HasColumnType("datetime2")
+                .IsRequired(false);
 
             builder.HasOne(p => p.Category)
                 .WithMany(c => c.Products)

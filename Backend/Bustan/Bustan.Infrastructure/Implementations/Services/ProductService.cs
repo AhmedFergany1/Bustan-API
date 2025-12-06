@@ -1,14 +1,18 @@
 ﻿using AutoMapper;
 using AutoMapper.QueryableExtensions;
+using Bustan.Application.Common.Enums;
 using Bustan.Application.Common.Exceptions;
 using Bustan.Application.Common.Pagination;
 using Bustan.Application.Features.Products.Commands.Models;
+using Bustan.Application.Features.Products.Enums;
 using Bustan.Application.Features.Products.Queries.Models;
 using Bustan.Application.Features.Products.Queries.Results;
 using Bustan.Application.Interfaces.IServices;
 using Bustan.Application.Interfaces.IUnitOfWorks;
 using Bustan.Domain.Entities;
+using Bustan.Domain.Enum;
 using Bustan.Infrastructure.Persistence.Extensions;
+using Microsoft.EntityFrameworkCore;
 
 namespace Bustan.Infrastructure.Implementations.Services
 {
@@ -22,7 +26,8 @@ namespace Bustan.Infrastructure.Implementations.Services
             _unit = unit;
             _mapper = mapper;
         }
-        public async Task<Offer?> GetMaxOfferAsync(string productId, string categoryId)
+        public async Task<Offer?> GetMaxOfferAsync(
+            string productId, string categoryId)
         {
             var productOffer = await _unit.OfferRepository
                 .GetActiveOfferByProductAsync(productId);
@@ -41,7 +46,8 @@ namespace Bustan.Infrastructure.Implementations.Services
 
             return maxOffer;
         }
-        public ProductDto MapOfferWithProductDto(Offer? offer, ProductDto productDto)
+        public BaseProductDetailsDto MapOfferWithProductDto(
+            Offer? offer, BaseProductDetailsDto productDto)
         {
             if (offer != null)
             {
@@ -49,8 +55,10 @@ namespace Bustan.Infrastructure.Implementations.Services
                 productDto.OfferEndDate = offer.EndDate;
                 productDto.OfferSource = offer.Type.ToString();
                 productDto.DiscountPercent = offer.Discount;
-                productDto.DiscountAmount = productDto.OriginalPrice * offer.Discount / 100;
-                productDto.FinalPrice = productDto.OriginalPrice - (productDto.OriginalPrice * offer.Discount / 100);
+                productDto.DiscountAmount = productDto.OriginalPrice * 
+                    offer.Discount / 100;
+                productDto.FinalPrice = productDto.OriginalPrice - 
+                    (productDto.OriginalPrice * offer.Discount / 100);
             }
             else
             {
@@ -63,62 +71,7 @@ namespace Bustan.Infrastructure.Implementations.Services
             }
             return productDto;
         }
-
-        public async Task<ProductDto?> GetProductDtoByIdAsync(string productId)
-        {
-            var product = await _unit.ProductRepository.GetByIdAsync(productId);
-            if (product == null)
-            {
-                return null;
-            }
-            var productDto = _mapper.Map<ProductDto>(product);
-            var offer = await GetMaxOfferAsync(product.Id, product.Category.Id);
-            MapOfferWithProductDto(offer, productDto);
-            return productDto;
-        }
-        public async Task<PaginatedResult<ProductDto>> GetProductDtoPaginatedResponse(GetProductListPaginatedQuery request)
-        {
-            IQueryable<Product> queryableProducts;
-
-            queryableProducts = string.IsNullOrWhiteSpace(request.SearchTerm) ?
-             _unit.ProductRepository
-                .FindAllAsQuarable()
-             :
-             _unit.ProductRepository
-                .FindAllAsQuarable(p =>
-                    p.Name.Contains(request.SearchTerm.Trim()) ||
-                    p.Category.Name.Contains(request.SearchTerm.Trim())
-                );
-
-            queryableProducts = (request.OrderField.Trim().ToLower(), request.OrderBy.Trim().ToLower())
-                switch
-            {
-                ("name", "asc") => queryableProducts.OrderBy(p => p.Name),
-                ("name", "desc") => queryableProducts.OrderByDescending(p => p.Name),
-                ("price", "asc") => queryableProducts.OrderBy(p => p.SellingPrice),
-                ("price", "desc") => queryableProducts.OrderByDescending(p => p.SellingPrice),
-                ("createdat", "asc") => queryableProducts.OrderBy(p => p.CreatedAt),
-                ("createdat", "desc") => queryableProducts.OrderByDescending(p => p.CreatedAt),
-                ("category", "asc") => queryableProducts.OrderBy(p => p.Category.Name),
-                ("category", "desc") => queryableProducts.OrderByDescending(p => p.Category.Name),
-                ("rating", "asc") => queryableProducts.OrderBy(p => p.Reviews.Any() ? p.Reviews.Average(r => r.Rating) : null),
-                ("rating", "desc") => queryableProducts.OrderByDescending(p => p.Reviews.Any() ? p.Reviews.Average(r => r.Rating) : null),
-                _ => queryableProducts.OrderByDescending(p => p.CreatedAt),
-            };
-
-            var paginated = await queryableProducts
-                   .ProjectTo<ProductDto>(_mapper.ConfigurationProvider)
-                   .ToPaginatedListAsync(request.PageNumber, request.PageSize);
-
-            foreach (var product in paginated.Data)
-            {
-                var offer = await GetMaxOfferAsync(product.Id, product.Category.Id);
-                MapOfferWithProductDto(offer, product);
-            }
-
-            return paginated;
-        }
-
+     
         public async Task<bool> IsExistAsync(string id)
         {
             return await _unit.ProductRepository
@@ -159,6 +112,7 @@ namespace Bustan.Infrastructure.Implementations.Services
             _unit.ProductRepository.Update(product);
             await _unit.CompleteAsync();
         }
+        
         public async Task DeleteAsync(string id)
         {
             var product = await _unit.ProductRepository
@@ -166,6 +120,261 @@ namespace Bustan.Infrastructure.Implementations.Services
             
             _unit.ProductRepository.Delete(product);
             await _unit.CompleteAsync();
+        }
+
+        public async Task<PaginatedResult<AdminProductListDto>> GetAdminPaginatedAsync(
+            GetAdminProductPaginatedQuery query)
+        {
+            IQueryable<Product> queryableProducts = _unit.ProductRepository
+                .FindAllAsQuarable();
+
+            queryableProducts = ApplyAdminFilters(queryableProducts, query);
+
+            if (query.HasActiveOffer == true)
+                queryableProducts = await
+                    ApplyActiveOfferFilterAsync(queryableProducts);
+
+            queryableProducts = ApplyAdminSorting(
+                queryableProducts,
+                query.SortField,
+                query.SortDirection);
+
+            var paginated = await queryableProducts
+                .AsNoTracking()
+                .ProjectTo<AdminProductListDto>(_mapper.ConfigurationProvider)
+                .ToPaginatedListAsync(query.PageNumber, query.PageSize);
+
+            await ApplyAdminOffersAsync(paginated.Data);
+
+            return paginated;
+        }
+
+        public async Task<PaginatedResult<UserProductListDto>> GetPublicPaginatedAsync(
+            GetPublicProductPaginatedQuery query)
+        {
+            IQueryable<Product> queryableProducts = _unit.ProductRepository
+                .FindAllAsQuarable();
+
+            queryableProducts = ApplyUserFilters(queryableProducts, query);
+
+            if (query.HasActiveOffer == true)
+                queryableProducts = await
+                    ApplyActiveOfferFilterAsync(queryableProducts);
+
+            queryableProducts = ApplyUserSorting(
+                queryableProducts,
+                query.SortField,
+                query.SortDirection);
+
+            var paginated = await queryableProducts
+                .ProjectTo<UserProductListDto>(_mapper.ConfigurationProvider)
+                .ToPaginatedListAsync(query.PageNumber, query.PageSize);
+
+            await ApplyUserOffersAsync(paginated.Data);
+
+            return paginated;
+        }
+
+        public async Task<AdminProductDetailsDto> GetAdminProductDetailsAsync(
+            string productId)
+        {
+            var product = await _unit.ProductRepository
+                .GetByIdAsync(productId) ??
+                throw new NotFoundException("Product", productId);
+
+            var productDto = _mapper.Map<AdminProductDetailsDto>(product);
+
+            var offer = await GetMaxOfferAsync(productId, product.CategoryId);
+
+            MapOfferWithProductDto(offer, productDto);
+
+            return productDto;
+        }
+        public async Task<UserProductDetailsDto> GetPublicProductDetailsAsync(
+            string productId)
+        {
+            var product = await _unit.ProductRepository
+                .GetByIdAsync(productId) ??
+                throw new NotFoundException("Product", productId);
+
+            var productDto = _mapper.Map<UserProductDetailsDto>(product);
+
+            var offer = await GetMaxOfferAsync(productId, product.CategoryId);
+
+            MapOfferWithProductDto(offer, productDto);
+
+            return productDto;
+        }
+
+
+        private IQueryable<Product> ApplyBaseFilters(
+            IQueryable<Product> query, DateTime? from,
+            DateTime? to, string? search, string? categoryId)
+        {
+            if (from.HasValue)
+                query = query.Where(p => p.CreatedAt >= from.Value);
+
+            if (to.HasValue)
+                query = query.Where(p => p.CreatedAt <= to.Value);
+
+            if (!string.IsNullOrWhiteSpace(search))
+                query = query.Where(p => p.Name.ToLower()
+                .Contains(search.Trim()));
+
+            if (!string.IsNullOrWhiteSpace(categoryId))
+                query = query.Where(p => p.CategoryId == categoryId);
+
+            return query;
+        }
+
+        private IQueryable<Product> ApplyAdminFilters(
+            IQueryable<Product> query, 
+            GetAdminProductPaginatedQuery queryDto)
+        {
+            query = ApplyBaseFilters(query, queryDto.FromDate,
+                queryDto.ToDate, queryDto.SearchTerm, queryDto.CategoryId);
+
+            if (queryDto.InStockOnly == true)
+                query = query.Where(p => p.InStock > 0);
+
+            return query;
+        }
+
+        private async Task<IQueryable<Product>> ApplyActiveOfferFilterAsync(
+            IQueryable<Product> query)
+        {
+            var now = DateTime.UtcNow;
+            var generalOffer = await _unit.OfferRepository
+                .GetGeneralActiveOfferAsync();
+
+            return query.Where(p =>
+                (p.OfferProducts.Any(op => op.Offer.StartDate <= now &&
+                op.Offer.EndDate >= now && op.Offer.Type == OfferType.OnlyProduct))
+
+                || 
+                (p.CategoryId != null && p.OfferProducts.Any(
+                    op => op.Offer.StartDate <= now && op.Offer.EndDate >= now &&
+                    op.Offer.Type == OfferType.Category && 
+                    op.Offer.CategoryId == p.CategoryId))
+
+                || generalOffer != null);
+        }
+
+        private IQueryable<Product> ApplyAdminSorting(
+            IQueryable<Product> query, AdminProductSortField sortField,
+            SortDirection sortDirection)
+        {
+            return sortField switch
+            {
+                AdminProductSortField.Name => sortDirection == SortDirection.Asc ?
+                    query.OrderBy(p => p.Name) :
+                    query.OrderByDescending(p => p.Name),
+                AdminProductSortField.OriginalPrice => sortDirection == SortDirection.Asc ?
+                    query.OrderBy(p => p.SellingPrice) :
+                    query.OrderByDescending(p => p.SellingPrice),
+                AdminProductSortField.InStock => sortDirection == SortDirection.Asc ?
+                    query.OrderBy(p => p.InStock) :
+                    query.OrderByDescending(p => p.InStock),
+                AdminProductSortField.SoldQuantity => sortDirection == SortDirection.Asc ?
+                    query.OrderBy(p => p.SoldQuantity) :
+                    query.OrderByDescending(p => p.SoldQuantity),
+                AdminProductSortField.ReviewsCount => sortDirection == SortDirection.Asc ?
+                    query.OrderBy(p => p.ReviewsCount) :
+                    query.OrderByDescending(p => p.ReviewsCount),
+                AdminProductSortField.AverageRating => sortDirection == SortDirection.Asc ?
+                    query.OrderBy(p => p.AverageRating) :
+                    query.OrderByDescending(p => p.AverageRating),
+                _ => sortDirection == SortDirection.Asc ?
+                    query.OrderBy(p => p.CreatedAt) :
+                    query.OrderByDescending(p => p.CreatedAt),
+            };
+        }
+
+        private async Task ApplyAdminOffersAsync(
+            IEnumerable<AdminProductListDto> products)
+        {
+            var offers = await _unit.OfferRepository
+                .GetDictionariesActiveOffersAsync();
+
+            foreach (var product in products)
+            {
+                int? discount = null;
+
+                if (offers.ProductOffers.TryGetValue(product.ProductId, out var p))
+                    discount = p;
+                else if (offers.CategoryOffers.TryGetValue(
+                    product.CategoryId, out var c))
+                    discount = c;
+                else
+                    discount = offers.GeneralOfferDiscount;
+
+                product.HasActiveOffer = discount.HasValue;
+                product.FinalPrice = discount.HasValue
+                    ? product.OriginalPrice - (product.OriginalPrice * discount.Value / 100)
+                    : product.OriginalPrice;
+            }
+        }
+
+        private IQueryable<Product> ApplyUserFilters(
+            IQueryable<Product> query, 
+            GetPublicProductPaginatedQuery queryDto)
+        {
+            query = ApplyBaseFilters(query, queryDto.FromDate,
+                queryDto.ToDate, queryDto.SearchTerm, queryDto.CategoryId);
+
+            query = query.Where(p => p.InStock > 0);
+
+            return query;
+        }
+
+        private IQueryable<Product> ApplyUserSorting(
+            IQueryable<Product> query, UserProductSortField sortField,
+            SortDirection sortDirection)
+        {
+            return sortField switch
+            {
+                UserProductSortField.Name => sortDirection == SortDirection.Asc ?
+                    query.OrderBy(p => p.Name) :
+                    query.OrderByDescending(p => p.Name),
+                UserProductSortField.OriginalPrice => sortDirection == SortDirection.Asc ?
+                    query.OrderBy(p => p.SellingPrice) :
+                    query.OrderByDescending(p => p.SellingPrice),
+                UserProductSortField.ReviewsCount => sortDirection == SortDirection.Asc ?
+                    query.OrderBy(p => p.ReviewsCount) :
+                    query.OrderByDescending(p => p.ReviewsCount),
+                UserProductSortField.AverageRating => sortDirection == SortDirection.Asc ?
+                    query.OrderBy(p => p.AverageRating) :
+                    query.OrderByDescending(p => p.AverageRating),
+
+                _ => sortDirection == SortDirection.Asc ?
+                    query.OrderBy(p => p.CreatedAt) :
+                    query.OrderByDescending(p => p.CreatedAt),
+            };
+        }
+
+        private async Task ApplyUserOffersAsync(
+            IEnumerable<UserProductListDto> products)
+        {
+            var offers = await _unit.OfferRepository
+                .GetDictionariesActiveOffersAsync();
+
+            foreach (var product in products)
+            {
+                int? discount = null;
+
+                if (offers.ProductOffers.TryGetValue(product.ProductId, out var p))
+                    discount = p;
+                else if (offers.CategoryOffers.TryGetValue(
+                    product.CategoryId, out var c))
+                    discount = c;
+                else
+                    discount = offers.GeneralOfferDiscount;
+
+                product.HasActiveOffer = discount.HasValue;
+                product.FinalPrice = discount.HasValue
+                    ? product.OriginalPrice - (product.OriginalPrice * discount.Value / 100)
+                    : product.OriginalPrice;
+            }
         }
     }
 }
