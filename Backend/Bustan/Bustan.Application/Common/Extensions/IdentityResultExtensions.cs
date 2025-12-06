@@ -12,7 +12,8 @@ namespace Bustan.Application.Common.Extensions
                 return;
 
             var failures = result.Errors
-                .Select(e => new ValidationFailure(MapErrorCode(e.Code), e.Description))
+                .Select(e => new ValidationFailure(MapErrorCode(e.Code),
+                    e.Description))
                 .ToList();
 
             throw new ValidationException(failures);

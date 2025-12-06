@@ -26,20 +26,21 @@ namespace Bustan.Infrastructure.Implementations.Services
                 .IsExistByIdAsync(id);
         }
 
-        public async Task AddProductsToOfferAsync(AddProductsToOfferCommand request)
+        public async Task AddProductsToOfferAsync(
+            AddProductsToOfferCommand request)
         {
             var offer = await _unit.OfferRepository
                 .FindAsync(o => o.Id == request.OfferId, ["OfferProducts"]) ??
                 throw new NotFoundException("Offer", request.OfferId);
 
             if (offer.Type != OfferType.OnlyProduct)
-                throw new ValidationException("This offer type does not accept manual product assignment");
+                throw new ConflictException("OnlyProductAssignManual");
 
             var products = await _unit.ProductRepository
                 .GetByIdsAsync(request.ProductIds);
 
             if (products.Count != request.ProductIds.Count)
-                throw new ValidationException("Some products do not exist");
+                throw new BadRequestException("SomeProductsDoNotExist");
 
             // 4) Prevent duplicates
             var existingIds = offer.OfferProducts
@@ -51,7 +52,7 @@ namespace Bustan.Infrastructure.Implementations.Services
                 .ToList();
 
             if (newProducts.Count == 0)
-                throw new ValidationException("All products already assigned to this offer");
+                throw new BadRequestException("AllProductsAssignedAlready");
 
 
             foreach (var p in newProducts)
@@ -66,18 +67,22 @@ namespace Bustan.Infrastructure.Implementations.Services
             await _unit.CompleteAsync();
         }
 
-        public async Task DeleteProductFromOfferAsync(DeleteProductFromOfferCommand request)
+        public async Task DeleteProductFromOfferAsync(
+            DeleteProductFromOfferCommand request)
         {
-            var product = await _unit.ProductRepository.GetByIdAsync(request.ProductId)
+            var product = await _unit.ProductRepository
+                .GetByIdAsync(request.ProductId)
                 ?? throw new NotFoundException("Product", request.ProductId);
 
-            var offer = await _unit.OfferRepository.FindAsync(o => o.Id == request.OfferId, new[] { "OfferProducts" })
+            var offer = await _unit.OfferRepository
+                .FindAsync(o => o.Id == request.OfferId, ["OfferProducts"])
                 ?? throw new NotFoundException("Offer", request.OfferId);
 
             if (offer.Type != OfferType.OnlyProduct)
-                throw new ValidationException("Product can not removed from this offer type");
+                throw new ConflictException("ProductCannotRemoveFromOffer");
 
-            var productInOffer = offer.OfferProducts.FirstOrDefault(op => op.ProductId == request.ProductId)
+            var productInOffer = offer.OfferProducts
+                .FirstOrDefault(op => op.ProductId == request.ProductId)
                 ?? throw new NotFoundException("OfferProduct", request.ProductId);
 
             _unit.OfferProductRepository.Delete(productInOffer);

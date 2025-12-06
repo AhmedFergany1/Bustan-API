@@ -1,8 +1,10 @@
 ﻿using AutoMapper;
 using AutoMapper.QueryableExtensions;
+using Bustan.Application.Common.Enums;
 using Bustan.Application.Common.Exceptions;
 using Bustan.Application.Common.Pagination;
 using Bustan.Application.Features.Suppliers.Commands.Models;
+using Bustan.Application.Features.Suppliers.Enums;
 using Bustan.Application.Features.Suppliers.Queries.Models;
 using Bustan.Application.Features.Suppliers.Queries.Results;
 using Bustan.Application.Interfaces.IServices;
@@ -52,31 +54,38 @@ namespace Bustan.Infrastructure.Implementations.Services
             return supplierDto;
         }
 
-        public async Task<PaginatedResult<SupplierDto>> GetSupplierDtoPaginatedResponse(GetSupplierListPaginatedQuery request)
+        public async Task<PaginatedResult<SupplierDto>> GetSupplierDtoPaginatedResponse(
+            GetSupplierListPaginatedQuery request)
         {
             IQueryable<Supplier> queryableSuppliers;
 
             queryableSuppliers = string.IsNullOrWhiteSpace(request.SearchTerm) ?
              _unit.SupplierRepository
-                .FindAllAsQuarable()
+                .FindAllAsQuarable(includes: ["Products"])
              :
              _unit.SupplierRepository
                 .FindAllAsQuarable(p =>
                     p.Name.Contains(request.SearchTerm.Trim()) ||
                     p.PhoneNumber.StartsWith(request.SearchTerm.Trim()) ||
-                    p.Address.Contains(request.SearchTerm.Trim())
+                    p.Address.Contains(request.SearchTerm.Trim()), ["Products"]
                 );
 
-            queryableSuppliers = (request.OrderField.Trim().ToLower(), request.OrderBy.Trim().ToLower())
+            queryableSuppliers = (request.OrderField)
                 switch
             {
-                ("name", "asc") => queryableSuppliers.OrderBy(s => s.Name),
-                ("name", "desc") => queryableSuppliers.OrderByDescending(s => s.Name),
-                ("phone", "asc") => queryableSuppliers.OrderBy(s => s.PhoneNumber),
-                ("phone", "desc") => queryableSuppliers.OrderByDescending(s => s.PhoneNumber),
-                ("address", "asc") => queryableSuppliers.OrderBy(s => s.Address),
-                ("address", "desc") => queryableSuppliers.OrderByDescending(s => s.Address),
-                _ => queryableSuppliers.OrderBy(s => s.Name),
+                SupplierSortField.ProductsCount => request.OrderBy == SortDirection.Asc ?
+                    queryableSuppliers.OrderBy(s => s.Products.Count) :
+                    queryableSuppliers.OrderByDescending(s => s.Products.Count),
+
+                SupplierSortField.Name => request.OrderBy == SortDirection.Asc ?
+                    queryableSuppliers.OrderBy(s => s.Name) :
+                    queryableSuppliers.OrderByDescending(s => s.Name),
+
+                SupplierSortField.Address => request.OrderBy == SortDirection.Asc ?
+                    queryableSuppliers.OrderBy(s => s.Address) :
+                    queryableSuppliers.OrderByDescending(s => s.Address),
+
+                _ => queryableSuppliers.OrderBy(s => s.Products.Count),
             };
 
             var paginated = await queryableSuppliers
@@ -96,7 +105,8 @@ namespace Bustan.Infrastructure.Implementations.Services
             return suppliers;
         }
 
-        public async Task<string> AddSupplierAsync(AddSupplierCommand supplierCommand)
+        public async Task<string> AddSupplierAsync(
+            AddSupplierCommand supplierCommand)
         {
             var supplier = _mapper.Map<Supplier>(supplierCommand);
 
@@ -106,7 +116,8 @@ namespace Bustan.Infrastructure.Implementations.Services
             return supplier.Id;
         }
 
-        public async Task UpdateSupplierAsync(UpdateSupplierCommand supplierCommand)
+        public async Task UpdateSupplierAsync(
+            UpdateSupplierCommand supplierCommand)
         {
             var supplier = await _unit.SupplierRepository
                 .GetByIdAsync(supplierCommand.Id) ??

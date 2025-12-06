@@ -14,9 +14,11 @@ namespace Bustan.Application.Features.WishListProducts.Queries.Handlers
         {
             _wishListProductService = wishListProductService;
         }
-        public async Task<Response<bool>> Handle(CheckProductInWishlistQuery request, CancellationToken cancellationToken)
+        public async Task<Response<bool>> Handle(
+            CheckProductInWishlistQuery request, CancellationToken cancellationToken)
         {
-            var ifExist = await _wishListProductService.CheckProductInWishlist(request);
+            var ifExist = await _wishListProductService
+                .CheckProductInWishlist(request.ProductId);
 
             return Success(ifExist);
         }

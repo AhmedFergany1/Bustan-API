@@ -4,7 +4,8 @@ using System.Text.Json.Serialization;
 
 namespace Bustan.Application.Features.ProductImages.Commands.Models
 {
-    public record UpdatePrimeProductImageCommand : IRequest<Response<string>>
+    public record UpdatePrimeProductImageCommand
+        : IRequest<Response<string>>
     {
         [JsonIgnore]
         public string ProductId { get; set; } = string.Empty;

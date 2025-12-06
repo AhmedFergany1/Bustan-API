@@ -7,6 +7,7 @@ namespace Bustan.Application.Mappings.WishLists
         public WishListProfile()
         {
             GetWishListProductByUserIdMapping();
+            GetWishlistItemMapping();
         }
     }
 }

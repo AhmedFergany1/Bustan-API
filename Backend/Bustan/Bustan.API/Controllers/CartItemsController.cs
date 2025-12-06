@@ -13,9 +13,12 @@ namespace Bustan.API.Controllers
     public class CartItemsController : AppControllerBase
     {
         [HttpGet("items/{productId}/exists")]
-        public async Task<IActionResult> IsCartItemExists([FromRoute] string productId)
+        public async Task<IActionResult> IsCartItemExists(
+            [FromRoute] string productId)
         {
-            var result = await Mediator.Send(new CheckProductInCartItemQuery(productId));
+            var result = await Mediator.Send(
+                new CheckProductInCartItemQuery(productId));
+
             return NewResult(result);
         }
 
@@ -26,21 +29,23 @@ namespace Bustan.API.Controllers
             return NewResult(result);
         }
 
-        [HttpPut("items/{productId}")]
+        [HttpPut("items/{ItemId}")]
         public async Task<IActionResult> UpdateCartItem(
-            [FromRoute]string productId,
+            [FromRoute]string ItemId,
             [FromBody] UpdateCartItemCommand command)
         {
-            command.ItemId = productId;
+            command.ItemId = ItemId;
 
             var result = await Mediator.Send(command);
             return NewResult(result);
         }
 
-        [HttpDelete("items/{productId}")]
-        public async Task<IActionResult> DeleteCartItem([FromRoute]string productId)
+        [HttpDelete("items/{ItemId}")]
+        public async Task<IActionResult> DeleteCartItem(
+            [FromRoute]string ItemId)
         {
-            var result = await Mediator.Send(new DeleteCartItemCommand(productId));
+            var result = await Mediator.Send(
+                new DeleteCartItemCommand(ItemId));
             return NewResult(result);
         }
     }

@@ -8,6 +8,7 @@
 
         public const string NotFoundExWithKey = "NotFoundWithKey";
         public const string NotFoundEx = "NotFound";
+        public const string ValidationFailed = "ValidationFailed";
 
         public const string User = "User";
         public const string CartOfUser = "CartOfUser";
@@ -21,6 +22,34 @@
         public const string Supplier = "Supplier";
         public const string WishlistOfUser = "WishlistOfUser";
         public const string WishlistProduct = "WishlistProduct";
+        public const string ProductExistInCart = "ProductExistInCart";
+        public const string SomeProductsDoNotExist = "SomeProductsDoNotExist";
+        public const string OnlyProductAssignManual = "OnlyProductAssignManual";
+        public const string AllProductsAssignedAlready = "AllProductsAssignedAlready";
+        public const string ProductCannotRemoveFromOffer = "ProductCannotRemoveFromOffer";
+        public const string NotAllowedToChangeOrderStatus = "NotAllowedToChangeOrderStatus";
+        public const string ProductNotOwnedImage = "ProductNotOwnedImage";
+        public const string ProductMustHaveAPrime = "ProductMustHaveAPrime";
+        public const string ParentHasChildrenDB = "ParentHasChildrenDB";
+
+
+        // Reviews
+        public const string DataDeletedSuccessfully = "DataDeletedSuccessfully";
+        public const string DataUpdatedSuccessfully = "DataUpdatedSuccessfully";
+        public const string DataHiddenSuccessfully = "DataHiddenSuccessfully";
+        public const string Review = "Review";
+        public const string Rating = "Rating";
+        public const string RatingInvalid = "RatingInvalid";
+        public const string CommentInvalid = "CommentInvalid";
+        public const string ReviewAlreadyApproved = "ReviewAlreadyApproved ";
+        public const string ReviewRejectedCannotBeApproved = "ReviewRejectedCannotBeApproved ";
+        public const string ReviewHiddenCannotBeRejected = "ReviewHiddenCannotBeRejected ";
+        public const string ReviewAlreadyRejected = "ReviewAlreadyRejected ";
+        public const string ReviewInvalidState = "ReviewInvalidState ";
+        public const string ReviewAlreadyHidden = "ReviewAlreadyHidden";
+        public const string ReviewRejectedCannotBeHidden = "ReviewRejectedCannotBeHidden";
+        public const string ReviewRejectedCannotBeEdited = "ReviewRejectedCannotBeEdited";
+        public const string DeliveryOrderReviewInvalid = "DeliveryOrderReviewInvalid";
 
 
         //Custom
@@ -38,6 +67,8 @@
         public const string Name = "Name";
         public const string Title = "Title";
         public const string Discount = "Discount";
+        public const string PageNumber = "PageNumber";
+        public const string PageSize = "PageSize";
 
 
         // CartItem
@@ -92,6 +123,7 @@
         public const string ProductDeleted = "ProductDeleted";
 
         public const string ProductNotFound = "ProductNotFound";
+        public const string FromDateToDate = "FromDateToDate";
 
 
         // Supplier
@@ -132,9 +164,8 @@
 
         public const string OrderStatusChangedSubject = "OrderStatusChangedSubject ";
         public const string OrderStatusChangedBodyHtml = "OrderStatusChangedBodyHtml ";
-
-
-
+        
+        public const string DataCreatedSuccessfully = "DataCreatedSuccessfully ";
 
 
 

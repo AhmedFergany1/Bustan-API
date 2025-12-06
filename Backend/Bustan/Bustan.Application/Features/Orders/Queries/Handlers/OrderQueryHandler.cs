@@ -28,7 +28,8 @@ namespace Bustan.Application.Features.Orders.Queries.Handlers
             _localizer = localizer;
             _currentUserService = currentUserService;
         }
-        public async Task<Response<OrderDetailsDto>> Handle(GetMyOrderByIdQuery request, CancellationToken cancellationToken)
+        public async Task<Response<OrderDetailsDto>> Handle(
+            GetMyOrderByIdQuery request, CancellationToken cancellationToken)
         {
             var userId = _currentUserService.UserId;
 
@@ -38,7 +39,8 @@ namespace Bustan.Application.Features.Orders.Queries.Handlers
             return Success(order, _localizer[SharedResourceKeys.DataRetrievedSuccessfully]);
         }
 
-        public async Task<Response<OrderDetailsDto>> Handle(GetOrderByIdForAdminQuery request, CancellationToken cancellationToken)
+        public async Task<Response<OrderDetailsDto>> Handle(
+            GetOrderByIdForAdminQuery request, CancellationToken cancellationToken)
         {
             var order = await _orderService
                 .GetOrderByIdAsync(request.OrderId);
@@ -46,7 +48,8 @@ namespace Bustan.Application.Features.Orders.Queries.Handlers
             return Success(order, _localizer[SharedResourceKeys.DataRetrievedSuccessfully]);
         }
 
-        public async Task<PaginatedResult<OrderDto>> Handle(GetOrderListPaginatedQuery request, CancellationToken cancellationToken)
+        public async Task<PaginatedResult<OrderDto>> Handle(
+            GetOrderListPaginatedQuery request, CancellationToken cancellationToken)
         {
             var paginated = await _orderService
                 .GetOrderPaginatedResultAsync(request);

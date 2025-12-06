@@ -7,7 +7,11 @@ namespace Bustan.Application.Mappings.Suppliers
     {
         private void GetSupplierByIdMapping() 
         {
-            CreateMap<Supplier, SupplierDto>();
+            CreateMap<Supplier, SupplierDto>()
+                .ForMember(dest => dest.SupplierId,
+                    opt => opt.MapFrom(src => src.Id))
+                .ForMember(dest => dest.ProductsCount,
+                    opt => opt.MapFrom(src => src.Products.Count.ToString()));
         }
     }
 }

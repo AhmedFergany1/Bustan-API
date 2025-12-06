@@ -16,7 +16,7 @@ namespace Bustan.API.Controllers
     {
         [HttpGet("products/paginated")]
         public async Task<IActionResult> GetAllWishListProducts(
-            [FromQuery] GetWishListProductsPaginatedByUserIdQuery command)
+            [FromQuery] GetWishListProductsPaginatedQuery command)
         {
             var result = await Mediator.Send(command);
             return NewResult(result);

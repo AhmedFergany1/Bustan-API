@@ -1,8 +1,10 @@
 ﻿using AutoMapper;
 using AutoMapper.QueryableExtensions;
+using Bustan.Application.Common.Enums;
 using Bustan.Application.Common.Exceptions;
 using Bustan.Application.Common.Pagination;
 using Bustan.Application.Features.Categories.Commands.Models;
+using Bustan.Application.Features.Categories.Enums;
 using Bustan.Application.Features.Categories.Queries.Models;
 using Bustan.Application.Features.Categories.Queries.Results;
 using Bustan.Application.Interfaces.IServices;
@@ -72,16 +74,21 @@ namespace Bustan.Infrastructure.Implementations.Services
                     c.Name.Contains(term)
                 ), ["Products"]);
 
-            queryableCategories = (query.OrderField.Trim().ToLower(),
-                query.OrderBy.Trim().ToLower())
+            queryableCategories = (query.OrderField)
                switch
             {
-                ("name", "asc") => queryableCategories.OrderBy(c => c.Name),
-                ("name", "desc") => queryableCategories.OrderByDescending(c => c.Name),
-                ("productcount", "asc") => queryableCategories.OrderBy(c => c.Products.Count),
-                ("productcount", "desc") => queryableCategories.OrderByDescending(c => c.Products.Count),
-                ("createdat", "asc") => queryableCategories.OrderBy(c => c.CreatedAt),
-                ("createdat", "desc") => queryableCategories.OrderByDescending(c => c.CreatedAt),
+                CategorySortField.ProductCount => query.OrderBy == SortDirection.Asc ?
+                    queryableCategories.OrderBy(s => s.Products.Count) :
+                    queryableCategories.OrderByDescending(s => s.Products.Count),
+
+                CategorySortField.Name => query.OrderBy == SortDirection.Asc ?
+                    queryableCategories.OrderBy(s => s.Name) :
+                    queryableCategories.OrderByDescending(s => s.Name),
+
+                CategorySortField.CreatedAt => query.OrderBy == SortDirection.Asc ?
+                    queryableCategories.OrderBy(s => s.CreatedAt) :
+                    queryableCategories.OrderByDescending(s => s.CreatedAt),
+               
                 _ => queryableCategories.OrderByDescending(c => c.Products.Count),
             };
 

@@ -11,8 +11,10 @@ using Microsoft.Extensions.Localization;
 namespace Bustan.Application.Features.Products.Queries.Handlers
 {
     public class ProductQueryHandler : ResponseHandler,
-        IRequestHandler<GetProductByIdQuery, Response<ProductDto>>,
-        IRequestHandler<GetProductListPaginatedQuery, PaginatedResult<ProductDto>>
+        IRequestHandler<GetAdminProductPaginatedQuery, PaginatedResult<AdminProductListDto>>,
+        IRequestHandler<GetPublicProductPaginatedQuery, PaginatedResult<UserProductListDto>>,
+        IRequestHandler<GetAdminProductDetailsQuery, Response<AdminProductDetailsDto>>,
+        IRequestHandler<GetPublicProductDetailsQuery, Response<UserProductDetailsDto>>
     {
         private readonly IProductService _productService;
         private readonly IStringLocalizer<SharedResources> _stringLocalizer;
@@ -25,23 +27,43 @@ namespace Bustan.Application.Features.Products.Queries.Handlers
             _productService = productService;
             _stringLocalizer = stringLocalizer;
         }
-        public async Task<Response<ProductDto>> Handle(GetProductByIdQuery request, CancellationToken cancellationToken)
+
+        public async Task<PaginatedResult<AdminProductListDto>> Handle(
+            GetAdminProductPaginatedQuery request, CancellationToken cancellationToken)
         {
-            var finalProductDto = await _productService
-                .GetProductDtoByIdAsync(request.Id);
+            var paginatedProducts = await _productService
+                .GetAdminPaginatedAsync(request);
 
-            if (finalProductDto == null)
-                return NotFound<ProductDto>(_stringLocalizer[SharedResourceKeys.ProductNotFound]);
-
-            return Success(finalProductDto);
+            return paginatedProducts;
         }
 
-        public async Task<PaginatedResult<ProductDto>> Handle(GetProductListPaginatedQuery request, CancellationToken cancellationToken)
+        public async Task<PaginatedResult<UserProductListDto>> Handle(
+            GetPublicProductPaginatedQuery request, CancellationToken cancellationToken)
         {
-            var paginatedProducts = _productService
-                .GetProductDtoPaginatedResponse(request);
+            var paginatedProducts = await _productService
+                .GetPublicPaginatedAsync(request);
 
-            return await paginatedProducts;
+            return paginatedProducts;
+        }
+
+        public async Task<Response<AdminProductDetailsDto>> Handle(
+            GetAdminProductDetailsQuery request, CancellationToken cancellationToken)
+        {
+            var productAdminDto = await _productService
+                .GetAdminProductDetailsAsync(request.Id);
+
+            return Success(productAdminDto, 
+                _stringLocalizer[SharedResourceKeys.DataRetrievedSuccessfully]);
+        }
+
+        public async Task<Response<UserProductDetailsDto>> Handle(
+            GetPublicProductDetailsQuery request, CancellationToken cancellationToken)
+        {
+            var productPublicDto = await _productService
+                .GetPublicProductDetailsAsync(request.Id);
+
+            return Success(productPublicDto,
+                _stringLocalizer[SharedResourceKeys.DataRetrievedSuccessfully]);
         }
     }
 }

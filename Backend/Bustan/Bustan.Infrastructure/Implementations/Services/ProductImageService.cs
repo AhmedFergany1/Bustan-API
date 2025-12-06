@@ -4,7 +4,6 @@ using Bustan.Application.Features.ProductImages.Commands.Models;
 using Bustan.Application.Interfaces.IServices;
 using Bustan.Application.Interfaces.IUnitOfWorks;
 using Bustan.Domain.Entities;
-using FluentValidation;
 
 namespace Bustan.Infrastructure.Implementations.Services
 {
@@ -70,7 +69,7 @@ namespace Bustan.Infrastructure.Implementations.Services
                 throw new NotFoundException("Image", command.ImageId);
 
             if (image.ProductId != command.ProductId)
-                throw new ForbiddenException("Image", "Product");
+                throw new ForbiddenException("ProductNotOwnedImage");
 
             _fileService.DeleteFileUrl(image.ImageUrl);
 
@@ -88,14 +87,15 @@ namespace Bustan.Infrastructure.Implementations.Services
                 await _unit.CompleteAsync();
             }
         }
-        public async Task<string> UpdatePrimeProductImage(UpdatePrimeProductImageCommand command)
+        public async Task<string> UpdatePrimeProductImage(
+            UpdatePrimeProductImageCommand command)
         {
             var image = await _unit.ProductImageRepository
                 .FindAsync(pi => pi.Id == command.ImageId) ??
                 throw new NotFoundException("Image", command.ImageId);
 
             if (image.ProductId != command.ProductId)
-                throw new ForbiddenException("Image", "Product");
+                throw new ForbiddenException("ProductNotOwnedImage");
 
             var product = await _unit.ProductRepository
                 .FindAsync(p => p.Id == command.ProductId, ["Images"]) ??
@@ -120,7 +120,7 @@ namespace Bustan.Infrastructure.Implementations.Services
                 return command.ImageId;
 
             if (allImages.Count == 1)
-                throw new ValidationException("Product must have at least one primary image");
+                throw new ConflictException("ProductMustHaveAPrime");
 
             image.IsPrimary = false;
 

@@ -19,6 +19,9 @@ namespace Bustan.Domain.Entities
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime? UpdatedAt { get; set; }
 
+        public double AverageRating { get; set; }
+        public int ReviewsCount { get; set; }
+
         public string CategoryId { get; set; }
         public virtual Category Category { get; set; }
 

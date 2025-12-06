@@ -1,6 +1,8 @@
 ﻿using AutoMapper;
 using AutoMapper.QueryableExtensions;
+using Bustan.Application.Common.Enums;
 using Bustan.Application.Common.Pagination;
+using Bustan.Application.Features.AppUsers.Enums;
 using Bustan.Application.Features.AppUsers.Queries.Models;
 using Bustan.Application.Features.AppUsers.Queries.Results;
 using Bustan.Application.Interfaces.IServices;
@@ -26,7 +28,8 @@ namespace Bustan.Infrastructure.Implementations.Services
                  .IsExistByIdAsync(id);
         }
 
-        public async Task<bool> IsNameExistAsync(string name, string? id = null)
+        public async Task<bool> IsNameExistAsync(
+            string name, string? id = null)
         {
             if (id is not null)
             {
@@ -36,7 +39,8 @@ namespace Bustan.Infrastructure.Implementations.Services
             return await _unit.AppUserRepository
                 .IsExistAsync(c => c.UserName!.Contains(name));
         }
-        public async Task<bool> IsEmailExistAsync(string email, string? id = null)
+        public async Task<bool> IsEmailExistAsync(
+            string email, string? id = null)
         {
             if (id is not null)
             {
@@ -52,7 +56,8 @@ namespace Bustan.Infrastructure.Implementations.Services
         {
             var term = request.SearchTerm?.Trim();
 
-            IQueryable<AppUser> queryableAppUsers = _unit.AppUserRepository.FindAllAsQuarable(p =>
+            IQueryable<AppUser> queryableAppUsers = _unit.AppUserRepository
+                .FindAllAsQuarable(p =>
                 // isBlocked (true/false/null)
                 (isBlocked == null || p.IsBlocked == isBlocked) &&
                 (
@@ -61,27 +66,39 @@ namespace Bustan.Infrastructure.Implementations.Services
                     p.LName.StartsWith(term) ||
                     p.UserName!.StartsWith(term) ||
                     p.Email!.StartsWith(term) ||
-                    (!string.IsNullOrEmpty(p.PhoneNumber) && p.PhoneNumber.StartsWith(term)) ||
+                    (!string.IsNullOrEmpty(p.PhoneNumber) && p.PhoneNumber
+                        .StartsWith(term)) ||
                     p.City.StartsWith(term)
                 )
             );
 
-            queryableAppUsers = (request.OrderField.Trim().ToLower(), request.OrderBy.Trim().ToLower()) switch
+            queryableAppUsers = (request.OrderField, request.OrderBy) switch
             {
-                ("name", "asc") => queryableAppUsers.OrderBy(s => s.FName),
-                ("name", "desc") => queryableAppUsers.OrderByDescending(s => s.FName),
-                ("username", "asc") => queryableAppUsers.OrderBy(s => s.UserName),
-                ("username", "desc") => queryableAppUsers.OrderByDescending(s => s.UserName),
-                ("email", "asc") => queryableAppUsers.OrderBy(s => s.Email),
-                ("email", "desc") => queryableAppUsers.OrderByDescending(s => s.Email),
-                ("phone", "asc") => queryableAppUsers.OrderBy(s => s.PhoneNumber),
-                ("phone", "desc") => queryableAppUsers.OrderByDescending(s => s.PhoneNumber),
-                ("city", "asc") => queryableAppUsers.OrderBy(s => s.City),
-                ("city", "desc") => queryableAppUsers.OrderByDescending(s => s.City),
-                ("createdat", "asc") => queryableAppUsers.OrderBy(s => s.CreatedAt),
-                ("createdat", "desc") => queryableAppUsers.OrderByDescending(s => s.CreatedAt),
-                ("updatedat", "asc") => queryableAppUsers.OrderBy(s => s.UpdatedAt),
-                ("updatedat", "desc") => queryableAppUsers.OrderByDescending(s => s.UpdatedAt),
+                (AppUsersSortField.UserName, SortDirection.Asc) => 
+                    queryableAppUsers.OrderBy(s => s.UserName),
+                (AppUsersSortField.UserName, SortDirection.Desc) => 
+                    queryableAppUsers.OrderByDescending(s => s.UserName),
+
+                (AppUsersSortField.Email, SortDirection.Asc) => 
+                    queryableAppUsers.OrderBy(s => s.Email),
+                (AppUsersSortField.Email, SortDirection.Desc) => 
+                    queryableAppUsers.OrderByDescending(s => s.Email),
+
+                (AppUsersSortField.City, SortDirection.Asc) => 
+                    queryableAppUsers.OrderBy(s => s.City),
+                (AppUsersSortField.City, SortDirection.Desc) => 
+                    queryableAppUsers.OrderByDescending(s => s.City),
+
+                (AppUsersSortField.CreatedAt, SortDirection.Asc) => 
+                    queryableAppUsers.OrderBy(s => s.CreatedAt),
+                (AppUsersSortField.CreatedAt, SortDirection.Desc) => 
+                    queryableAppUsers.OrderByDescending(s => s.CreatedAt),
+
+                (AppUsersSortField.UpdatedAt, SortDirection.Asc) => 
+                    queryableAppUsers.OrderBy(s => s.UpdatedAt),
+                (AppUsersSortField.UpdatedAt, SortDirection.Desc) => 
+                    queryableAppUsers.OrderByDescending(s => s.UpdatedAt),
+
                 _ => queryableAppUsers.OrderBy(s => s.CreatedAt),
             };
 

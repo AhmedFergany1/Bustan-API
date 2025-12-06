@@ -29,7 +29,8 @@ namespace Bustan.Infrastructure.Implementations.Repositories
         }
 
         public override IQueryable<Product> FindAllAsQuarable(
-            Expression<Func<Product, bool>>? criteria = null, string[]? includes = null)
+            Expression<Func<Product, bool>>? criteria = null, 
+            string[]? includes = null)
         {
             IQueryable<Product> query = _context.Products.AsNoTracking();
 

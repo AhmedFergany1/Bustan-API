@@ -45,7 +45,8 @@ namespace Bustan.Infrastructure.Implementations.Services
             _jwtSettings = jwtSettings;
         }
 
-        public async Task<string?> RegisterUserAsync(RegisterAppUserCommand command)
+        public async Task<string?> RegisterUserAsync(
+            RegisterAppUserCommand command)
         {
             var appUser = _mapper.Map<AppUser>(command);
 
@@ -53,10 +54,12 @@ namespace Bustan.Infrastructure.Implementations.Services
 
             try
             {
-                var createResult = await _userManager.CreateAsync(appUser, command.Password);
+                var createResult = await _userManager
+                    .CreateAsync(appUser, command.Password);
                 createResult.ThrowIfFailed();
 
-                var roleResult = await _userManager.AddToRoleAsync(appUser, "User");
+                var roleResult = await _userManager
+                    .AddToRoleAsync(appUser, "User");
                 roleResult.ThrowIfFailed();
 
                 await PostRegister(appUser);
