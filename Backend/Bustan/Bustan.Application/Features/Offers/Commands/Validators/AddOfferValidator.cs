@@ -31,9 +31,7 @@ namespace Bustan.Application.Features.Offers.Commands.Validators
                 .MaximumLength(50).WithMessage(_stringLocalizer[SharedResourceKeys.TitleLength]);
 
             RuleFor(s => s.Description)
-                .NotEmpty().WithMessage(_stringLocalizer[SharedResourceKeys.Empty, _stringLocalizer[SharedResourceKeys.Description]])
-                .NotNull().WithMessage(_stringLocalizer[SharedResourceKeys.Required, _stringLocalizer[SharedResourceKeys.Description]])
-                .MaximumLength(200).WithMessage(_stringLocalizer[SharedResourceKeys.DescriptionLength]);
+                .MaximumLength(500).WithMessage(_stringLocalizer[SharedResourceKeys.DescriptionLength]);
 
             RuleFor(s => s.Discount)
                 .NotEmpty().WithMessage(_stringLocalizer[SharedResourceKeys.Empty, _stringLocalizer[SharedResourceKeys.Discount]])

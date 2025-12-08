@@ -20,5 +20,6 @@ namespace Bustan.Application.Interfaces.IServices
         Task<string> AddSupplierAsync(AddSupplierCommand supplierCommand);
         Task UpdateSupplierAsync(UpdateSupplierCommand supplierCommand);
         Task DeleteSupplierAsync(string id);
+        Task SoftDeleteSupplierAsync(string id);
     }
 }

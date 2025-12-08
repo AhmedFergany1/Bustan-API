@@ -4,7 +4,6 @@ using Bustan.Application.Common.Pagination;
 using Bustan.Application.Features.AppUsers.Queries.Models;
 using Bustan.Application.Features.AppUsers.Queries.Results;
 using Bustan.Application.Interfaces.IServices;
-using Bustan.Application.Interfaces.IUnitOfWorks;
 using Bustan.Application.Resources;
 using Bustan.Domain.Entities;
 using MediatR;
@@ -15,7 +14,9 @@ namespace Bustan.Application.Features.AppUsers.Queries.Handlers
 {
     public class AppUserQueryHandler : ResponseHandler,
         IRequestHandler<GetAppUserByIdQuery, Response<AppUserDto>>,
-        IRequestHandler<GetAppUserPaginatedQuery, PaginatedResult<AppUserDto>>
+        IRequestHandler<GetUsersPaginatedQuery, PaginatedResult<AppUserDto>>,
+        IRequestHandler<GetActiveUsersPaginatedQuery, PaginatedResult<AppUserDto>>,
+        IRequestHandler<GetBlockedUsersPaginatedQuery, PaginatedResult<AppUserDto>>
 
     {
         private readonly IAppUserService _userService;
@@ -34,7 +35,8 @@ namespace Bustan.Application.Features.AppUsers.Queries.Handlers
             _userManager = userManager;
             _stringLocalizer = stringLocalizer;
         }
-        public async Task<Response<AppUserDto>> Handle(GetAppUserByIdQuery request, CancellationToken cancellationToken)
+        public async Task<Response<AppUserDto>> Handle(
+            GetAppUserByIdQuery request, CancellationToken cancellationToken)
         {
             var appUser = await _userManager.FindByIdAsync(request.Id);
 
@@ -46,10 +48,29 @@ namespace Bustan.Application.Features.AppUsers.Queries.Handlers
             return Success(appUserDto, _stringLocalizer[SharedResourceKeys.UserRetrieved]);
         }
 
-        public Task<PaginatedResult<AppUserDto>> Handle(GetAppUserPaginatedQuery request, CancellationToken cancellationToken)
+        public Task<PaginatedResult<AppUserDto>> Handle(
+            GetUsersPaginatedQuery request, CancellationToken cancellationToken)
         {
             var paginatedAppUsers = _userService
-                .GetAppUserDtoPaginatedResponse(request, request.IsBlocked);
+                .GetAppUserDtoPaginatedResponse(request, null);
+
+            return paginatedAppUsers;
+        }
+
+        public Task<PaginatedResult<AppUserDto>> Handle(
+            GetActiveUsersPaginatedQuery request, CancellationToken cancellationToken)
+        {
+            var paginatedAppUsers = _userService
+                .GetAppUserDtoPaginatedResponse(request, false);
+
+            return paginatedAppUsers;
+        }
+
+        public Task<PaginatedResult<AppUserDto>> Handle(
+            GetBlockedUsersPaginatedQuery request, CancellationToken cancellationToken)
+        {
+            var paginatedAppUsers = _userService
+                .GetAppUserDtoPaginatedResponse(request, true);
 
             return paginatedAppUsers;
         }

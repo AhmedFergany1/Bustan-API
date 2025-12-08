@@ -193,7 +193,7 @@
     <value>Description</value>
   </data>
   <data name="DescriptionLength" xml:space="preserve">
-    <value>Description must less than 200 charachter</value>
+    <value>Description must less than 500 charachter</value>
   </data>
   <data name="DiscountLength" xml:space="preserve">
     <value>Discount must between 0 to 100 percentage</value>
@@ -623,5 +623,17 @@
   </data>
   <data name="ParentHasChildrenDB" xml:space="preserve">
     <value>Cannot delete resource because it is referenced by other records</value>
+  </data>
+  <data name="EmailNotFoundOrConfirmedReConfirmation" xml:space="preserve">
+    <value>If an account with that email exists, a confirmation link has been sent.</value>
+  </data>
+  <data name="EmailSendFailedReConfirmation" xml:space="preserve">
+    <value>Failed to sent message , please try again later</value>
+  </data>
+  <data name="OfferStatusUnauthorized" xml:space="preserve">
+    <value>Only admins can query offers with this status.</value>
+  </data>
+  <data name="Unauthorized" xml:space="preserve">
+    <value>You are Unauthorized</value>
   </data>
 </root>

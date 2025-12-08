@@ -4,12 +4,14 @@ using Bustan.Domain.Helpers;
 using Bustan.Infrastructure.Contexts;
 using Bustan.Infrastructure.Implementations.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Infrastructure;
 using Microsoft.AspNetCore.Mvc.Routing;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using System.Security.Claims;
 using System.Text;
@@ -73,6 +75,7 @@ namespace Bustan.Infrastructure
             })
            .AddJwtBearer(x =>
            {
+
                x.RequireHttpsMetadata = false;
                x.SaveToken = true;
                x.TokenValidationParameters = new TokenValidationParameters
@@ -86,6 +89,46 @@ namespace Bustan.Infrastructure
                    ValidateAudience = jwtSettings.ValidateAudience,
                    ValidateLifetime = jwtSettings.ValidateLifeTime,
                    RoleClaimType = ClaimTypes.Role
+               };
+
+
+               x.Events = new JwtBearerEvents
+               {
+                   OnChallenge = context =>
+                   {
+                       context.HandleResponse();
+
+                       context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+                       context.Response.ContentType = "application/json";
+
+                       var response = new
+                       {
+                           StatusCode = 401,
+                           Succeeded = false,
+                           Message = "Unauthorized access. Please login first.",
+                           Errors = (string?)null,
+                           Data = (object?)null
+                       };
+
+                       return context.Response.WriteAsJsonAsync(response);
+                   },
+
+                   OnForbidden = context =>
+                   {
+                       context.Response.StatusCode = StatusCodes.Status403Forbidden;
+                       context.Response.ContentType = "application/json";
+
+                       var response = new
+                       {
+                           StatusCode = 403,
+                           Succeeded = false,
+                           Message = "You are not allowed to access this resource.",
+                           Errors = (string?)null,
+                           Data = (object?)null
+                       };
+
+                       return context.Response.WriteAsJsonAsync(response);
+                   }
                };
            });
 

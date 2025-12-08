@@ -4,6 +4,7 @@ using Bustan.Application.Interfaces.IServices;
 using Bustan.Application.Resources;
 using Bustan.Infrastructure;
 using Bustan.Infrastructure.Implementations.Services;
+using Bustan.Infrastructure.SeedData;
 using Microsoft.AspNetCore.Localization;
 using System.Globalization;
 using System.Text.Json.Serialization;
@@ -12,7 +13,7 @@ namespace Bustan.API
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -25,6 +26,20 @@ namespace Bustan.API
                 });
 
             builder.Services.AddOpenApi();
+
+
+            #region Cors
+            string txt = "Bustan";
+            builder.Services.AddCors(op =>
+            {
+                op.AddPolicy(txt, builder =>
+                {
+                    builder.AllowAnyHeader();
+                    builder.AllowAnyMethod();
+                    builder.AllowAnyOrigin();
+                });
+            });
+            #endregion
 
             builder.Services
                 .AddApplication()
@@ -50,11 +65,13 @@ namespace Bustan.API
 
             var app = builder.Build();
 
-            // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
             {
                 app.MapOpenApi();
                 app.UseSwaggerUI(op => op.SwaggerEndpoint("/openapi/v1.json", "v1"));
+
+                using var scope = app.Services.CreateScope();
+                await SeedDataArabic.InitializeAsync(scope.ServiceProvider);
             }
 
             #region localization
@@ -77,6 +94,7 @@ namespace Bustan.API
             app.UseAuthentication();
             app.UseAuthorization();
 
+            app.UseCors(txt);
             app.MapControllers();
 
             app.Run();

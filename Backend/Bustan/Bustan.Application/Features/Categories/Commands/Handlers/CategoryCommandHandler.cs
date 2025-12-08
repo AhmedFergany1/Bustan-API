@@ -10,7 +10,8 @@ namespace Bustan.Application.Features.Categories.Commands.Handlers
     public class CategoryCommandHandler : ResponseHandler,
         IRequestHandler<AddCategoryCommand, Response<string>>,
         IRequestHandler<UpdateCategoryCommand, Response<string>>,
-        IRequestHandler<DeleteCategoryCommand, Response<string>>
+        IRequestHandler<DeleteCategoryCommand, Response<string>>,
+        IRequestHandler<SoftDeleteCategoryCommand, Response<string>>
     {
         private readonly ICategoryService _categoryService;
         private readonly IStringLocalizer<SharedResources> _stringLocalizer;
@@ -23,28 +24,44 @@ namespace Bustan.Application.Features.Categories.Commands.Handlers
             _categoryService = categoryService;
             _stringLocalizer = stringLocalizer;
         }
-        public async Task<Response<string>> Handle(AddCategoryCommand request, CancellationToken cancellationToken)
+        public async Task<Response<string>> Handle(
+            AddCategoryCommand request, CancellationToken cancellationToken)
         {
             var categoryId = await _categoryService
                 .AddCategoryAsync(request);
 
-            return Created(categoryId, _stringLocalizer[SharedResourceKeys.CategoryCreated]);
+            return Created(categoryId, _stringLocalizer
+                [SharedResourceKeys.CategoryCreated]);
         }
 
-        public async Task<Response<string>> Handle(UpdateCategoryCommand request, CancellationToken cancellationToken)
+        public async Task<Response<string>> Handle(
+            UpdateCategoryCommand request, CancellationToken cancellationToken)
         {
             await _categoryService
                 .UpdateCategoryAsync(request);
 
-            return Success(request.Id, _stringLocalizer[SharedResourceKeys.CategoryUpdated]);
+            return Success(request.Id, _stringLocalizer
+                [SharedResourceKeys.CategoryUpdated]);
         }
 
-        public async Task<Response<string>> Handle(DeleteCategoryCommand request, CancellationToken cancellationToken)
+        public async Task<Response<string>> Handle(
+            DeleteCategoryCommand request, CancellationToken cancellationToken)
         {
             await _categoryService
                 .DeleteCategoryAsync(request.Id);
 
-            return Deleted<string>(_stringLocalizer[SharedResourceKeys.CategoryDeleted]);
+            return Deleted<string>(_stringLocalizer
+                [SharedResourceKeys.CategoryDeleted]);
+        }
+
+        public async Task<Response<string>> Handle(
+            SoftDeleteCategoryCommand request, CancellationToken cancellationToken)
+        {
+            await _categoryService
+                .SoftDeleteCategoryAsync(request.Id);
+
+            return Deleted<string>(_stringLocalizer
+                [SharedResourceKeys.CategoryDeleted]);
         }
     }
 }

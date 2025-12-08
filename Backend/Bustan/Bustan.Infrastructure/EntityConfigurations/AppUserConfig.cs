@@ -8,37 +8,50 @@ namespace Bustan.Infrastructure.EntityConfigurations
     {
         public void Configure(EntityTypeBuilder<AppUser> builder)
         {
+            builder.ToTable("AspNetUsers"); 
+
             builder.HasKey(u => u.Id);
 
             builder.Property(u => u.FName)
-                .HasColumnType("nvarchar(20)")
-                .IsRequired();
+                .IsRequired()
+                .HasMaxLength(20)            
+                .HasColumnType("nvarchar(20)");
 
             builder.Property(u => u.LName)
-               .HasColumnType("nvarchar(20)")
-               .IsRequired();
+                .IsRequired()
+                .HasMaxLength(20)
+                .HasColumnType("nvarchar(20)");
 
             builder.Property(u => u.City)
-                .HasColumnType("nvarchar(20)")
-                .IsRequired();
+                .IsRequired()
+                .HasMaxLength(20)
+                .HasColumnType("nvarchar(20)");
 
             builder.Property(u => u.CreatedAt)
                 .HasColumnType("datetime2")
-                .HasDefaultValueSql("GETDATE()");
+                .HasDefaultValueSql("SYSUTCDATETIME()");
 
             builder.Property(u => u.UpdatedAt)
                 .HasColumnType("datetime2")
                 .IsRequired(false);
 
+            builder.Property(u => u.IsBlocked)
+                .IsRequired()
+                .HasDefaultValue(false);
+
+            builder.Property(u => u.IsDeleted)
+                .IsRequired()
+                .HasDefaultValue(false);
+
             builder.HasMany(u => u.Orders)
-              .WithOne(d => d.AppUser)
-              .HasForeignKey(d => d.AppUserId)
-              .OnDelete(DeleteBehavior.Cascade);
+                .WithOne(d => d.AppUser)
+                .HasForeignKey(d => d.AppUserId)
+                .OnDelete(DeleteBehavior.Cascade);
 
             builder.HasMany(u => u.Reviews)
-              .WithOne(r => r.AppUser)
-              .HasForeignKey(r => r.AppUserId)
-              .OnDelete(DeleteBehavior.Cascade);
+                .WithOne(r => r.AppUser)
+                .HasForeignKey(r => r.AppUserId)
+                .OnDelete(DeleteBehavior.Cascade);
 
             builder.HasOne(u => u.Cart)
                 .WithOne(c => c.AppUser)
@@ -49,6 +62,14 @@ namespace Bustan.Infrastructure.EntityConfigurations
                 .WithOne(wp => wp.AppUser)
                 .HasForeignKey<Wishlist>(wp => wp.AppUserId)
                 .OnDelete(DeleteBehavior.Cascade);
+
+            builder.HasIndex(u => new { u.IsBlocked, u.CreatedAt })
+                .HasDatabaseName("IX_Users_IsBlocked_CreatedAt");
+
+            builder.HasIndex(u => u.CreatedAt)
+                .HasDatabaseName("IX_Users_CreatedAt");
+
+            builder.HasQueryFilter(u => !u.IsDeleted);
         }
     }
 }

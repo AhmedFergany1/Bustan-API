@@ -54,7 +54,7 @@ namespace Bustan.Application.Features.AppUsers.Command.Validators
             RuleFor(c => c.UserName)
                 .MustAsync(async (userName, cancellation) =>
                 {
-                    return !await _appUserService.IsNameExistAsync(userName);
+                    return !await _appUserService.IsUserNameExistAsync(userName);
                 })
                 .WithMessage(_stringLocalizer[SharedResourceKeys.UserNameAlreadyExists]);
 

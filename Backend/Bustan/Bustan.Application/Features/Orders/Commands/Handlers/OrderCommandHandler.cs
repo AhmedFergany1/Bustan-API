@@ -12,7 +12,9 @@ namespace Bustan.Application.Features.Orders.Commands.Handlers
     public class OrderCommandHandler : ResponseHandler,
         IRequestHandler<AddOrderCommand, Response<OrderDetailsDto>>,
         IRequestHandler<UpdateOrderStatusCommand, Response<string>>,
-        IRequestHandler<UploadInvoicePdfCommand, Response<string>>
+        IRequestHandler<UploadInvoicePdfCommand, Response<string>>,
+        IRequestHandler<SoftDeleteOrderCommand, Response<string>>,
+        IRequestHandler<DeleteOrderCommand, Response<string>>
     {
         private readonly IOrderService _orderService;
         private readonly IStringLocalizer<SharedResources> _localizer;
@@ -29,15 +31,18 @@ namespace Bustan.Application.Features.Orders.Commands.Handlers
             _mediator = mediator;
             _currentUserService = currentUserService;
         }
-        public async Task<Response<OrderDetailsDto>> Handle(AddOrderCommand request, CancellationToken cancellationToken)
+        public async Task<Response<OrderDetailsDto>> Handle(
+            AddOrderCommand request, CancellationToken cancellationToken)
         {
             var orderDto = await _orderService
                 .AddOrderAsync(request);
 
-            return Success(orderDto, _localizer[SharedResourceKeys.OrderAdded]);
+            return Success(orderDto, 
+                _localizer[SharedResourceKeys.OrderAdded]);
         }
 
-        public async Task<Response<string>> Handle(UpdateOrderStatusCommand request, CancellationToken cancellationToken)
+        public async Task<Response<string>> Handle(
+            UpdateOrderStatusCommand request, CancellationToken cancellationToken)
         {
             var order = await _orderService
                 .UpdateOrderStatusAsync(request);
@@ -53,12 +58,32 @@ namespace Bustan.Application.Features.Orders.Commands.Handlers
                 _localizer[SharedResourceKeys.OrderStatusUpdated]);
         }
 
-        public async Task<Response<string>> Handle(UploadInvoicePdfCommand request, CancellationToken cancellationToken)
+        public async Task<Response<string>> Handle(
+            UploadInvoicePdfCommand request, CancellationToken cancellationToken)
         {
             await _orderService
                 .UploadInvoicePdfAsync(request);
 
-            return Success(request.OrderId, _localizer[SharedResourceKeys.InvoicePdfUploaded]);
+            return Success(request.OrderId, 
+                _localizer[SharedResourceKeys.InvoicePdfUploaded]);
+        }
+
+        public async Task<Response<string>> Handle(
+            SoftDeleteOrderCommand request, CancellationToken cancellationToken)
+        {
+            await _orderService.SoftDeleteOrderAsync(request.OrderId);
+
+            return Deleted<string>(_localizer
+                [SharedResourceKeys.DataDeletedSuccessfully]);
+        }
+
+        public async Task<Response<string>> Handle(
+            DeleteOrderCommand request, CancellationToken cancellationToken)
+        {
+            await _orderService.DeleteOrderAsync(request.OrderId);
+
+            return Deleted<string>(_localizer
+                [SharedResourceKeys.DataDeletedSuccessfully]);
         }
     }
 }

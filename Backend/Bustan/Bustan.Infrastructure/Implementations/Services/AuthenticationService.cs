@@ -10,11 +10,15 @@ using Bustan.Domain.Helpers;
 using FluentValidation;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.IdentityModel.Tokens;
+using Org.BouncyCastle.Ocsp;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
+using static Org.BouncyCastle.Crypto.Engines.SM2Engine;
 
 namespace Bustan.Infrastructure.Implementations.Services
 {
@@ -66,6 +70,7 @@ namespace Bustan.Infrastructure.Implementations.Services
 
                 var code = await _userManager
                     .GenerateEmailConfirmationTokenAsync(appUser);
+
                 var confirmUrl = GetConfirmReturnUrl(appUser.Id, code);
 
                 // queue email sending (simulate background queue)
@@ -142,6 +147,42 @@ namespace Bustan.Infrastructure.Implementations.Services
                 return "Failed";
 
             return "Success";
+        }
+
+        public async Task<string> ResendConfirmationAsync(string email)
+        {
+            var user = await _userManager.FindByEmailAsync(email);
+            if (user == null)
+                return "EmailNotFound";
+            
+
+            if (await _userManager.IsEmailConfirmedAsync(user))
+                return "EmailConfirmedAlready";
+
+            var code = await _userManager
+                .GenerateEmailConfirmationTokenAsync(user);
+            //var encodedToken = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(token));
+            //var frontendUrl = $"https://app.example.com/confirm-email?userId={user.Id}&token={Uri.EscapeDataString(encodedToken)}";
+            
+            var confirmUrl = GetConfirmReturnUrl(user.Id, code);
+
+            try
+            {
+                _ = Task.Run(async () =>
+                {
+                    var body = $@"Hi {user.FName},<br/><br/>
+                              Please confirm your email by clicking 
+                              <a href=""{confirmUrl}"">this link</a>.";
+
+                    await _emailService
+                    .SendEmailAsync(user.Email!, "Confirm Your Email", body);
+                });
+            }catch
+            {
+                return "EmailSendFailed";
+            }
+
+            return "EmailSent";
         }
         public string GetJWTTokenAsync(AppUser appUser, IList<string>? roles)
         {

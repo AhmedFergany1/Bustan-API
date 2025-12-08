@@ -10,6 +10,7 @@ namespace Bustan.Domain.Entities
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime? EditedAt { get; set; }
         public ReviewStatus Status { get; set; } = ReviewStatus.Pending;
+        public bool IsDeleted { get; set; } = false;
         public string ProductId { get; set; }
         public virtual Product Product { get; set; }
         public string AppUserId { get; set; }

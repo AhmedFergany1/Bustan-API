@@ -40,7 +40,7 @@ namespace Bustan.API.Middlewares
                 switch (error)
                 {
                     case UnauthorizedAccessException e:
-                        responseModel.Message = e.Message;
+                        responseModel.Message = _localizer[e.Message];
                         responseModel.StatusCode = HttpStatusCode.Unauthorized;
                         response.StatusCode = (int)HttpStatusCode.Unauthorized;
                         break;

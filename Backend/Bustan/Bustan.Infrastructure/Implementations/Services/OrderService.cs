@@ -17,7 +17,7 @@ using Bustan.Infrastructure.Persistence.Extensions;
 
 namespace Bustan.Infrastructure.Implementations.Services
 {
-    public class OrderService: IOrderService
+    public class OrderService : IOrderService
     {
         private readonly IUnitOfWorkRepository _unit;
         private readonly IMapper _mapper;
@@ -97,7 +97,7 @@ namespace Bustan.Infrastructure.Implementations.Services
                     .GetByIdAsync(item.ProductId) ??
                     throw new NotFoundException("Product", item.ProductId);
 
-                if(product.InStock < item.Quantity)
+                if (product.InStock < item.Quantity)
                 {
                     throw new InsufficientStockException(
                             product.Name,
@@ -154,7 +154,12 @@ namespace Bustan.Infrastructure.Implementations.Services
 
             if (!_currentUserService.IsAdmin)
             {
-                if(order.Status != OrderStatus.Pending ||
+                var userId = _currentUserService.UserId;
+                if (order.AppUserId != userId)
+                {
+                    throw new UnauthorizedAccessException("Unauthorized");
+                }
+                if (order.Status != OrderStatus.Pending ||
                    command.NewStatus != OrderStatus.Cancelled)
                 {
                     throw new ForbiddenException("NotAllowedToChangeOrderStatus");
@@ -170,14 +175,14 @@ namespace Bustan.Infrastructure.Implementations.Services
                 order.Status = newStatus;
                 order.UpdatedAt = DateTime.UtcNow;
 
-                foreach(var item in order.OrderItems)
+                foreach (var item in order.OrderItems)
                 {
                     var product = item.Product ??
                         throw new NotFoundException("OrderItem", item.Product);
 
                     if (AffectsInventory(newStatus) && !AffectsInventory(oldStatus))
                     {
-                        if(product.InStock < item.Quantity)
+                        if (product.InStock < item.Quantity)
                             throw new InsufficientStockException(
                             product.Name,
                             product.InStock,
@@ -188,7 +193,7 @@ namespace Bustan.Infrastructure.Implementations.Services
                         product.SoldQuantity += item.Quantity;
                     }
 
-                    else if(!AffectsInventory(newStatus) && AffectsInventory(oldStatus))
+                    else if (!AffectsInventory(newStatus) && AffectsInventory(oldStatus))
                     {
                         product.InStock += item.Quantity;
                         product.SoldQuantity -= item.Quantity;
@@ -241,7 +246,7 @@ namespace Bustan.Infrastructure.Implementations.Services
                     .Where(o => o.AppUserId == _currentUserService.UserId);
             }
 
-            querableOrder = (query.OrderField,query.OrderBy)
+            querableOrder = (query.OrderField, query.OrderBy)
                 switch
             {
                 (OrderSortField.CreatedAt, SortDirection.Asc) =>
@@ -283,6 +288,26 @@ namespace Bustan.Infrastructure.Implementations.Services
                 .UploadFileAsync(command.PdfFile, "invoices");
 
             order.PdfUrl = fileUrl;
+            _unit.OrderRepository.Update(order);
+            await _unit.CompleteAsync();
+        }
+
+        public async Task DeleteOrderAsync(string orderId)
+        {
+            var order = await _unit.OrderRepository
+                .GetByIdAsync(orderId) ??
+                throw new NotFoundException("Order", orderId);
+
+            _unit.OrderRepository.Delete(order);
+            await _unit.CompleteAsync();
+        }
+        public async Task SoftDeleteOrderAsync(string orderId)
+        {
+            var order = await _unit.OrderRepository
+                .GetByIdAsync(orderId) ??
+                throw new NotFoundException("Order", orderId);
+
+            order.IsDeleted = true;
             _unit.OrderRepository.Update(order);
             await _unit.CompleteAsync();
         }

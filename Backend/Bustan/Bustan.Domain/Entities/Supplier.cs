@@ -1,5 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
-
+﻿
 namespace Bustan.Domain.Entities
 {
     public class Supplier
@@ -10,6 +9,7 @@ namespace Bustan.Domain.Entities
         public string PhoneNumber { get; set; }
         public string Address { get; set; }
         public string? Email { get; set; }
+        public bool IsDeleted { get; set; }
         public virtual ICollection<Product> Products { get; set; } = new HashSet<Product>();
 
     }

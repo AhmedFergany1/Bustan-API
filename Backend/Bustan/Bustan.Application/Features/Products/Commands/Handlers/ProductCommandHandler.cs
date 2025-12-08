@@ -10,7 +10,8 @@ namespace Bustan.Application.Features.Products.Commands.Handlers
     public class ProductCommandHandler : ResponseHandler,
         IRequestHandler<AddProductCommand, Response<string>>,
         IRequestHandler<UpdateProductCommand, Response<string>>,
-        IRequestHandler<DeleteProductCommand, Response<string>>
+        IRequestHandler<DeleteProductCommand, Response<string>>,
+        IRequestHandler<SoftDeleteProductCommand, Response<string>>
     {
         private readonly IProductService _productService;
         private readonly IStringLocalizer<SharedResources> _stringLocalizer;
@@ -22,22 +23,40 @@ namespace Bustan.Application.Features.Products.Commands.Handlers
             _productService = productService;
             _stringLocalizer = stringLocalizer;
         }
-        public async Task<Response<string>> Handle(AddProductCommand request, CancellationToken cancellationToken)
+        public async Task<Response<string>> Handle(
+            AddProductCommand request, CancellationToken cancellationToken)
         {
             var id = await _productService.AddAsync(request);
-            return Created(id, _stringLocalizer[SharedResourceKeys.ProductCreated]);
+
+            return Created(id, 
+                _stringLocalizer[SharedResourceKeys.ProductCreated]);
         }
 
-        public async Task<Response<string>> Handle(UpdateProductCommand request, CancellationToken cancellationToken)
+        public async Task<Response<string>> Handle(
+            UpdateProductCommand request, CancellationToken cancellationToken)
         {
             await _productService.UpdateAsync(request);
-            return Success(request.Id, _stringLocalizer[SharedResourceKeys.ProductUpdated]);
+
+            return Success(request.Id, 
+                _stringLocalizer[SharedResourceKeys.ProductUpdated]);
         }
 
-        public async Task<Response<string>> Handle(DeleteProductCommand request, CancellationToken cancellationToken)
+        public async Task<Response<string>> Handle(
+            DeleteProductCommand request, CancellationToken cancellationToken)
         {
             await _productService.DeleteAsync(request.Id);
-            return Deleted<string>(_stringLocalizer[SharedResourceKeys.ProductDeleted]);
+
+            return Deleted<string>(_stringLocalizer
+                [SharedResourceKeys.ProductDeleted]);
+        }
+
+        public async Task<Response<string>> Handle(
+            SoftDeleteProductCommand request, CancellationToken cancellationToken)
+        {
+            await _productService.SoftDeleteAsync(request.Id);
+
+            return Deleted<string>(_stringLocalizer
+                [SharedResourceKeys.ProductDeleted]);
         }
     }
 }

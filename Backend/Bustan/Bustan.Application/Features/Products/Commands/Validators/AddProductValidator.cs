@@ -39,8 +39,11 @@ namespace Bustan.Application.Features.Products.Commands.Validators
                  .NotNull().WithMessage(_localizer[SharedResourceKeys.Required, _localizer[SharedResourceKeys.ShortDescription]]);
 
             RuleFor(p => p.Description)
-                 .NotEmpty().WithMessage(_localizer[SharedResourceKeys.Empty, _localizer[SharedResourceKeys.Description]])
-                 .NotNull().WithMessage(_localizer[SharedResourceKeys.Required, _localizer[SharedResourceKeys.Description]]);
+                 .MaximumLength(500).WithMessage(_localizer[SharedResourceKeys.DescriptionLength]);
+
+            //RuleFor(p => p.Description)
+            //     .NotEmpty().WithMessage(_localizer[SharedResourceKeys.Empty, _localizer[SharedResourceKeys.Description]])
+            //     .NotNull().WithMessage(_localizer[SharedResourceKeys.Required, _localizer[SharedResourceKeys.Description]]);
 
             RuleFor(p => p.PurchasePrice)
                  .NotEmpty().WithMessage(_localizer[SharedResourceKeys.Empty, _localizer[SharedResourceKeys.PurchasePrice]])

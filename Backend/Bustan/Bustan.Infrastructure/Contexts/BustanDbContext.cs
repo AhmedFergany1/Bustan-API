@@ -11,7 +11,7 @@ namespace Bustan.Infrastructure.Contexts
         public DbSet<AppUser> AppUsers { get; set; }
         public DbSet<Product> Products { get; set; }
         public DbSet<Category> Categories { get; set; }
-        public DbSet<Supplier> Suplliers { get; set; }
+        public DbSet<Supplier> Suppliers { get; set; }
         public DbSet<Wishlist> Wishlists { get; set; }
         public DbSet<WishlistProduct> WishlistProducts { get; set; }
         public DbSet<Cart> Carts { get; set; }

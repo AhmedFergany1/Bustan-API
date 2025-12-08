@@ -11,7 +11,9 @@ namespace Bustan.Application.Features.Authentication.Commands.Handlers
 {
     public class AuthenticationCommandHandler : ResponseHandler,
         IRequestHandler<RegisterAppUserCommand, Response<string>>,
-        IRequestHandler<SignInCommand, Response<string>>
+        IRequestHandler<SignInCommand, Response<string>>,
+        IRequestHandler<ResendConfirmationRequestCommand, Response<string>>
+
     {
         private readonly UserManager<AppUser> _userManager;
         private readonly SignInManager<AppUser> _signInManager;
@@ -58,6 +60,27 @@ namespace Bustan.Application.Features.Authentication.Commands.Handlers
             var token = _authenticationService.GetJWTTokenAsync(user, roles);
 
             return Success(token, _stringLocalizer[SharedResourceKeys.SignInSuccess]);
+        }
+
+        public async Task<Response<string>> Handle(
+            ResendConfirmationRequestCommand request, CancellationToken cancellationToken)
+        {
+            var result = await _authenticationService
+                .ResendConfirmationAsync(request.Email);
+
+            return result switch
+            {
+                "EmailNotFound" => Success("",
+                                        _stringLocalizer[SharedResourceKeys
+                                        .EmailNotFoundOrConfirmedReConfirmation]),
+                "EmailConfirmedAlready" => Success("",
+                                        _stringLocalizer[SharedResourceKeys
+                                        .EmailNotFoundOrConfirmedReConfirmation]),
+                "EmailSendFailed" => Fail<string>(_stringLocalizer[SharedResourceKeys
+                                        .EmailSendFailedReConfirmation]),
+                _ => Success("",_stringLocalizer[SharedResourceKeys
+                                .EmailNotFoundOrConfirmedReConfirmation]),
+            };
         }
     }
 }
