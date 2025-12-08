@@ -20,7 +20,7 @@ namespace Bustan.Application.Interfaces.IServices
         Task<string> AddAsync(AddProductCommand productCommand);
         Task UpdateAsync(UpdateProductCommand productCommand);
         Task DeleteAsync(string id);
-
+        Task SoftDeleteAsync(string id);
         Task<PaginatedResult<AdminProductListDto>> GetAdminPaginatedAsync(
             GetAdminProductPaginatedQuery query);
         Task<PaginatedResult<UserProductListDto>> GetPublicPaginatedAsync(

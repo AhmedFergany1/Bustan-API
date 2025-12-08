@@ -4,7 +4,7 @@ using MediatR;
 
 namespace Bustan.Application.Features.WishListProducts.Commands.Models
 {
-    public record DeleteWishListProductCommand(string ProductId)
+    public record DeleteWishListProductCommand(string itemId)
         : IRequest<Response<string>>
     {
     }

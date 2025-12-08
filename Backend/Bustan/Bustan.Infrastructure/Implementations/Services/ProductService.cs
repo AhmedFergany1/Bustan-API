@@ -113,6 +113,16 @@ namespace Bustan.Infrastructure.Implementations.Services
             await _unit.CompleteAsync();
         }
         
+        public async Task SoftDeleteAsync(string id)
+        {
+            var product = await _unit.ProductRepository
+                .GetByIdAsync(id) ?? throw new NotFoundException("Product", id);
+            
+            product.IsDeleted = true;
+
+            _unit.ProductRepository.Update(product);
+            await _unit.CompleteAsync();
+        }
         public async Task DeleteAsync(string id)
         {
             var product = await _unit.ProductRepository
@@ -126,7 +136,7 @@ namespace Bustan.Infrastructure.Implementations.Services
             GetAdminProductPaginatedQuery query)
         {
             IQueryable<Product> queryableProducts = _unit.ProductRepository
-                .FindAllAsQuarable();
+                .FindAllAsQuarable(p => !p.IsDeleted);
 
             queryableProducts = ApplyAdminFilters(queryableProducts, query);
 
@@ -153,7 +163,7 @@ namespace Bustan.Infrastructure.Implementations.Services
             GetPublicProductPaginatedQuery query)
         {
             IQueryable<Product> queryableProducts = _unit.ProductRepository
-                .FindAllAsQuarable();
+                .FindAllAsQuarable(p => p.InStock > 0 && !p.IsDeleted);
 
             queryableProducts = ApplyUserFilters(queryableProducts, query);
 
@@ -248,14 +258,22 @@ namespace Bustan.Infrastructure.Implementations.Services
                 .GetGeneralActiveOfferAsync();
 
             return query.Where(p =>
-                (p.OfferProducts.Any(op => op.Offer.StartDate <= now &&
-                op.Offer.EndDate >= now && op.Offer.Type == OfferType.OnlyProduct))
+                (
+                    p.OfferProducts.Any(op => 
+                    op.Offer.IsDeleted == false &&
+                    op.Offer.StartDate <= now &&
+                    op.Offer.EndDate >= now && 
+                    op.Offer.Type == OfferType.OnlyProduct)
+                )
 
                 || 
-                (p.CategoryId != null && p.OfferProducts.Any(
-                    op => op.Offer.StartDate <= now && op.Offer.EndDate >= now &&
+                (
+                    p.CategoryId != null && p.OfferProducts.Any(op =>
+                    op.Offer.IsDeleted == false &&
+                    op.Offer.StartDate <= now && op.Offer.EndDate >= now &&
                     op.Offer.Type == OfferType.Category && 
-                    op.Offer.CategoryId == p.CategoryId))
+                    op.Offer.CategoryId == p.CategoryId)
+                )
 
                 || generalOffer != null);
         }
@@ -300,7 +318,8 @@ namespace Bustan.Infrastructure.Implementations.Services
             {
                 int? discount = null;
 
-                if (offers.ProductOffers.TryGetValue(product.ProductId, out var p))
+                if (offers.ProductOffers
+                    .TryGetValue(product.ProductId, out var p))
                     discount = p;
                 else if (offers.CategoryOffers.TryGetValue(
                     product.CategoryId, out var c))

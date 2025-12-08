@@ -1,16 +1,19 @@
 ﻿using Bustan.API.Controllers.Base;
 using Bustan.Application.Features.Contacts.Commands.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace Bustan.API.Controllers
+namespace Bustan.API.Area.Public.Controllers
 {
-    [Route("api/v1/contacts")]
     [ApiController]
-    public class ContactsController : AppControllerBase
+    [Area("Public")]
+    [Route("api/v1/[area]/contact")]
+    [AllowAnonymous]
+    public class ContactController : AppControllerBase
     {
         [HttpPost]
         public async Task<IActionResult> SendContactMail(
-            [FromBody]SendContactMessageCommand command)
+            [FromBody] SendContactMessageCommand command)
         {
             var result = await Mediator.Send(command);
             return NewResult(result);

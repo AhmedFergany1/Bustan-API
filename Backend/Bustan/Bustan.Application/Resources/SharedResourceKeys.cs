@@ -31,6 +31,7 @@
         public const string ProductNotOwnedImage = "ProductNotOwnedImage";
         public const string ProductMustHaveAPrime = "ProductMustHaveAPrime";
         public const string ParentHasChildrenDB = "ParentHasChildrenDB";
+        public const string OfferStatusUnauthorized = "OfferStatusUnauthorized";
 
 
         // Reviews
@@ -187,6 +188,9 @@
         public const string PasswordNotMatch = "PasswordNotMatch";
         public const string PasswordSpace = "PasswordSpace";
         public const string UserNameOrEmailRequired = "UserNameOrEmailRequired";
+        
+        public const string EmailNotFoundOrConfirmedReConfirmation = "EmailNotFoundOrConfirmedReConfirmation";
+        public const string EmailSendFailedReConfirmation = "EmailSendFailedReConfirmation";
         
         public const string CodeRequired = "CodeRequired";
         public const string UserIdRequired = "UserIdRequired";

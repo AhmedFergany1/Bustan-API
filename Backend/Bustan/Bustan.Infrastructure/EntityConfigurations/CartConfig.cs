@@ -8,15 +8,32 @@ namespace Bustan.Infrastructure.EntityConfigurations
     {
         public void Configure(EntityTypeBuilder<Cart> builder)
         {
+            builder.ToTable("Carts");
+
             builder.HasKey(c => c.Id);
 
+            builder.Property(c => c.Id)
+                .IsRequired()
+                .HasMaxLength(36)               
+                .HasColumnType("nvarchar(36)");
+
             builder.Property(c => c.TotalPrice)
-               .HasColumnType("decimal(18,2)");
+                .IsRequired()
+                .HasColumnType("decimal(18,2)");
+
+            builder.Property(c => c.AppUserId)
+                .IsRequired()
+                .HasMaxLength(450)             
+                .HasColumnType("nvarchar(450)");
 
             builder.HasMany(c => c.CartItems)
                 .WithOne(ci => ci.Cart)
                 .HasForeignKey(ci => ci.CartId)
                 .OnDelete(DeleteBehavior.Cascade);
+
+            builder.HasIndex(c => c.AppUserId)
+                .IsUnique()
+                .HasDatabaseName("IX_Carts_AppUserId_Unique");
         }
     }
 }

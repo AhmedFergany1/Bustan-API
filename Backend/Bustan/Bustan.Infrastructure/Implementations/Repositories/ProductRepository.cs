@@ -1,5 +1,6 @@
 ﻿using Bustan.Application.Interfaces.IRepositories;
 using Bustan.Domain.Entities;
+using Bustan.Domain.Enums;
 using Bustan.Infrastructure.Contexts;
 using Bustan.Infrastructure.Implementations.Repositories.Generic;
 using Microsoft.EntityFrameworkCore;
@@ -19,13 +20,15 @@ namespace Bustan.Infrastructure.Implementations.Repositories
         public override async Task<Product?> GetByIdAsync(string id)
         {
             return await _context.Products
+                .Where(p => p.Id == id)
                 .Include(p => p.Category)
                 .Include(p => p.Supplier)
                 .Include(p => p.Images)
-                .Include(p => p.Reviews)
+                .Include(p => p.Reviews.Where(r => r.Status == ReviewStatus.Approved))
                 .Include(p => p.OfferProducts)
                     .ThenInclude(op => op.Offer)
-                .FirstOrDefaultAsync(p => p.Id == id);
+                .FirstOrDefaultAsync();
+                    
         }
 
         public override IQueryable<Product> FindAllAsQuarable(
@@ -56,7 +59,7 @@ namespace Bustan.Infrastructure.Implementations.Repositories
 
             return await _context.Products
                 .AsNoTracking()
-                .Where(p => ids.Contains(p.Id))
+                .Where(p => ids.Contains(p.Id) && !p.IsDeleted)
                 .ToListAsync();
         }
 

@@ -19,5 +19,6 @@ namespace Bustan.Application.Interfaces.IServices
         Task<string> AddCategoryAsync(AddCategoryCommand categoryDto);
         Task UpdateCategoryAsync(UpdateCategoryCommand categoryDto);
         Task DeleteCategoryAsync(string id);
+        Task SoftDeleteCategoryAsync(string id);
     }
 }

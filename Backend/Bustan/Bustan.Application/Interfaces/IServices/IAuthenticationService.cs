@@ -10,5 +10,6 @@ namespace Bustan.Application.Interfaces.IServices
         Task<string?> RegisterUserAsync(RegisterAppUserCommand command);
         string GetJWTTokenAsync(AppUser appUser, IList<string>? roles);
         Task<string> ConfirmEmailAsync(ConfirmEmailQuery query);
+        Task<string> ResendConfirmationAsync(string email);
     }
 }

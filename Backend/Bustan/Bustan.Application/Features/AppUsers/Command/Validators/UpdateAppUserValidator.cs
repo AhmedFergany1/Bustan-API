@@ -41,12 +41,12 @@ namespace Bustan.Application.Features.AppUsers.Command.Validators
         }
         public void ApplyCustomValidationRules()
         {
-            RuleFor(c => c.UserName)
-                .MustAsync(async (model, userName, cancellation) =>
-                {
-                    return !await _appUserService.IsNameExistAsync(userName, model.Id);
-                })
-                .WithMessage(_stringLocalizer[SharedResourceKeys.UserNameAlreadyExists]);
+            //RuleFor(c => c.UserName)
+            //    .MustAsync(async (model, userName, cancellation) =>
+            //    {
+            //        return !await _appUserService.IsNameExistAsync(userName, model.Id);
+            //    })
+            //    .WithMessage(_stringLocalizer[SharedResourceKeys.UserNameAlreadyExists]);
         }
     }
 }

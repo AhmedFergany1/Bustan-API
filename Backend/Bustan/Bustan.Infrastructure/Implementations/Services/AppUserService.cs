@@ -28,7 +28,7 @@ namespace Bustan.Infrastructure.Implementations.Services
                  .IsExistByIdAsync(id);
         }
 
-        public async Task<bool> IsNameExistAsync(
+        public async Task<bool> IsUserNameExistAsync(
             string name, string? id = null)
         {
             if (id is not null)
@@ -52,7 +52,7 @@ namespace Bustan.Infrastructure.Implementations.Services
         }
 
         public async Task<PaginatedResult<AppUserDto>> GetAppUserDtoPaginatedResponse
-            (GetAppUserPaginatedQuery request, bool? isBlocked = null)
+            (BaseGetUsersPaginatedQuery request, bool? isBlocked = null)
         {
             var term = request.SearchTerm?.Trim();
 

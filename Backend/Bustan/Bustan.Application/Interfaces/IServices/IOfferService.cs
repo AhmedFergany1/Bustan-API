@@ -11,6 +11,7 @@ namespace Bustan.Application.Interfaces.IServices
         Task<string> AddOfferAsync(AddOfferCommand command);
         Task<string> UpdateOfferAsync(UpdateOfferCommand command);
         Task DeleteOfferAsync(string id);
+        Task SoftDeleteOfferAsync(string id);
         Task<OfferDto> GetOfferByIdAsync(string id);
         Task<PaginatedResult<OfferDto>> GetOfferListPaginatedAsync(GetOfferListPaginatedQuery query);
         Task ExtendOfferEndDate(ExtendOfferEndDateCommand command);
