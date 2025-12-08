@@ -1,11 +1,14 @@
-﻿using Bustan.Application.Background;
+﻿using Bustan.Application.AI.IServices;
+using Bustan.Application.Background;
 using Bustan.Application.Interfaces.IServices;
 using Bustan.Application.Interfaces.IUnitOfWorks;
 using Bustan.Domain.Helpers;
+using Bustan.Infrastructure.AI.Services;
 using Bustan.Infrastructure.Background;
 using Bustan.Infrastructure.Contexts;
 using Bustan.Infrastructure.Implementations.Services;
 using Bustan.Infrastructure.Implementations.UnitOfWorks;
+using Bustan.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -43,6 +46,11 @@ namespace Bustan.Infrastructure
             services.AddScoped<IContactService, ContactService>();
             services.AddScoped<IFileService, FileService>();
             services.AddScoped<ICurrentUserService, CurrentUserService>();
+
+            // AI Services
+            services.AddScoped<IAIService, AIService>();
+            services.AddScoped<ISqlExecutor, SqlExecutor>();
+            services.AddHttpClient();
 
             // Email Service 
             services.Configure<EmailSettings>(configuration.GetSection("EmailSettings"));

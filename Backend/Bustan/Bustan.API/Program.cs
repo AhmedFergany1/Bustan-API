@@ -25,8 +25,9 @@ namespace Bustan.API
                         new JsonStringEnumConverter());
                 });
 
-            builder.Services.AddOpenApi();
 
+
+            builder.Services.AddOpenApi();
 
             #region Cors
             string txt = "Bustan";

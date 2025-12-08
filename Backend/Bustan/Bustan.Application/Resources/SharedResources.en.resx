@@ -636,4 +636,28 @@
   <data name="Unauthorized" xml:space="preserve">
     <value>You are Unauthorized</value>
   </data>
+  <data name="AISecurityViolation" xml:space="preserve">
+    <value>For security reasons, I cannot execute this query.</value>
+  </data>
+  <data name="Question" xml:space="preserve">
+    <value>Question</value>
+  </data>
+  <data name="QuestionTooShort" xml:space="preserve">
+    <value>Question Too Short</value>
+  </data>
+  <data name="QuestionTooLong" xml:space="preserve">
+    <value>Question Too Long</value>
+  </data>
+  <data name="QuestionContainsForbiddenSql" xml:space="preserve">
+    <value>Question Contains Forbidden Sql</value>
+  </data>
+  <data name="AI_Service_Error_Failure" xml:space="preserve">
+    <value>"An error occurred while communicating with the AI service (e.g., key or service error)."</value>
+  </data>
+  <data name="AI_Generation_Failed" xml:space="preserve">
+    <value>"The AI service failed to generate a suitable SQL query for your question. Please rephrase."</value>
+  </data>
+  <data name="AI_Response_Empty" xml:space="preserve">
+    <value>"Received an empty response from the AI. Check settings or the model configuration."</value>
+  </data>
 </root>
