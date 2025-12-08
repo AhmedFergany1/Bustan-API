@@ -32,6 +32,13 @@
         public const string ProductMustHaveAPrime = "ProductMustHaveAPrime";
         public const string ParentHasChildrenDB = "ParentHasChildrenDB";
         public const string OfferStatusUnauthorized = "OfferStatusUnauthorized";
+        
+        
+        // AI
+        public const string AISecurityViolation = "AISecurityViolation";
+        public const string AI_Service_Error_Failure = "AI_Service_Error_Failure";
+        public const string AI_Generation_Failed = "AI_Generation_Failed";
+        public const string AI_Response_Empty = "AI_Response_Empty";
 
 
         // Reviews
@@ -70,6 +77,10 @@
         public const string Discount = "Discount";
         public const string PageNumber = "PageNumber";
         public const string PageSize = "PageSize";
+        public const string Question = "Question";
+        public const string QuestionTooShort = "QuestionTooShort";
+        public const string QuestionTooLong = "QuestionTooLong";
+        public const string QuestionContainsForbiddenSql = "QuestionContainsForbiddenSql";
 
 
         // CartItem

@@ -636,4 +636,28 @@
   <data name="Unauthorized" xml:space="preserve">
     <value>غير مسموح لك</value>
   </data>
+  <data name="AISecurityViolation" xml:space="preserve">
+    <value>❌ لأسباب أمنية، لا أستطيع تنفيذ هذا الاستعلام.</value>
+  </data>
+  <data name="Question" xml:space="preserve">
+    <value>السؤال</value>
+  </data>
+  <data name="QuestionTooShort" xml:space="preserve">
+    <value>السؤال قصير جدا</value>
+  </data>
+  <data name="QuestionTooLong" xml:space="preserve">
+    <value>السؤال طويل جدا</value>
+  </data>
+  <data name="QuestionContainsForbiddenSql" xml:space="preserve">
+    <value>السؤال يحتوي على جمل لا يمكن تنفيذها على قاعدة البيانات</value>
+  </data>
+  <data name="AI_Service_Error_Failure" xml:space="preserve">
+    <value>"عفواً، حدث خطأ أثناء الاتصال بخدمة الذكاء الاصطناعي (مثل خطأ في المفتاح أو الخدمة)."</value>
+  </data>
+  <data name="AI_Generation_Failed" xml:space="preserve">
+    <value>"فشلت الخدمة في توليد استعلام SQL مناسب لسؤالك. يرجى إعادة صياغة السؤال."</value>
+  </data>
+  <data name="AI_Response_Empty" xml:space="preserve">
+    <value>"لم يتم استلام أي استجابة من الذكاء الاصطناعي. قد تكون المشكلة في الإعدادات أو النموذج."</value>
+  </data>
 </root>
