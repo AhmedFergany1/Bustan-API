@@ -1,11 +1,13 @@
 ﻿
 
+using Bustan.Domain.Enum;
+
 namespace Bustan.Application.Features.Orders.Commands.Results
 {
     public class OrderDetailsDto
     {
-        public int Id { get; set; }
-        public string Status { get; set; }
+        public string Id { get; set; }
+        public OrderStatus Status { get; set; }
         public DateTime OrderDate { get; set; }
         public decimal TotalOrder { get; set; }
         public decimal DeliveryFee { get; set; }
