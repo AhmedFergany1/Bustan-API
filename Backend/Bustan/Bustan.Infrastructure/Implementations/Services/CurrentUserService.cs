@@ -34,6 +34,7 @@ namespace Bustan.Infrastructure.Implementations.Services
         public string UserLanguage =>
             _contextAccessor.HttpContext?
                 .Request?
-                .Headers.AcceptLanguage.ToString() ?? "ar";
+                .Headers["Accept-Language"].ToString() ?? "ar-EG";
+
     }
 }

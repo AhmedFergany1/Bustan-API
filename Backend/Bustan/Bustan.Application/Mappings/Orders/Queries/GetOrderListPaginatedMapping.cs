@@ -8,9 +8,7 @@ namespace Bustan.Application.Mappings.Orders
     {
         private void GetOrderListPaginatedMapping()
         {
-            CreateMap<Order, OrderDto>()
-                .ForMember(dest => dest.Status,
-                    opt => opt.MapFrom(src => src.Status.ToString()));
+            CreateMap<Order, OrderDto>();
         }
     }
 }

@@ -20,6 +20,7 @@ namespace Bustan.Infrastructure.Implementations.Repositories
             Expression<Func<Order, bool>> criteria)
         {
             return await _context.Orders
+                .Include(o => o.AppUser)
                 .Include(o => o.OrderItems)
                     .ThenInclude(oi => oi.Product)
                 .FirstOrDefaultAsync(criteria);

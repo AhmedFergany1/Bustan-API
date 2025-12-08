@@ -48,11 +48,11 @@ namespace Bustan.Application.Features.Orders.Commands.Handlers
                 .UpdateOrderStatusAsync(request);
 
             await _mediator.Publish(new OrderStatusChangedEvent(
-                order.Id,
-                order.AppUser.Email!,
-                order.Status,
-                _currentUserService.UserLanguage
-            ), cancellationToken);
+                    order.Id,
+                    order.AppUser.Email,
+                    order.Status,
+                    "ar-EG")
+            , cancellationToken);
 
             return Success(order.Id, 
                 _localizer[SharedResourceKeys.OrderStatusUpdated]);

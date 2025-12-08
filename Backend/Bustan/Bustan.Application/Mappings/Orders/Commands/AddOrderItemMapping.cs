@@ -13,9 +13,7 @@ namespace Bustan.Application.Mappings.Orders
 
             CreateMap<Order, OrderDetailsDto>()
                 .ForMember(dest => dest.Items,
-                    opt => opt.MapFrom(src => src.OrderItems))
-                .ForMember(dest => dest.Status,
-                    opt => opt.MapFrom(src => src.Status.ToString()));
+                    opt => opt.MapFrom(src => src.OrderItems));
         }
     }
 
