@@ -143,6 +143,18 @@ namespace Bustan.Infrastructure.Implementations.Services
             _unit.CategoryRepository.Delete(category);
             await _unit.CompleteAsync();
         }
+        public async Task SoftDeleteCategoryAsync(string id)
+        {
+            var category = await _unit.CategoryRepository
+                .GetByIdAsync(id) ?? 
+                throw new NotFoundException("Category", id);
+
+            //_fileService.DeleteFileUrl(category.ImageUrl);
+            category.IsDeleted = true;
+
+            _unit.CategoryRepository.Update(category);
+            await _unit.CompleteAsync();
+        }
         public void Dispose()
         {
             _unit.Dispose();

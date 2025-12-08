@@ -193,7 +193,7 @@
     <value>الوصف</value>
   </data>
   <data name="DescriptionLength" xml:space="preserve">
-    <value>الوصف يجب ألا يزيد عن 200 حرف</value>
+    <value>الوصف يجب ألا يزيد عن 500 حرف</value>
   </data>
   <data name="DiscountLength" xml:space="preserve">
     <value>نسبة الخصم يجب أن تكون من 0 ل 100</value>
@@ -623,5 +623,17 @@
   </data>
   <data name="ParentHasChildrenDB" xml:space="preserve">
     <value>لا يمكن حذف هذا العنصر لأنه يمتلك عناصر معتمدة عليه</value>
+  </data>
+  <data name="EmailNotFoundOrConfirmedReConfirmation" xml:space="preserve">
+    <value>اذا كان هذا الحساب موجود , فقمنا بإرسال رابط التأكيد</value>
+  </data>
+  <data name="EmailSendFailedReConfirmation" xml:space="preserve">
+    <value>فشل في إرسال التأكيد لحسابك , يرجى المحاولة مرة اَخرى</value>
+  </data>
+  <data name="OfferStatusUnauthorized" xml:space="preserve">
+    <value>المسئول فقط بإمكانه رؤية هذه النوع من العروض</value>
+  </data>
+  <data name="Unauthorized" xml:space="preserve">
+    <value>غير مسموح لك</value>
   </data>
 </root>

@@ -11,6 +11,7 @@ namespace Bustan.Application.Features.Offers.Commands.Handlers
         IRequestHandler<AddOfferCommand, Response<string>>,
         IRequestHandler<UpdateOfferCommand, Response<string>>,
         IRequestHandler<DeleteOfferCommand, Response<string>>,
+        IRequestHandler<SoftDeleteOfferCommand, Response<string>>,
         IRequestHandler<ExtendOfferEndDateCommand, Response<string>>
     {
         private readonly IOfferService _offerService;
@@ -23,32 +24,49 @@ namespace Bustan.Application.Features.Offers.Commands.Handlers
             _offerService = offerService;
             _sharedResources = sharedResources;
         }
-        public async Task<Response<string>> Handle(AddOfferCommand request, CancellationToken cancellationToken)
+        public async Task<Response<string>> Handle(
+            AddOfferCommand request, CancellationToken cancellationToken)
         {
             var offerId = await _offerService.AddOfferAsync(request);
 
-            return Success(offerId, _sharedResources[SharedResourceKeys.OfferAdded]);
+            return Success(offerId, 
+                _sharedResources[SharedResourceKeys.OfferAdded]);
         }
 
-        public async Task<Response<string>> Handle(UpdateOfferCommand request, CancellationToken cancellationToken)
+        public async Task<Response<string>> Handle(
+            UpdateOfferCommand request, CancellationToken cancellationToken)
         {
             var offerId = await _offerService.UpdateOfferAsync(request);
 
-            return Success(offerId, _sharedResources[SharedResourceKeys.OfferUpdated]);
+            return Success(offerId, 
+                _sharedResources[SharedResourceKeys.OfferUpdated]);
         }
 
-        public async Task<Response<string>> Handle(DeleteOfferCommand request, CancellationToken cancellationToken)
+        public async Task<Response<string>> Handle(
+            DeleteOfferCommand request, CancellationToken cancellationToken)
         {
             await _offerService.DeleteOfferAsync(request.Id);
 
-            return Deleted<string>(_sharedResources[SharedResourceKeys.OfferDeleted]);
+            return Deleted<string>(
+                _sharedResources[SharedResourceKeys.OfferDeleted]);
         }
 
-        public async Task<Response<string>> Handle(ExtendOfferEndDateCommand request, CancellationToken cancellationToken)
+        public async Task<Response<string>> Handle(
+            ExtendOfferEndDateCommand request, CancellationToken cancellationToken)
         {
             await _offerService.ExtendOfferEndDate(request);
 
-            return Success(request.Id, _sharedResources[SharedResourceKeys.OfferExpireUpdated]);
+            return Success(request.Id, 
+                _sharedResources[SharedResourceKeys.OfferExpireUpdated]);
+        }
+
+        public async Task<Response<string>> Handle(
+            SoftDeleteOfferCommand request, CancellationToken cancellationToken)
+        {
+            await _offerService.SoftDeleteOfferAsync(request.Id);
+
+            return Deleted<string>(_sharedResources
+                [SharedResourceKeys.OfferDeleted]);
         }
     }
 }

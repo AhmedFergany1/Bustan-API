@@ -138,5 +138,16 @@ namespace Bustan.Infrastructure.Implementations.Services
             _unit.SupplierRepository.Delete(supplier);
             await _unit.CompleteAsync();
         }
+
+        public async Task SoftDeleteSupplierAsync(string id)
+        {
+            var supplier = await _unit.SupplierRepository
+                .GetByIdAsync(id) ??
+                throw new NotFoundException("Supplier", id);
+
+            supplier.IsDeleted = true;
+            _unit.SupplierRepository.Update(supplier);
+            await _unit.CompleteAsync();
+        }
     }
 }

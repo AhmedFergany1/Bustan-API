@@ -30,7 +30,9 @@ namespace Bustan.Infrastructure.Implementations.Services
             AddProductsToOfferCommand request)
         {
             var offer = await _unit.OfferRepository
-                .FindAsync(o => o.Id == request.OfferId, ["OfferProducts"]) ??
+                .FindAsync(o =>
+                    o.IsDeleted == false &&
+                    o.Id == request.OfferId, ["OfferProducts"]) ??
                 throw new NotFoundException("Offer", request.OfferId);
 
             if (offer.Type != OfferType.OnlyProduct)
@@ -75,7 +77,10 @@ namespace Bustan.Infrastructure.Implementations.Services
                 ?? throw new NotFoundException("Product", request.ProductId);
 
             var offer = await _unit.OfferRepository
-                .FindAsync(o => o.Id == request.OfferId, ["OfferProducts"])
+                .FindAsync(o => 
+                    o.IsDeleted == false &&
+                    o.Id == request.OfferId,
+                    ["OfferProducts"])
                 ?? throw new NotFoundException("Offer", request.OfferId);
 
             if (offer.Type != OfferType.OnlyProduct)

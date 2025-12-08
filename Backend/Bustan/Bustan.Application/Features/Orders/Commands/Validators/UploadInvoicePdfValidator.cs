@@ -1,6 +1,4 @@
-﻿
-
-using Bustan.Application.Features.Orders.Commands.Models;
+﻿using Bustan.Application.Features.Orders.Commands.Models;
 using Bustan.Application.Resources;
 using FluentValidation;
 using Microsoft.Extensions.Localization;
@@ -21,7 +19,8 @@ namespace Bustan.Application.Features.Orders.Commands.Validators
         public void ApplyValidationRules()
         {
             RuleFor(x => x.PdfFile)
-                .NotNull().WithMessage(_localizer[SharedResourceKeys.Required, _localizer[SharedResourceKeys.File]])
+                .NotNull().WithMessage(_localizer[SharedResourceKeys.Required,
+                    _localizer[SharedResourceKeys.File]])
                 .Must(file => file != null && file.ContentType == "application/pdf")
                 .WithMessage(_localizer[SharedResourceKeys.FilePdfInvalid]);
 

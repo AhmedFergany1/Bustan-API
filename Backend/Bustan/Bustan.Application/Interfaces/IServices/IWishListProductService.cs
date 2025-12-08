@@ -7,7 +7,7 @@ namespace Bustan.Application.Interfaces.IServices
     {
         Task<bool> IsExistAsync(string id);
         Task<string> AddWishListProductAsync(string productId);
-        Task DeleteWishListProductAsync(string productId);
+        Task DeleteWishListProductAsync(string itemId);
         Task<bool> CheckProductInWishlist(string productId);
     }
 }

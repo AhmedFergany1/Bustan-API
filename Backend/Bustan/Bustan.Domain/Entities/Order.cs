@@ -14,6 +14,7 @@ namespace Bustan.Domain.Entities
         public string Address { get; set; }
         public string PhoneNumber { get; set; }
         public string? PdfUrl { get; set; }
+        public bool IsDeleted { get; set; } = false;
         public string AppUserId { get; set; }
         public virtual AppUser AppUser { get; set; }
         public virtual ICollection<OrderItem> OrderItems { get; set; } = new HashSet<OrderItem>();

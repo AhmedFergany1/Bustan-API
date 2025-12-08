@@ -34,7 +34,7 @@ namespace Bustan.Application.Features.WishListProducts.Commands.Handlers
         public async Task<Response<string>> Handle(DeleteWishListProductCommand request, CancellationToken cancellationToken)
         {
            await _wishListProduct
-                .DeleteWishListProductAsync(request.ProductId);
+                .DeleteWishListProductAsync(request.itemId);
 
             return Deleted<string>(
                 _stringLocalizer[SharedResourceKeys.ProductDeletedFromWishList]);

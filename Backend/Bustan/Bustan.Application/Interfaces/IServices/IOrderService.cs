@@ -17,5 +17,7 @@ namespace Bustan.Application.Interfaces.IServices
         Task<PaginatedResult<OrderDto>> GetOrderPaginatedResultAsync(
             GetOrderListPaginatedQuery query);
         Task UploadInvoicePdfAsync(UploadInvoicePdfCommand command);
+        Task DeleteOrderAsync(string orderId);
+        Task SoftDeleteOrderAsync(string orderId);
     }
 }

@@ -10,6 +10,7 @@ namespace Bustan.Domain.Entities
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime? UpdatedAt { get; set; }
         public bool IsBlocked { get; set; } = false;
+        public bool IsDeleted { get; set; } = false;
         public virtual Wishlist Wishlist { get; set; }
         public virtual Cart Cart { get; set; }
         public virtual ICollection<Order> Orders { get; set; } = new HashSet<Order>();

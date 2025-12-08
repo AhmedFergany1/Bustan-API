@@ -152,6 +152,34 @@ namespace Bustan.Infrastructure.Implementations.Services
             _unit.ReviewRepository.Delete(review);
             await _unit.CompleteAsync();
         }
+        public async Task SoftDeleteReviewAsync(string reviewId)
+        {
+            var review = await _unit.ReviewRepository
+                .FindAsync(r => r.Id == reviewId, ["Product"]) ??
+                    throw new NotFoundException("Review", reviewId);
+
+            switch(review.Status)
+            {
+                case ReviewStatus.Approved:
+
+                    _productRatingService.UpdateAfterReviewDeleted(
+                            review.Product, review.Rating);
+                    break;
+
+                case ReviewStatus.Pending:
+                case ReviewStatus.Rejected:
+                case ReviewStatus.Hidden:
+                    break;
+
+                default:
+                    throw new BadRequestException(
+                        SharedResourceKeys.ReviewInvalidState);
+            }
+
+            review.IsDeleted = true;
+            _unit.ReviewRepository.Update(review);
+            await _unit.CompleteAsync();
+        }
         
         public async Task HideReviewAsync(string reviewId)
         {

@@ -48,7 +48,7 @@ namespace Bustan.Infrastructure.Implementations.Services
 
             return wishListProduct.Id;
         }
-        public async Task DeleteWishListProductAsync(string productId)
+        public async Task DeleteWishListProductAsync(string itemId)
         {
             var userId = _currentUserService.UserId;
 
@@ -59,8 +59,8 @@ namespace Bustan.Infrastructure.Implementations.Services
             var wishListProduct = await _unit.WishlistProductRepository
                 .FindAsync(wp =>
                 wp.WishlistId == wishList.Id &&
-                wp.ProductId == productId) ??
-                throw new NotFoundException("WishlistProduct", productId);
+                wp.Id == itemId) ??
+                throw new NotFoundException("WishlistProduct", itemId);
 
             _unit.WishlistProductRepository.Delete(wishListProduct);
             await _unit.CompleteAsync();

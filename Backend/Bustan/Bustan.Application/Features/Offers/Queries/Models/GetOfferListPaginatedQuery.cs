@@ -10,14 +10,16 @@ namespace Bustan.Application.Features.Offers.Queries.Models
     public record GetOfferListPaginatedQuery
         : IRequest<PaginatedResult<OfferDto>>
     {
-        public int PageSize { get; set; }
-        public int PageNumber { get; set; }
-        public OfferSortField OrderField { get; set; } = 
+        public int PageSize { get; init; } = 10;
+        public int PageNumber { get; init; } = 1;
+        public OfferSortField OrderField { get; init; } = 
             OfferSortField.Active;
-        public SortDirection OrderBy { get; set; } = 
+        public SortDirection OrderBy { get; init; } = 
             SortDirection.Desc;
-        public string? SearchTerm { get; set; }
-        [JsonIgnore]
-        public bool? IsActive { get; set; } = null;
+        public string? SearchTerm { get; init; }
+        public OfferStatus Status { get; init; } = 
+            OfferStatus.Active;
+        public DateTime? FromDate { get; init; } 
+        public DateTime? ToDate { get; init; }
     }
 }

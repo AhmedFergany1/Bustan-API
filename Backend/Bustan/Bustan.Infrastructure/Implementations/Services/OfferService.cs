@@ -18,11 +18,16 @@ namespace Bustan.Infrastructure.Implementations.Services
     {
         private readonly IUnitOfWorkRepository _unit;
         private readonly IMapper _mapper;
+        private readonly ICurrentUserService _currentUserService;
 
-        public OfferService(IUnitOfWorkRepository unit, IMapper mapper)
+        public OfferService(
+            IUnitOfWorkRepository unit,
+            IMapper mapper,
+            ICurrentUserService currentUserService)
         {
             _unit = unit;
             _mapper = mapper;
+            _currentUserService = currentUserService;
         }
 
         public async Task<bool> IsExistAsync(string id)
@@ -64,9 +69,22 @@ namespace Bustan.Infrastructure.Implementations.Services
 
             await _unit.CompleteAsync();
         }
+        public async Task SoftDeleteOfferAsync(string id)
+        {
+            var offer = await _unit.OfferRepository
+                .GetByIdAsync(id) ??
+                throw new NotFoundException("Offer", id);
+
+            offer.IsDeleted = true;
+
+            _unit.OfferRepository.Update(offer);
+
+            await _unit.CompleteAsync();
+        }
         public async Task<OfferDto> GetOfferByIdAsync(string id)
         { 
-            var offer = await _unit.OfferRepository.GetByIdAsync(id) ??
+            var offer = await _unit.OfferRepository
+                .FindAsync(o => o.Id == id && o.IsDeleted == false) ??
                 throw new NotFoundException("Offer", id);
 
             var offerDto = _mapper.Map<OfferDto>(offer);
@@ -80,51 +98,75 @@ namespace Bustan.Infrastructure.Implementations.Services
             var term = query.SearchTerm?.Trim();
             var now = DateTime.UtcNow;
 
-            IQueryable<Offer> queryableOffers = _unit.OfferRepository
-                .FindAllAsQuarable(o =>
-                (
-                    query.IsActive == null || 
-                    (query.IsActive == true && o.EndDate >= now && o.StartDate <= now) ||
-                    (query.IsActive == false && o.EndDate < now)
-                ) &&
-                (
-                    string.IsNullOrWhiteSpace(term) ||
-                    o.Title.Contains(term) ||
-                    o.Category.Name.StartsWith(term)
-                ), ["Category"]);
+            if (!_currentUserService.IsAdmin)
+            {
+                if(query.Status != OfferStatus.Active &&
+                    query.Status != OfferStatus.ComingSoon)
+                {
+                    throw new ForbiddenException("OfferStatusUnauthorized");
+                }
+            }
 
-            queryableOffers = (query.OrderField, query.OrderBy)
+            IQueryable<Offer> q = _unit.OfferRepository
+                .FindAllAsQuarable(o => !o.IsDeleted, ["Category"]);
+
+            switch (query.Status)
+            {
+                case OfferStatus.Active:
+                    q = q.Where(o => o.StartDate <= now && o.EndDate >= now);
+                    break;
+                case OfferStatus.ComingSoon:
+                    q = q.Where(o => o.StartDate > now && o.EndDate >= now);
+                    break;
+                case OfferStatus.Expired:
+                    q = q.Where(o => o.EndDate < now);
+                    break;
+                case OfferStatus.All:
+                    break;
+            }
+
+            if (query.FromDate.HasValue) 
+                q = q.Where(o => o.StartDate >= query.FromDate.Value);
+
+            if (query.ToDate.HasValue) 
+                q = q.Where(o => o.EndDate <= query.ToDate.Value);
+
+            if (!string.IsNullOrWhiteSpace(term))
+                q = q.Where(o => o.Title.Contains(term) ||
+                                 o.Category.Name.StartsWith(term));
+
+            q = (query.OrderField, query.OrderBy)
                 switch
             {
                 (OfferSortField.Title, SortDirection.Asc) =>
-                    queryableOffers.OrderBy(o => o.Title),
+                    q.OrderBy(o => o.Title),
                 (OfferSortField.Title, SortDirection.Desc) =>
-                    queryableOffers.OrderByDescending(o => o.Title),
+                    q.OrderByDescending(o => o.Title),
 
                 (OfferSortField.DiscountPercentage, SortDirection.Asc) =>
-                    queryableOffers.OrderBy(o => o.Discount),
+                    q.OrderBy(o => o.Discount),
                 (OfferSortField.DiscountPercentage, SortDirection.Desc) =>
-                    queryableOffers.OrderByDescending(o => o.Discount),
+                    q.OrderByDescending(o => o.Discount),
 
                 (OfferSortField.StartDate, SortDirection.Asc) =>
-                    queryableOffers.OrderBy(o => o.StartDate),
+                    q.OrderBy(o => o.StartDate),
                 (OfferSortField.StartDate, SortDirection.Desc) =>
-                    queryableOffers.OrderByDescending(o => o.StartDate),
+                    q.OrderByDescending(o => o.StartDate),
 
                 (OfferSortField.EndDate, SortDirection.Asc) =>
-                    queryableOffers.OrderBy(o => o.EndDate),
+                    q.OrderBy(o => o.EndDate),
                 (OfferSortField.EndDate, SortDirection.Desc) =>
-                    queryableOffers.OrderByDescending(o => o.EndDate),
+                    q.OrderByDescending(o => o.EndDate),
 
                 (OfferSortField.Active, SortDirection.Asc) =>
-                    queryableOffers.OrderBy(o => o.EndDate >= now && o.StartDate <= now),
+                    q.OrderBy(o => o.EndDate >= now && o.StartDate <= now),
                 (OfferSortField.Active, SortDirection.Desc) =>
-                    queryableOffers.OrderByDescending(o => o.EndDate >= now && o.StartDate <= now),
+                    q.OrderByDescending(o => o.EndDate >= now && o.StartDate <= now),
 
-                _ => queryableOffers.OrderByDescending(o => o.EndDate >= now),
+                _ => q.OrderByDescending(o => o.EndDate >= now),
             };
 
-            var paginated = await queryableOffers
+            var paginated = await q
                    .ProjectTo<OfferDto>(_mapper.ConfigurationProvider)
                    .ToPaginatedListAsync(query.PageNumber, query.PageSize);
 
@@ -134,7 +176,7 @@ namespace Bustan.Infrastructure.Implementations.Services
         public async Task ExtendOfferEndDate(ExtendOfferEndDateCommand command)
         {
             var offer = await _unit.OfferRepository
-                .GetByIdAsync(command.Id) ??
+                .FindAsync(o => o.Id == command.Id && !o.IsDeleted) ??
                 throw new NotFoundException("Offer", command.Id);
 
             offer.EndDate = command.NewEndDate;

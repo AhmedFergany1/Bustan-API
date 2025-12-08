@@ -12,6 +12,7 @@ namespace Bustan.Domain.Entities
         public DateTime StartDate { get; set; } = DateTime.UtcNow;
         public DateTime EndDate { get; set; }
         public OfferType Type { get; set; }
+        public bool IsDeleted { get; set; } = false;
         public string? CategoryId { get; set; }
         public virtual Category Category { get; set; }
      
@@ -21,16 +22,5 @@ namespace Bustan.Domain.Entities
         public bool IsActive =>
             DateTime.UtcNow >= StartDate &&
             DateTime.UtcNow <= EndDate;
-
-        // A human-readable name
-        //[NotMapped]
-        //public string OfferName =>
-        //    Type switch
-        //    {
-        //        OfferType.General => "General Offer",
-        //        OfferType.Category => $"Category Offer ({Category?.Name})",
-        //        OfferType.OnlyProduct => "Product-Level Offer",
-        //        _ => "Unknown Offer"
-        //    };
     }
 }

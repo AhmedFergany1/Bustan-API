@@ -4,7 +4,6 @@ using Bustan.Domain.Entities;
 using Bustan.Domain.Enum;
 using Bustan.Infrastructure.Contexts;
 using Bustan.Infrastructure.Implementations.Repositories.Generic;
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 
 namespace Bustan.Infrastructure.Implementations.Repositories
@@ -22,7 +21,10 @@ namespace Bustan.Infrastructure.Implementations.Repositories
             var now = DateTime.UtcNow;
 
             var activeOffers = await FindAllAsQuarable(o =>
-                    o.StartDate <= now && o.EndDate >= now, ["OfferProducts"])
+                        o.IsDeleted == false &&
+                        o.StartDate <= now &&
+                        o.EndDate >= now,
+                    ["OfferProducts"])
                 .Select(o => new
                 {
                     o.Id,
@@ -72,6 +74,7 @@ namespace Bustan.Infrastructure.Implementations.Repositories
             return await FindAllAsQuarable(o =>
                     o.Type == OfferType.Category &&
                     o.CategoryId == catId &&
+                    o.IsDeleted == false &&
                     o.StartDate <= now && 
                     o.EndDate >= now)
                 .OrderByDescending(o => o.Discount)
@@ -83,6 +86,7 @@ namespace Bustan.Infrastructure.Implementations.Repositories
             return await FindAllAsQuarable(
                     o => o.Type == OfferType.General &&
                     o.StartDate <= now &&
+                    o.IsDeleted == false &&
                     o.EndDate >= now)
                 .OrderByDescending(o => o.Discount)
                 .FirstOrDefaultAsync();
@@ -91,7 +95,8 @@ namespace Bustan.Infrastructure.Implementations.Repositories
         {
             var now = DateTime.UtcNow;
             return await FindAllAsQuarable(
-                    o => o.Type == OfferType.OnlyProduct &&                 
+                    o => o.Type == OfferType.OnlyProduct &&  
+                    o.IsDeleted == false &&
                     o.OfferProducts.Any(op => op.ProductId == id) &&
                     o.StartDate <= now &&
                     o.EndDate >= now, ["OfferProducts"])

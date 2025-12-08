@@ -15,6 +15,7 @@ namespace Bustan.Application.Interfaces.IServices
         Task<string> RejectReviewAsync(string reviewId);
         Task HideReviewAsync(string reviewId);
         Task DeleteReviewAsync(string reviewId);
+        Task SoftDeleteReviewAsync(string reviewId);
         Task<string> EditReviewAsync(EditReviewCommand command);
         Task<PaginatedResult<ReviewAdminListDto>> GetReviewsPaginatedResultAsync(
             GetAdminReviewsPaginatedQuery request);
