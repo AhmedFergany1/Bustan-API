@@ -40,7 +40,8 @@ namespace Bustan.Infrastructure.Implementations.Repositories.Generic
             query.AttachRange(entities);
         }
 
-        public virtual async Task<int> CountAsync(Expression<Func<T, bool>>? criteria = null)
+        public virtual async Task<int> CountAsync(
+            Expression<Func<T, bool>>? criteria = null)
         {
             if (criteria == null)
             {
