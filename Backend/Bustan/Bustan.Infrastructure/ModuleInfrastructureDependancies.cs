@@ -41,6 +41,7 @@ namespace Bustan.Infrastructure
             services.AddScoped<IWishListProductService, WishListProductService>();
             services.AddScoped<IReviewService, ReviewService>();
             services.AddScoped<IProductRatingService, ProductRatingService>();
+            services.AddScoped<IDashboardService, DashboardService>();
 
 
             services.AddScoped<IContactService, ContactService>();
