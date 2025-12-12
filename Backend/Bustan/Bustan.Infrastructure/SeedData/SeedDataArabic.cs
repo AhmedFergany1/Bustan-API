@@ -63,12 +63,24 @@ namespace Bustan.Infrastructure.SeedData
 
             async Task<AppUser> EnsureUserAsync(string id, string userName, string email, string password, string role)
             {
-                var user = await userManager.FindByIdAsync(id);
-                if (user != null) return user;
+                var user = await db.AppUsers
+                    .IgnoreQueryFilters()
+                    .FirstOrDefaultAsync(u => u.Id == id || u.Email == email);
 
-                // تحقق إن البريد أو اسم المستخدم غير مستخدم
-                var byEmail = await userManager.FindByEmailAsync(email);
-                if (byEmail != null) return byEmail;
+                if (user != null)
+                {
+                    if (user.IsDeleted)
+                    {
+                        user.IsDeleted = false;
+                        db.AppUsers.Update(user);
+                        await db.SaveChangesAsync();
+                    }
+
+                    if (!await userManager.IsInRoleAsync(user, role))
+                        await userManager.AddToRoleAsync(user, role);
+
+                    return user;
+                }
 
                 user = new AppUser
                 {

@@ -15,7 +15,7 @@ namespace Bustan.API.Area.Admin.Controllers
     {
         [HttpPost]
         public async Task<IActionResult> AddCategory(
-            [FromBody] AddCategoryCommand command)
+            [FromForm] AddCategoryCommand command)
         {
             var result = await Mediator.Send(command);
             return NewResult(result);
@@ -23,10 +23,21 @@ namespace Bustan.API.Area.Admin.Controllers
 
         [HttpPut("{id}")]
         public async Task<IActionResult> UpdateCategory(
-            [FromRoute] string id, [FromBody] UpdateCategoryCommand command)
+            [FromRoute] string id, [FromForm] UpdateCategoryCommand command)
         {
             command.Id = id;
             var result = await Mediator.Send(command);
+
+            return NewResult(result);
+        }
+
+        [HttpPatch("{catId}")]
+        public async Task<IActionResult> UpdateCategoryName(
+            [FromRoute] string catId, [FromBody]UpdateCategoryNameCommand command)
+        {
+            command.CategoryId = catId;
+            var result = await Mediator.Send(command);
+
             return NewResult(result);
         }
 

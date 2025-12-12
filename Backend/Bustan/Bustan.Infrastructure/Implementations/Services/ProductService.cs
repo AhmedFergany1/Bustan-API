@@ -1,5 +1,7 @@
 ﻿using AutoMapper;
 using AutoMapper.QueryableExtensions;
+using Bustan.Application.AI.RAG.DTOs;
+using Bustan.Application.AI.RAG.Queue;
 using Bustan.Application.Common.Enums;
 using Bustan.Application.Common.Exceptions;
 using Bustan.Application.Common.Pagination;
@@ -20,11 +22,18 @@ namespace Bustan.Infrastructure.Implementations.Services
     {
         private readonly IUnitOfWorkRepository _unit;
         private readonly IMapper _mapper;
+        private readonly IProductUpsertQueue _queue;
 
         public ProductService(IUnitOfWorkRepository unit, IMapper mapper)
         {
             _unit = unit;
             _mapper = mapper;
+        }
+
+        public async Task<bool> IfProductAvailableInStock(string id)
+        {
+            return await _unit.ProductRepository
+                .FindAsync(p => p.Id == id && p.InStock > 0) != null;
         }
         public async Task<Offer?> GetMaxOfferAsync(
             string productId, string categoryId)
@@ -96,6 +105,16 @@ namespace Bustan.Infrastructure.Implementations.Services
             await _unit.ProductRepository.AddAsync(product);
             await _unit.CompleteAsync();
 
+            _queue.Enqueue(new ProductRagDto
+            {
+                Id = product.Id,
+                Name = product.Name,
+                Description = product.Description,
+                //ShortDescription = product.ShortDescription,
+                Price = product.SellingPrice,
+                InStock = product.InStock
+            });
+
             return product.Id;
         }
 
@@ -111,6 +130,16 @@ namespace Bustan.Infrastructure.Implementations.Services
 
             _unit.ProductRepository.Update(product);
             await _unit.CompleteAsync();
+
+            _queue.Enqueue(new ProductRagDto
+            {
+                Id = product.Id,
+                Name = product.Name,
+                Description = product.Description,
+                //ShortDescription = product.ShortDescription,
+                Price = product.SellingPrice,
+                InStock = product.InStock
+            });
         }
         
         public async Task SoftDeleteAsync(string id)
@@ -215,6 +244,35 @@ namespace Bustan.Infrastructure.Implementations.Services
 
             return productDto;
         }
+
+
+        public async Task<string> UpdateProductNameAsync(
+            UpdateProductNameCommand command)
+        {
+            var product = await _unit.ProductRepository
+                .GetByIdAsync(command.ProductId) ??
+                throw new NotFoundException("Product", command.ProductId);
+
+            product.Name = command.ProductName;
+            product.UpdatedAt = DateTime.UtcNow;
+
+            _unit.ProductRepository.Update(product);
+
+            await _unit.CompleteAsync();
+
+            _queue.Enqueue(new ProductRagDto
+            {
+                Id = product.Id,
+                Name = product.Name,
+                Description = product.Description,
+                //ShortDescription = product.ShortDescription,
+                Price = product.SellingPrice,
+                InStock = product.InStock
+            });
+
+            return product.Id;
+        }
+
 
 
         private IQueryable<Product> ApplyBaseFilters(

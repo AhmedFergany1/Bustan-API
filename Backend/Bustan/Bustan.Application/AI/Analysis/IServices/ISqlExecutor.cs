@@ -1,6 +1,4 @@
-﻿
-
-namespace Bustan.Application.AI.IServices
+﻿namespace Bustan.Application.AI.Analysis.IServices
 {
     public interface ISqlExecutor
     {

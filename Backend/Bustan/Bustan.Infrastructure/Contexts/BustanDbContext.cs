@@ -1,6 +1,5 @@
 ﻿using Bustan.Domain.Entities;
 using Bustan.Infrastructure.EntityConfigurations;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
@@ -22,6 +21,7 @@ namespace Bustan.Infrastructure.Contexts
         public DbSet<ProductImage> ProductImages { get; set; }
         public DbSet<Offer> Offers { get; set; }
         public DbSet<OfferProduct> OfferProducts { get; set; }
+        public DbSet<UserHistory> UserHistories { get; set; }
 
         public BustanDbContext(DbContextOptions<BustanDbContext> options)
             : base(options)

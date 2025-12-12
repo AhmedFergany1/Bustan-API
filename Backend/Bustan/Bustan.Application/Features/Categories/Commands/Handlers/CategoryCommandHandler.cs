@@ -11,7 +11,8 @@ namespace Bustan.Application.Features.Categories.Commands.Handlers
         IRequestHandler<AddCategoryCommand, Response<string>>,
         IRequestHandler<UpdateCategoryCommand, Response<string>>,
         IRequestHandler<DeleteCategoryCommand, Response<string>>,
-        IRequestHandler<SoftDeleteCategoryCommand, Response<string>>
+        IRequestHandler<SoftDeleteCategoryCommand, Response<string>>,
+        IRequestHandler<UpdateCategoryNameCommand, Response<string>>
     {
         private readonly ICategoryService _categoryService;
         private readonly IStringLocalizer<SharedResources> _stringLocalizer;
@@ -62,6 +63,16 @@ namespace Bustan.Application.Features.Categories.Commands.Handlers
 
             return Deleted<string>(_stringLocalizer
                 [SharedResourceKeys.CategoryDeleted]);
+        }
+
+        public async Task<Response<string>> Handle(
+            UpdateCategoryNameCommand request, CancellationToken cancellationToken)
+        {
+            var categoryId = await _categoryService
+                .UpdateCategoryNameAsync(request);
+
+            return Success(categoryId, _stringLocalizer
+               [SharedResourceKeys.CategoryUpdated]);
         }
     }
 }

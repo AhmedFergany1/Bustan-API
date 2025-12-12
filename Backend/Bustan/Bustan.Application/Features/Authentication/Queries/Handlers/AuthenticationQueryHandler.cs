@@ -20,9 +20,11 @@ namespace Bustan.Application.Features.Authentication.Queries.Handlers
             _authenticationService = authenticationService;
             _stringLocalizer = stringLocalizer;
         }
-        public async Task<Response<string>> Handle(ConfirmEmailQuery request, CancellationToken cancellationToken)
+        public async Task<Response<string>> Handle(
+            ConfirmEmailQuery request, CancellationToken cancellationToken)
         {
-            var result = await _authenticationService.ConfirmEmailAsync(request);
+            var result = await _authenticationService
+                .ConfirmEmailAsync(request);
 
             if(result == "Failed")
                 return Fail<string>(_stringLocalizer[SharedResourceKeys.EmailConfirmationFailed]);

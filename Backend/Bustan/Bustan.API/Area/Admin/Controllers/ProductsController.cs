@@ -47,6 +47,15 @@ namespace Bustan.API.Area.Admin.Controllers
             return NewResult(result);
         }
 
+        [HttpPatch("{id}")]
+        public async Task<IActionResult> UpdateProductName(
+            [FromRoute] string id, [FromBody] UpdateProductNameCommand request)
+        {
+            request.ProductId = id;
+            var result = await Mediator.Send(request);
+            return NewResult(result);
+        }
+
         [HttpDelete("{id}")]
         public async Task<IActionResult> SoftDeleteProduct(
             [FromRoute] string id)
