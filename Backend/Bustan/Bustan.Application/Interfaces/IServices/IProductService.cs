@@ -8,6 +8,7 @@ namespace Bustan.Application.Interfaces.IServices
 {
     public interface IProductService
     {
+        Task<bool> IfProductAvailableInStock(string id);
         Task<Offer?> GetMaxOfferAsync(string productId, string categoryId);
         //Task<bool> IsProductInStockAsync(string productId, int requiredQuantity);
         //ProductDto MapOfferWithProductDto(Offer? offer, ProductDto productDto);
@@ -29,5 +30,7 @@ namespace Bustan.Application.Interfaces.IServices
             string productId);
         Task<UserProductDetailsDto> GetPublicProductDetailsAsync(
             string productId);
+        Task<string> UpdateProductNameAsync(
+            UpdateProductNameCommand command);
     }
 }

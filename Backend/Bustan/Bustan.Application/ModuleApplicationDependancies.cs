@@ -1,4 +1,5 @@
 ﻿using Bustan.Application.Behaviors;
+using Bustan.Application.Mappings.AIChat;
 using Bustan.Application.Mappings.AppUsers;
 using Bustan.Application.Mappings.Authentication;
 using Bustan.Application.Mappings.CartItems;
@@ -40,6 +41,7 @@ namespace Bustan.Application
                 op.AddProfile<AuthenticationProfile>();
                 op.AddProfile<OrderProfile>();
                 op.AddProfile<ReviewProfile>();
+                op.AddProfile<AIChatProfile>();
             });
 
             //Configuration Of Mediator

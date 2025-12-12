@@ -4,7 +4,8 @@ using MediatR;
 
 namespace Bustan.Application.Features.Categories.Queries.Models
 {
-    public record GetCategoryListQuery : IRequest<Response<IEnumerable<CategoryDto>>>
+    public record GetCategoryListQuery 
+        : IRequest<Response<IEnumerable<CategoryDto>>>
     {
     }
 }

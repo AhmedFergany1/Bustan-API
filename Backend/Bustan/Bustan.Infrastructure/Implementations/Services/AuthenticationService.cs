@@ -10,15 +10,12 @@ using Bustan.Domain.Helpers;
 using FluentValidation;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.IdentityModel.Tokens;
-using Org.BouncyCastle.Ocsp;
 using System.IdentityModel.Tokens.Jwt;
+using System.Net;
 using System.Security.Claims;
 using System.Text;
-using static Org.BouncyCastle.Crypto.Engines.SM2Engine;
 
 namespace Bustan.Infrastructure.Implementations.Services
 {
@@ -55,7 +52,6 @@ namespace Bustan.Infrastructure.Implementations.Services
             var appUser = _mapper.Map<AppUser>(command);
 
             using var trans = await _unit.BeginTransactionAsync();
-
             try
             {
                 var createResult = await _userManager
@@ -71,7 +67,9 @@ namespace Bustan.Infrastructure.Implementations.Services
                 var code = await _userManager
                     .GenerateEmailConfirmationTokenAsync(appUser);
 
-                var confirmUrl = GetConfirmReturnUrl(appUser.Id, code);
+                var encodedCode = WebUtility.UrlEncode(code);
+
+                var confirmUrl = GetConfirmReturnUrl(appUser.Id, encodedCode);
 
                 // queue email sending (simulate background queue)
                 _ = Task.Run(async () =>
@@ -121,18 +119,21 @@ namespace Bustan.Infrastructure.Implementations.Services
             await _unit.CompleteAsync();
         }
 
-        private string GetConfirmReturnUrl(string userId, string code)
+        private string GetConfirmReturnUrl(string userId, string encodedCode)
         {
-            var request = _httpContextAccessor.HttpContext.Request;
+            return $"http://localhost:4200/confirm-email?userId={userId}" +
+                $"&code={encodedCode}";
+            //var request = _httpContextAccessor.HttpContext.Request;
 
-            // Generates: /api/auth/confirm-email?userId=...&code=...
-            var action = _urlHelper.Action(
-                "ConfirmEmail",
-                "Authentication",
-                new { userId, code }
-            );
+            // Generates: https://localhost:4200/confirm-email?userId=...&code=...
+            //var action = _urlHelper.Action(
+            //    "ConfirmEmail",
+            //    "Authentication",
+            //    new { userId, code }
+            //);
 
-            return $"{request.Scheme}://{request.Host}{action}";
+            //return $"{request.Scheme}://{request.Host}{action}";
+            //return $"{request.Scheme}://localhost:4200/confirm-email?userId={userId}&code={code}";
         }
 
         public async Task<string> ConfirmEmailAsync(ConfirmEmailQuery query)

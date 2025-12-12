@@ -1,7 +1,6 @@
 ﻿using Bustan.API.Controllers.Base;
-using Bustan.Application.AI.Queries.Models;
+using Bustan.Application.AI.Analysis.Models;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Bustan.API.Area.Admin.Controllers

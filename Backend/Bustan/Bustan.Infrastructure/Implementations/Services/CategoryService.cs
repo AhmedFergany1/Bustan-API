@@ -155,6 +155,24 @@ namespace Bustan.Infrastructure.Implementations.Services
             _unit.CategoryRepository.Update(category);
             await _unit.CompleteAsync();
         }
+        
+        
+        public async Task<string> UpdateCategoryNameAsync(
+            UpdateCategoryNameCommand command)
+        {
+            var category = await _unit.CategoryRepository
+                .FindAsync(c => c.Id == command.CategoryId) ??
+                throw new NotFoundException("Category", command.CategoryId);
+
+            category.Name = command.CategoryName;
+
+            _unit.CategoryRepository.Update(category);
+            await _unit.CompleteAsync();
+
+            return category.Id;
+        }
+        
+        
         public void Dispose()
         {
             _unit.Dispose();

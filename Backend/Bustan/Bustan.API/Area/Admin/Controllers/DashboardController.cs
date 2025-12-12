@@ -13,7 +13,7 @@ namespace Bustan.API.Area.Admin.Controllers
     public class DashboardController : AppControllerBase
     {
         [HttpGet("statistics")]
-        public async Task<IActionResult> GetDashboardStatisticsAsync()
+        public async Task<IActionResult> GetDashboardStatistics()
         {
             var response = await Mediator.Send(new AdminDashboardQuery());
             return NewResult(response);

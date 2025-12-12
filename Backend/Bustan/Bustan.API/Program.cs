@@ -6,6 +6,7 @@ using Bustan.Infrastructure;
 using Bustan.Infrastructure.Implementations.Services;
 using Bustan.Infrastructure.SeedData;
 using Microsoft.AspNetCore.Localization;
+using Serilog;
 using System.Globalization;
 using System.Text.Json.Serialization;
 
@@ -61,6 +62,18 @@ namespace Bustan.API
                     options.DataAnnotationLocalizerProvider = (type, factory) =>
                         factory.Create(typeof(SharedResources));
                 });
+            #endregion
+
+
+            #region Serilog Logging
+            Log.Logger = new LoggerConfiguration()
+                .MinimumLevel.Information()
+                .WriteTo.Console()
+                .WriteTo.File(@"E:\Logs\app.log",
+                    rollingInterval: RollingInterval.Day)
+                .CreateLogger();
+
+            builder.Host.UseSerilog();
             #endregion
 
 

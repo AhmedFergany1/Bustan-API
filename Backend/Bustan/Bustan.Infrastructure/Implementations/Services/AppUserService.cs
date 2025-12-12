@@ -108,7 +108,8 @@ namespace Bustan.Infrastructure.Implementations.Services
         }
 
 
-        public async Task BlockAndUnBlockAppUser(AppUser user, bool block = true)
+        public async Task BlockAndUnBlockAppUser(
+            AppUser user, bool block = true)
         {
             user.IsBlocked = block;
             _unit.AppUserRepository.Update(user);

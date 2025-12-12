@@ -11,7 +11,8 @@ namespace Bustan.Application.Features.Products.Commands.Handlers
         IRequestHandler<AddProductCommand, Response<string>>,
         IRequestHandler<UpdateProductCommand, Response<string>>,
         IRequestHandler<DeleteProductCommand, Response<string>>,
-        IRequestHandler<SoftDeleteProductCommand, Response<string>>
+        IRequestHandler<SoftDeleteProductCommand, Response<string>>,
+        IRequestHandler<UpdateProductNameCommand, Response<string>>
     {
         private readonly IProductService _productService;
         private readonly IStringLocalizer<SharedResources> _stringLocalizer;
@@ -57,6 +58,16 @@ namespace Bustan.Application.Features.Products.Commands.Handlers
 
             return Deleted<string>(_stringLocalizer
                 [SharedResourceKeys.ProductDeleted]);
+        }
+
+        public async Task<Response<string>> Handle(
+            UpdateProductNameCommand request, CancellationToken cancellationToken)
+        {
+            var productId = await _productService
+                .UpdateProductNameAsync(request);
+
+            return Success(productId,
+                _stringLocalizer[SharedResourceKeys.DataDeletedSuccessfully]);
         }
     }
 }

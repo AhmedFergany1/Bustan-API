@@ -105,7 +105,7 @@ namespace Bustan.Infrastructure
                        {
                            StatusCode = 401,
                            Succeeded = false,
-                           Message = "Unauthorized access. Please login first.",
+                           Message = "ليس لديك صلاحية الوصول",
                            Errors = (string?)null,
                            Data = (object?)null
                        };
