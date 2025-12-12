@@ -1,10 +1,10 @@
-﻿using Bustan.Application.AI.Queries.Models;
+﻿using Bustan.Application.AI.Analysis.Models;
 using Bustan.Application.Resources;
 using FluentValidation;
 using Microsoft.Extensions.Localization;
 using System.Text.RegularExpressions;
 
-namespace Bustan.Application.AI.Queries.Validators
+namespace Bustan.Application.AI.Analysis.Validators
 {
     public class ProcessQuestionValidator
         : AbstractValidator<ProcessQuestionQuery>

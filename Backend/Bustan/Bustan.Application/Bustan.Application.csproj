@@ -10,11 +10,14 @@
     <PackageReference Include="AutoMapper" Version="15.1.0" />
     <PackageReference Include="FluentValidation" Version="12.1.0" />
     <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.1.0" />
+    <PackageReference Include="LangChain.DocumentLoaders.Abstractions" Version="0.17.0" />
+    <PackageReference Include="LangChain.Providers.Google" Version="0.17.0" />
     <PackageReference Include="MediatR" Version="13.1.0" />
     <PackageReference Include="Microsoft.AspNetCore.Http.Features" Version="5.0.17" />
     <PackageReference Include="Microsoft.AspNetCore.Identity" Version="2.3.1" />
     <PackageReference Include="Microsoft.Extensions.Localization" Version="9.0.11" />
     <PackageReference Include="Microsoft.Extensions.Localization.Abstractions" Version="9.0.11" />
+    <PackageReference Include="WeaviateNET" Version="1.23.9.1" />
     <PackageReference Include="Westwind.Globalization.AspnetCore" Version="3.1.8" />
   </ItemGroup>
 

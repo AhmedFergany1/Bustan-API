@@ -1,4 +1,4 @@
-﻿using Bustan.Application.AI.IServices;
+﻿using Bustan.Application.AI.Analysis.IServices;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
 

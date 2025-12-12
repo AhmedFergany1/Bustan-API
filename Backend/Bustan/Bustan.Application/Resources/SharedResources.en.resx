@@ -421,7 +421,7 @@
     <value>Length must less than 50 charachter</value>
   </data>
   <data name="UserBlocked" xml:space="preserve">
-    <value>User unblocked successfully</value>
+    <value>User blocked successfully</value>
   </data>
   <data name="UserDeleted" xml:space="preserve">
     <value>User deleted successfully</value>
@@ -448,7 +448,7 @@
     <value>User retrieved successfully</value>
   </data>
   <data name="UserUnBlocked" xml:space="preserve">
-    <value>User blocked successfully</value>
+    <value>User  unblocked successfully</value>
   </data>
   <data name="UserUpdated" xml:space="preserve">
     <value>User updated successfully</value>
@@ -478,7 +478,7 @@
     <value>Invoice Pdf Uploaded Successfully</value>
   </data>
   <data name="File" xml:space="preserve">
-    <value>Invoice pdf file</value>
+    <value>The file</value>
   </data>
   <data name="FilePdfInvalid" xml:space="preserve">
     <value>The file must be a valid PDF.</value>
@@ -659,5 +659,41 @@
   </data>
   <data name="AI_Response_Empty" xml:space="preserve">
     <value>"Received an empty response from the AI. Check settings or the model configuration."</value>
+  </data>
+  <data name="FileInvalidExtension" xml:space="preserve">
+    <value>Only .txt or .md files are allowed.</value>
+  </data>
+  <data name="FileMaxSizeExceeded" xml:space="preserve">
+    <value>File size cannot exceed 1MB.</value>
+  </data>
+  <data name="FileInvalidEncoding" xml:space="preserve">
+    <value>File must be UTF-8 encoded.</value>
+  </data>
+  <data name="CollectionNameRequired" xml:space="preserve">
+    <value>Collection name is required.</value>
+  </data>
+  <data name="CollectionLength" xml:space="preserve">
+    <value>Collection name must be between 3 and 40 characters.</value>
+  </data>
+  <data name="CollectionNameAllowedChars" xml:space="preserve">
+    <value>Collection name can only contain letters, numbers, hyphens, and underscores</value>
+  </data>
+  <data name="CollectionNameNoSpaces" xml:space="preserve">
+    <value>Collection name cannot contain spaces.</value>
+  </data>
+  <data name="CollectionNameReserved" xml:space="preserve">
+    <value>This collection name is reserved and cannot be used</value>
+  </data>
+  <data name="InternalServerError" xml:space="preserve">
+    <value>Internal Server Error for indexing</value>
+  </data>
+  <data name="IndexedSuccessfully" xml:space="preserve">
+    <value>Document {0} Indexed Successfully with Collection name {1}</value>
+  </data>
+  <data name="NoCollectionWithThisName" xml:space="preserve">
+    <value>No Collection With This Name</value>
+  </data>
+  <data name="CollectionIDNotFound" xml:space="preserve">
+    <value>Collection ID Not Found</value>
   </data>
 </root>

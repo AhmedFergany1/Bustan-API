@@ -41,6 +41,20 @@
         public const string AI_Response_Empty = "AI_Response_Empty";
 
 
+        // RAG
+        public const string FileInvalidExtension = "FileInvalidExtension";
+        public const string FileMaxSizeExceeded = "FileMaxSizeExceeded";
+        public const string FileInvalidEncoding = "FileInvalidEncoding";
+        public const string CollectionNameRequired = "CollectionNameRequired";
+        public const string CollectionLength = "CollectionLength";
+        public const string CollectionNameAllowedChars = "CollectionNameAllowedChars";
+        public const string CollectionNameNoSpaces = "CollectionNameNoSpaces";
+        public const string CollectionNameReserved = "CollectionNameReserved";
+        public const string InternalServerError = "InternalServerError";
+        public const string IndexedSuccessfully = "IndexedSuccessfully";
+        public const string CollectionIDNotFound = "CollectionIDNotFound";
+
+
         // Reviews
         public const string DataDeletedSuccessfully = "DataDeletedSuccessfully";
         public const string DataUpdatedSuccessfully = "DataUpdatedSuccessfully";
@@ -58,6 +72,7 @@
         public const string ReviewRejectedCannotBeHidden = "ReviewRejectedCannotBeHidden";
         public const string ReviewRejectedCannotBeEdited = "ReviewRejectedCannotBeEdited";
         public const string DeliveryOrderReviewInvalid = "DeliveryOrderReviewInvalid";
+        public const string NoCollectionWithThisName = "NoCollectionWithThisName";
 
 
         //Custom

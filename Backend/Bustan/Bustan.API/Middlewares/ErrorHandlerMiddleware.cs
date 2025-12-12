@@ -2,7 +2,6 @@
 using Bustan.Application.Common.Exceptions;
 using Bustan.Application.Common.Extensions;
 using Bustan.Application.Resources;
-using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
 using System.Net;
@@ -15,13 +14,16 @@ namespace Bustan.API.Middlewares
     {
         private readonly RequestDelegate _next;
         private readonly IStringLocalizer<SharedResources> _localizer;
+        private readonly ILogger<ErrorHandlerMiddleware> _logger;
 
         public ErrorHandlerMiddleware(
             RequestDelegate next,
-            IStringLocalizer<SharedResources> localizer)
+            IStringLocalizer<SharedResources> localizer,
+            ILogger<ErrorHandlerMiddleware> logger)
         {
             _next = next;
             _localizer = localizer;
+            _logger = logger;
         }
 
         public async Task InvokeAsync(HttpContext context)
@@ -32,11 +34,16 @@ namespace Bustan.API.Middlewares
             }
             catch (Exception error)
             {
+                _logger.LogError(
+                    error,
+                    "Unhandled exception occurred while processing request {Path}",
+                    context.Request.Path
+                );
+
                 var response = context.Response;
                 response.ContentType = "application/json";
                 var responseModel = new Response<string>() { Succeeded = false };
-               
-                //TODO:: cover all validation errors
+
                 switch (error)
                 {
                     case UnauthorizedAccessException e:
@@ -61,10 +68,8 @@ namespace Bustan.API.Middlewares
 
                     case NotFoundException e:
                         var message = e.Key != null
-                            ? _localizer[SharedResourceKeys.NotFoundExWithKey,
-                                e.EntityName, e.Key]
+                            ? _localizer[SharedResourceKeys.NotFoundExWithKey, e.EntityName, e.Key]
                             : _localizer[SharedResourceKeys.NotFoundEx, e.EntityName];
-
                         responseModel.Message = message;
                         responseModel.StatusCode = HttpStatusCode.NotFound;
                         response.StatusCode = (int)HttpStatusCode.NotFound;
@@ -77,25 +82,17 @@ namespace Bustan.API.Middlewares
                         break;
 
                     case InsufficientStockException e:
-
-                        responseModel.Message =_localizer[SharedResourceKeys
-                            .InsufficientStock,
-                                e.ProductName,
-                                e.Available,
-                                e.Requested
-                            ];
+                        responseModel.Message = _localizer[SharedResourceKeys.InsufficientStock,
+                            e.ProductName, e.Available, e.Requested];
                         responseModel.StatusCode = HttpStatusCode.Conflict;
                         response.StatusCode = (int)HttpStatusCode.Conflict;
                         break;
 
                     case PriceChangedException e:
-
-                        responseModel.Message =_localizer[SharedResourceKeys
-                            .PriceChanged,
-                                e.ProductName,
-                                e.OldPrice.ToString("0.00"),
-                                e.NewPrice.ToString("0.00")
-                            ];
+                        responseModel.Message = _localizer[SharedResourceKeys.PriceChanged,
+                            e.ProductName,
+                            e.OldPrice.ToString("0.00"),
+                            e.NewPrice.ToString("0.00")];
                         responseModel.StatusCode = HttpStatusCode.Conflict;
                         response.StatusCode = (int)HttpStatusCode.Conflict;
                         break;
@@ -119,30 +116,27 @@ namespace Bustan.API.Middlewares
                         break;
 
                     case Exception e:
-                        if (e.GetType().ToString() == "ApiException")
+                        if (e.GetType().Name == "ApiException")
                         {
-                            responseModel.Message += e.Message;
-                            responseModel.Message += e.InnerException == null ? "" : "\n" + e.InnerException.Message;
+                            responseModel.Message = e.Message +
+                                (e.InnerException == null ? "" : "\n" + e.InnerException.Message);
                             responseModel.StatusCode = HttpStatusCode.BadRequest;
                             response.StatusCode = (int)HttpStatusCode.BadRequest;
+                            break;
                         }
-                        responseModel.Message = e.Message;
-                        responseModel.Message += e.InnerException == null ? "" : "\n" + e.InnerException.Message;
 
-                        responseModel.StatusCode = HttpStatusCode.InternalServerError;
-                        response.StatusCode = (int)HttpStatusCode.InternalServerError;
-                        break;
+                        responseModel.Message = e.Message +
+                            (e.InnerException == null ? "" : "\n" + e.InnerException.Message);
 
-                    default:
-                        responseModel.Message = error.Message;
                         responseModel.StatusCode = HttpStatusCode.InternalServerError;
                         response.StatusCode = (int)HttpStatusCode.InternalServerError;
                         break;
                 }
-                var result = JsonSerializer.Serialize(responseModel);
 
+                var result = JsonSerializer.Serialize(responseModel);
                 await response.WriteAsync(result);
             }
         }
     }
+
 }

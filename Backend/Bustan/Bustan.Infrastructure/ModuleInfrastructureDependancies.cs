@@ -1,14 +1,19 @@
-﻿using Bustan.Application.AI.IServices;
+﻿using Bustan.Application.AI.Analysis.IServices;
+using Bustan.Application.AI.RAG.IServices;
+using Bustan.Application.AI.RAG.Queue;
 using Bustan.Application.Background;
 using Bustan.Application.Interfaces.IServices;
 using Bustan.Application.Interfaces.IUnitOfWorks;
 using Bustan.Domain.Helpers;
-using Bustan.Infrastructure.AI.Services;
+using Bustan.Infrastructure.AI.Analysis.Services;
+using Bustan.Infrastructure.AI.RAG.Queue;
+using Bustan.Infrastructure.AI.RAG.Services;
 using Bustan.Infrastructure.Background;
 using Bustan.Infrastructure.Contexts;
 using Bustan.Infrastructure.Implementations.Services;
 using Bustan.Infrastructure.Implementations.UnitOfWorks;
 using Bustan.Infrastructure.Persistence;
+using Bustan.Infrastructure.SeedData;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -53,6 +58,15 @@ namespace Bustan.Infrastructure
             services.AddScoped<ISqlExecutor, SqlExecutor>();
             services.AddHttpClient();
 
+            // RAG Service
+            services.AddScoped<IRagService, RagService>();
+
+
+            // AI Chat Messages
+            services.AddScoped<IUserHistoryService, UserHistoryService>();
+            services.AddScoped<IProductSyncService, ProductSyncService>();
+            services.AddScoped<IProductUpsertQueue, ProductUpsertQueue>();
+
             // Email Service 
             services.Configure<EmailSettings>(configuration.GetSection("EmailSettings"));
             services.AddScoped<IEmailService, EmailService>();
@@ -60,6 +74,10 @@ namespace Bustan.Infrastructure
             // Background Task Queue
             services.AddSingleton<IBackgroundTaskQueue, BackgroundTaskQueue>();
             services.AddHostedService<QueuedHostedService>();
+            services.AddHostedService<ProductUpsertBackgroundService>();
+            services.AddHostedService<ChromaSyncJob>();
+            services.AddHostedService<ProductChromaSeeder>();
+
 
             return services;
         }

@@ -21,7 +21,8 @@ namespace Bustan.API.Area.Admin.Controllers
         }
 
         [HttpGet("{id}")]
-        public async Task<IActionResult> GetSupplierById([FromRoute] string id)
+        public async Task<IActionResult> GetSupplierById(
+            [FromRoute] string id)
         {
             var result = await Mediator.Send(new GetSupplierByIdQuery(id));
             return NewResult(result);
@@ -48,7 +49,8 @@ namespace Bustan.API.Area.Admin.Controllers
         public async Task<IActionResult> SoftDeleteSupplier(
             [FromRoute] string id)
         {
-            var result = await Mediator.Send(new SoftDeleteSupplierCommand(id));
+            var result = await Mediator.Send(
+                new SoftDeleteSupplierCommand(id));
             return NewResult(result);
         }
 

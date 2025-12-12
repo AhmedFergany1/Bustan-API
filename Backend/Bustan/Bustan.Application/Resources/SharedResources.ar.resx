@@ -421,7 +421,7 @@
     <value>العنوان يجب ألا يزيد عن 50 حرف</value>
   </data>
   <data name="UserBlocked" xml:space="preserve">
-    <value>تم إلغاء حظر المستخدم بنجاح</value>
+    <value>تم حظر المستخدم بنجاح</value>
   </data>
   <data name="UserDeleted" xml:space="preserve">
     <value>تم حذف المستخدم بنجاح</value>
@@ -448,7 +448,7 @@
     <value>تم استقبال بيانات المستخدم بنجاح</value>
   </data>
   <data name="UserUnBlocked" xml:space="preserve">
-    <value>تم حظر المستخدم بنجاح</value>
+    <value>تم إلغاء حظر المستخدم بنجاح</value>
   </data>
   <data name="UserUpdated" xml:space="preserve">
     <value>تم تحديث بيانات المستخدم بنجاح</value>
@@ -478,7 +478,7 @@
     <value>تم رفع فاتورة الطلب بنجاح</value>
   </data>
   <data name="File" xml:space="preserve">
-    <value>ملف الفاتورة</value>
+    <value>الملف</value>
   </data>
   <data name="FilePdfInvalid" xml:space="preserve">
     <value>الملف يجب أن يكون من امتداد pdf</value>
@@ -659,5 +659,41 @@
   </data>
   <data name="AI_Response_Empty" xml:space="preserve">
     <value>"لم يتم استلام أي استجابة من الذكاء الاصطناعي. قد تكون المشكلة في الإعدادات أو النموذج."</value>
+  </data>
+  <data name="FileInvalidExtension" xml:space="preserve">
+    <value>يسمح فقط بملفات .txt أو .md.</value>
+  </data>
+  <data name="FileMaxSizeExceeded" xml:space="preserve">
+    <value>يجب ألا يتجاوز حجم الملف 1 ميجابايت.</value>
+  </data>
+  <data name="FileInvalidEncoding" xml:space="preserve">
+    <value>يجب أن يكون ترميز الملف UTF-8.</value>
+  </data>
+  <data name="CollectionNameRequired" xml:space="preserve">
+    <value>اسم المجموعة مطلوب.</value>
+  </data>
+  <data name="CollectionLength" xml:space="preserve">
+    <value>يجب أن يكون طول اسم المجموعة بين 3 و40 حرفاً.</value>
+  </data>
+  <data name="CollectionNameAllowedChars" xml:space="preserve">
+    <value>يمكن أن يحتوي اسم المجموعة على حروف وأرقام وشرطات وشرطات سفلية فقط.</value>
+  </data>
+  <data name="CollectionNameNoSpaces" xml:space="preserve">
+    <value>لا يمكن أن يحتوي اسم المجموعة على مسافات.</value>
+  </data>
+  <data name="CollectionNameReserved" xml:space="preserve">
+    <value>هذا الاسم محجوز ولا يمكن استخدامه.</value>
+  </data>
+  <data name="InternalServerError" xml:space="preserve">
+    <value>فشل في الخدمة </value>
+  </data>
+  <data name="IndexedSuccessfully" xml:space="preserve">
+    <value>تمت فهرسة الملف {0} بنجاح باسم {1}.</value>
+  </data>
+  <data name="NoCollectionWithThisName" xml:space="preserve">
+    <value>لا يوجد مجموعة بهذا الاسم</value>
+  </data>
+  <data name="CollectionIDNotFound" xml:space="preserve">
+    <value>الرقم التعريفي للمجموعة غير موجود</value>
   </data>
 </root>

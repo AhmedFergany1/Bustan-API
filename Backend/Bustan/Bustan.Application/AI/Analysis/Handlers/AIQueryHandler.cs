@@ -1,11 +1,11 @@
-﻿using Bustan.Application.AI.IServices;
-using Bustan.Application.AI.Queries.Models;
+﻿using Bustan.Application.AI.Analysis.IServices;
+using Bustan.Application.AI.Analysis.Models;
 using Bustan.Application.Common.Bases;
 using Bustan.Application.Resources;
 using MediatR;
 using Microsoft.Extensions.Localization;
 
-namespace Bustan.Application.AI.Queries.Handlers
+namespace Bustan.Application.AI.Analysis.Handlers
 {
     public class AIQueryHandler : ResponseHandler,
         IRequestHandler<ProcessQuestionQuery, Response<string>>

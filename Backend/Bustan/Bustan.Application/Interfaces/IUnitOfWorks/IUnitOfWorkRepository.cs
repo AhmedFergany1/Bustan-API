@@ -24,6 +24,7 @@ namespace Bustan.Application.Interfaces.IUnitOfWorks
         IReviewRepository ReviewRepository { get; }
         IWishlistProductRepository WishlistProductRepository { get; }
         IWishlistRepository WishlistRepository { get; }
+        IUserHistoryRepository UserHistoryRepository { get; }
         Task<IDbContextTransaction> BeginTransactionAsync();
         Task<int> CompleteAsync();
     }

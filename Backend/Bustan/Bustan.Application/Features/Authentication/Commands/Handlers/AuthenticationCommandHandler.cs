@@ -31,7 +31,8 @@ namespace Bustan.Application.Features.Authentication.Commands.Handlers
             _authenticationService = authenticationService;
             _stringLocalizer = stringLocalizer;
         }
-        public async Task<Response<string>> Handle(RegisterAppUserCommand request, CancellationToken cancellationToken)
+        public async Task<Response<string>> Handle(
+            RegisterAppUserCommand request, CancellationToken cancellationToken)
         {
             var result = await _authenticationService
                 .RegisterUserAsync(request);
@@ -41,7 +42,8 @@ namespace Bustan.Application.Features.Authentication.Commands.Handlers
 
             return Created(result, _stringLocalizer[SharedResourceKeys.RegistrationSuccess]);
         }
-        public async Task<Response<string>> Handle(SignInCommand request, CancellationToken cancellationToken)
+        public async Task<Response<string>> Handle(
+            SignInCommand request, CancellationToken cancellationToken)
         {
             var user = await _userManager.FindByEmailAsync(request.UserNameOrEmail) ??
                 await _userManager.FindByNameAsync(request.UserNameOrEmail);

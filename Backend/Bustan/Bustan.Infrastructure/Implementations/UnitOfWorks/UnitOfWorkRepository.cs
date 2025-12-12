@@ -126,6 +126,14 @@ namespace Bustan.Infrastructure.Implementations.UnitOfWorks
                 return cartItemRepository ??= new CartItemRepository(_context);
             }
         }
+        private IUserHistoryRepository userHistoryRepository;
+        public IUserHistoryRepository UserHistoryRepository
+        {
+            get
+            {
+                return userHistoryRepository ??= new UserHistoryRepository(_context);
+            }
+        }
 
         public async Task<IDbContextTransaction> BeginTransactionAsync()
         {
