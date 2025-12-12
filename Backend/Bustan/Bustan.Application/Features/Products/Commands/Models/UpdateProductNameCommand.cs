@@ -9,6 +9,6 @@ namespace Bustan.Application.Features.Products.Commands.Models
     {
         [JsonIgnore]
         public string ProductId { get; set; } = string.Empty;
-        public string ProductName { get; set; }
+        public string Name { get; set; }
     }
 }

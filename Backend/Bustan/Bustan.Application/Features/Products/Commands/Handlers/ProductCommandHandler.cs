@@ -67,7 +67,7 @@ namespace Bustan.Application.Features.Products.Commands.Handlers
                 .UpdateProductNameAsync(request);
 
             return Success(productId,
-                _stringLocalizer[SharedResourceKeys.DataDeletedSuccessfully]);
+                _stringLocalizer[SharedResourceKeys.DataUpdatedSuccessfully]);
         }
     }
 }

@@ -24,10 +24,13 @@ namespace Bustan.Infrastructure.Implementations.Services
         private readonly IMapper _mapper;
         private readonly IProductUpsertQueue _queue;
 
-        public ProductService(IUnitOfWorkRepository unit, IMapper mapper)
+        public ProductService(
+            IUnitOfWorkRepository unit, IMapper mapper,
+            IProductUpsertQueue queue)
         {
             _unit = unit;
             _mapper = mapper;
+            _queue = queue;
         }
 
         public async Task<bool> IfProductAvailableInStock(string id)
@@ -253,7 +256,7 @@ namespace Bustan.Infrastructure.Implementations.Services
                 .GetByIdAsync(command.ProductId) ??
                 throw new NotFoundException("Product", command.ProductId);
 
-            product.Name = command.ProductName;
+            product.Name = command.Name;
             product.UpdatedAt = DateTime.UtcNow;
 
             _unit.ProductRepository.Update(product);

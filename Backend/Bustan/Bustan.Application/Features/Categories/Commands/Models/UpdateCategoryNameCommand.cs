@@ -10,6 +10,6 @@ namespace Bustan.Application.Features.Categories.Commands.Models
     {
         [JsonIgnore]
         public string CategoryId { get; set; } = string.Empty;
-        public string CategoryName { get; set; }
+        public string Name { get; set; }
     }
 }
