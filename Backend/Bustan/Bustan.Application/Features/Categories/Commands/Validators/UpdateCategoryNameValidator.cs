@@ -24,14 +24,14 @@ namespace Bustan.Application.Features.Categories.Commands.Validators
 
         public void ApplyValidationRules()
         {
-            RuleFor(s => s.CategoryName)
+            RuleFor(s => s.Name)
                  .NotEmpty().WithMessage(_stringLocalizer[SharedResourceKeys.Empty, _stringLocalizer[SharedResourceKeys.CategoryName]])
                  .NotNull().WithMessage(_stringLocalizer[SharedResourceKeys.Required, _stringLocalizer[SharedResourceKeys.CategoryName]]);
         }
 
         public void ApplyCustomValidationRules()
         {
-            RuleFor(p => p.CategoryName)
+            RuleFor(p => p.Name)
                 .MustAsync(async (model, name, _) => !await _categoryService.IsNameExistAsync(name, model.CategoryId))
                 .WithMessage(_stringLocalizer[SharedResourceKeys.CategoryExist]);
         }

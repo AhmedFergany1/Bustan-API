@@ -164,7 +164,7 @@ namespace Bustan.Infrastructure.Implementations.Services
                 .FindAsync(c => c.Id == command.CategoryId) ??
                 throw new NotFoundException("Category", command.CategoryId);
 
-            category.Name = command.CategoryName;
+            category.Name = command.Name;
 
             _unit.CategoryRepository.Update(category);
             await _unit.CompleteAsync();

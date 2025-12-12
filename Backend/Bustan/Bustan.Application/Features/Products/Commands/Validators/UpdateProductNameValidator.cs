@@ -25,15 +25,15 @@ namespace Bustan.Application.Features.Products.Commands.Validators
 
         public void ApplyValidationRules()
         {
-            RuleFor(p => p.ProductName)
+            RuleFor(p => p.Name)
                  .NotEmpty().WithMessage(_localizer[SharedResourceKeys.Empty, _localizer[SharedResourceKeys.ProductName]])
                  .NotNull().WithMessage(_localizer[SharedResourceKeys.Required, _localizer[SharedResourceKeys.ProductName]]);
         }
 
         public void ApplyCustomValidationRules()
         {
-            RuleFor(p => p.ProductName)
-                .MustAsync(async (model, name, _) => !await _productService.IsNameExistAsync(name, model.ProductName))
+            RuleFor(p => p.Name)
+                .MustAsync(async (model, name, _) => !await _productService.IsNameExistAsync(name, model.ProductId))
                 .WithMessage(_localizer[SharedResourceKeys.AlreadyExists, _localizer[SharedResourceKeys.ProductName]]);
         }
     }
