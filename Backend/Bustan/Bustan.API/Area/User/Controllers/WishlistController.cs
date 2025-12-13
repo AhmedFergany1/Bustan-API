@@ -14,6 +14,15 @@ namespace Bustan.API.Area.User.Controllers
     [Authorize]
     public class WishlistController : AppControllerBase
     {
+        [HttpGet("{itemId}")]
+        public async Task<IActionResult> GetProductFromWishList(
+            [FromRoute] string itemId)
+        {
+            var result = await Mediator.Send(
+                new GetProductDetailsWishQuery(itemId));
+
+            return NewResult(result);
+        }
         [HttpGet("paginated")]
         public async Task<IActionResult> GetWishListProductsPaginated(
             [FromQuery] GetWishListProductsPaginatedQuery command)

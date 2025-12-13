@@ -15,5 +15,7 @@ namespace Bustan.Domain.Entities
         public virtual Cart Cart { get; set; }
         public virtual ICollection<Order> Orders { get; set; } = new HashSet<Order>();
         public virtual ICollection<Review> Reviews { get; set; } = new HashSet<Review>();
+        public virtual ICollection<AdminHistory> AdminHistories { get; set; } = new HashSet<AdminHistory>();
+        public virtual ICollection<UserHistory> UserHistories { get; set; } = new HashSet<UserHistory>();
     }
 }

@@ -1,4 +1,5 @@
-﻿using Bustan.Application.Features.WishLists.Queries.Models;
+﻿using Bustan.Application.Features.Products.Queries.Results;
+using Bustan.Application.Features.WishLists.Queries.Models;
 using Bustan.Application.Features.WishLists.Queries.Results;
 
 namespace Bustan.Application.Interfaces.IServices
