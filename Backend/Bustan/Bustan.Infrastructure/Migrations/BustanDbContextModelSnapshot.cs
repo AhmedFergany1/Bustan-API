@@ -34,8 +34,7 @@ namespace Bustan.Infrastructure.Migrations
 
                     b.Property<string>("Content")
                         .IsRequired()
-                        .HasMaxLength(2000)
-                        .HasColumnType("nvarchar(2000)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("CreatedAt")
                         .ValueGeneratedOnAdd()
@@ -622,6 +621,86 @@ namespace Bustan.Infrastructure.Migrations
                     b.ToTable("ProductImages", (string)null);
                 });
 
+            modelBuilder.Entity("Bustan.Domain.Entities.RagCollection", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasMaxLength(36)
+                        .HasColumnType("nvarchar(36)");
+
+                    b.Property<string>("AdminId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("SYSUTCDATETIME()");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
+
+                    b.Property<bool>("IsDeleted")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
+
+                    b.Property<bool>("IsPrimary")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AdminId");
+
+                    b.ToTable("RagCollectionFiles", (string)null);
+                });
+
+            modelBuilder.Entity("Bustan.Domain.Entities.RagCollectionFile", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasMaxLength(36)
+                        .HasColumnType("nvarchar(36)");
+
+                    b.Property<string>("FileUrl")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<string>("RagCollectionId")
+                        .IsRequired()
+                        .HasMaxLength(36)
+                        .HasColumnType("nvarchar(36)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("UploadedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("SYSUTCDATETIME()");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RagCollectionId");
+
+                    b.ToTable("RagCollections", (string)null);
+                });
+
             modelBuilder.Entity("Bustan.Domain.Entities.Review", b =>
                 {
                     b.Property<string>("Id")
@@ -745,8 +824,7 @@ namespace Bustan.Infrastructure.Migrations
 
                     b.Property<string>("Content")
                         .IsRequired()
-                        .HasMaxLength(2000)
-                        .HasColumnType("nvarchar(2000)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("CreatedAt")
                         .ValueGeneratedOnAdd()
@@ -1099,6 +1177,28 @@ namespace Bustan.Infrastructure.Migrations
                     b.Navigation("Product");
                 });
 
+            modelBuilder.Entity("Bustan.Domain.Entities.RagCollection", b =>
+                {
+                    b.HasOne("Bustan.Domain.Entities.AppUser", "Admin")
+                        .WithMany("RagCollections")
+                        .HasForeignKey("AdminId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Admin");
+                });
+
+            modelBuilder.Entity("Bustan.Domain.Entities.RagCollectionFile", b =>
+                {
+                    b.HasOne("Bustan.Domain.Entities.RagCollection", "Collection")
+                        .WithMany("Files")
+                        .HasForeignKey("RagCollectionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Collection");
+                });
+
             modelBuilder.Entity("Bustan.Domain.Entities.Review", b =>
                 {
                     b.HasOne("Bustan.Domain.Entities.AppUser", "AppUser")
@@ -1219,6 +1319,8 @@ namespace Bustan.Infrastructure.Migrations
 
                     b.Navigation("Orders");
 
+                    b.Navigation("RagCollections");
+
                     b.Navigation("Reviews");
 
                     b.Navigation("UserHistories");
@@ -1262,6 +1364,11 @@ namespace Bustan.Infrastructure.Migrations
                     b.Navigation("Reviews");
 
                     b.Navigation("WishlistProducts");
+                });
+
+            modelBuilder.Entity("Bustan.Domain.Entities.RagCollection", b =>
+                {
+                    b.Navigation("Files");
                 });
 
             modelBuilder.Entity("Bustan.Domain.Entities.Supplier", b =>

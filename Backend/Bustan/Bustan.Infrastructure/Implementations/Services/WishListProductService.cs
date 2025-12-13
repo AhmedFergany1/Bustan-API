@@ -1,8 +1,6 @@
 ﻿using AutoMapper;
 using Bustan.Application.Common.Exceptions;
 using Bustan.Application.Features.Products.Queries.Results;
-using Bustan.Application.Features.WishListProducts.Commands.Models;
-using Bustan.Application.Features.WishListProducts.Queries.Models;
 using Bustan.Application.Interfaces.IServices;
 using Bustan.Application.Interfaces.IUnitOfWorks;
 using Bustan.Domain.Entities;
@@ -29,7 +27,7 @@ namespace Bustan.Infrastructure.Implementations.Services
         }
         public async Task<bool> IsExistAsync(string id)
         {
-            return await _unit.WishlistProductRepository
+            return await _unit.WishlistRepository
                 .IsExistByIdAsync(id);
         }
 

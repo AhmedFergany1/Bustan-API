@@ -26,6 +26,8 @@ namespace Bustan.Application.Interfaces.IUnitOfWorks
         IWishlistRepository WishlistRepository { get; }
         IUserHistoryRepository UserHistoryRepository { get; }
         IAdminHistoryRepository AdminHistoryRepository { get; }
+        IRagCollectionRepository RagCollectionRepository { get; }
+        IRagCollectionFilesRepository RagCollectionFilesRepository { get; }
         Task<IDbContextTransaction> BeginTransactionAsync();
         Task<int> CompleteAsync();
     }

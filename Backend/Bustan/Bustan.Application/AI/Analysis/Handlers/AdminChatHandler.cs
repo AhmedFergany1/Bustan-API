@@ -70,8 +70,12 @@ namespace Bustan.Application.AI.Analysis.Handlers
                 return BadRequest<string>(
                     _localizer[SharedResourceKeys.AI_Response_Empty]);
 
+            var safeContent = finalAnswer.Length > 2000
+                ? finalAnswer[..2000]
+                : finalAnswer;
+
             await _adminHistoryService
-                .AddAdminHistoryFromModelAsync(finalAnswer);
+                .AddAdminHistoryFromModelAsync(safeContent);
 
             return Success(finalAnswer, 
                 _localizer[SharedResourceKeys.DataRetrievedSuccessfully]);

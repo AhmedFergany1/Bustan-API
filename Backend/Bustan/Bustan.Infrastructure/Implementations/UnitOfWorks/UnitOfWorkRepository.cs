@@ -142,6 +142,22 @@ namespace Bustan.Infrastructure.Implementations.UnitOfWorks
                 return adminHistoryRepository ??= new AdminHistoryRepository(_context);
             }
         }
+        private IRagCollectionRepository ragCollectionRepository;
+        public IRagCollectionRepository RagCollectionRepository
+        {
+            get
+            {
+                return ragCollectionRepository ??= new RagCollectionRepository(_context);
+            }
+        }
+        private IRagCollectionFilesRepository ragCollectionFilesRepository;
+        public IRagCollectionFilesRepository RagCollectionFilesRepository
+        {
+            get
+            {
+                return ragCollectionFilesRepository ??= new RagCollectionFilesRepository(_context);
+            }
+        }
 
         public async Task<IDbContextTransaction> BeginTransactionAsync()
         {

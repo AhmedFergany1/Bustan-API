@@ -24,8 +24,7 @@ namespace Bustan.Infrastructure.EntityConfigurations
 
             builder.Property(u => u.Content)
                 .IsRequired()
-                .HasMaxLength(2000)
-                .HasColumnType("nvarchar(2000)");
+                .HasColumnType("nvarchar(max)");
 
             builder.Property(u => u.CreatedAt)
                 .HasDefaultValueSql("GETUTCDATE()");
@@ -44,7 +43,7 @@ namespace Bustan.Infrastructure.EntityConfigurations
 
             builder.HasIndex(u => u.UserId);
 
-            builder.HasQueryFilter(u => u.IsDeleted);
+            builder.HasQueryFilter(u => !u.IsDeleted);
         }
     }
 }

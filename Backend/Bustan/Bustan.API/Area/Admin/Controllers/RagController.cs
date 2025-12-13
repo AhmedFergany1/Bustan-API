@@ -5,19 +5,19 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Bustan.API.Area.Admin.Controllers
 {
-    [ApiController]
-    [Area("Admin")]
-    [Route("api/v1/[area]/rag")]
-    [Authorize(Roles = "Admin")]
-    public class RagController : AppControllerBase
-    {
-        [HttpPost("upload")]
-        public async Task<IActionResult> UploadAndIndex(
-           [FromForm] UploadAndIndexFileQuery query)
-        {
-            var response = await Mediator.Send(query);
+    //[ApiController]
+    //[Area("Admin")]
+    //[Route("api/v1/[area]/rag")]
+    //[Authorize(Roles = "Admin")]
+    //public class RagController : AppControllerBase
+    //{
+    //    [HttpPost("upload")]
+    //    public async Task<IActionResult> UploadAndIndex(
+    //       [FromForm] UploadAndIndexFileQuery query)
+    //    {
+    //        var response = await Mediator.Send(query);
 
-            return NewResult(response);
-        }
-    }
+    //        return NewResult(response);
+    //    }
+    //}
 }

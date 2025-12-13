@@ -1,12 +1,10 @@
 ﻿using AutoMapper;
 using Bustan.Application.Common.Exceptions;
 using Bustan.Application.Features.CartItems.Commands.Models;
-using Bustan.Application.Features.CartItems.Queries.Models;
 using Bustan.Application.Features.Products.Queries.Results;
 using Bustan.Application.Interfaces.IServices;
 using Bustan.Application.Interfaces.IUnitOfWorks;
 using Bustan.Domain.Entities;
-using FluentValidation;
 
 namespace Bustan.Infrastructure.Implementations.Services
 {
@@ -46,6 +44,23 @@ namespace Bustan.Infrastructure.Implementations.Services
             return cartExist != null;
         }
 
+        public async Task<UserProductDetailsDto> GetProductDetailsInCartAsync(
+           string wishId)
+        {
+            var userId = _currentUserService.UserId;
+
+            var cart = await _unit.CartRepository
+                .FindAsync(c => c.AppUserId == userId) ??
+                throw new NotFoundException("CartOfUser", userId);
+
+            var ItemInWish = await _unit.CartItemRepository
+                .FindAsync(ci => ci.Id == wishId &&
+                    ci.CartId == cart.Id, ["Product"]) ??
+                throw new NotFoundException("CartOfUser", userId);
+
+            return await _productService
+                .GetPublicProductDetailsAsync(ItemInWish.ProductId);
+        }
         public async Task<string> AddCartItemAsync(
             AddCartItemCommand cartItemCommand)
         {

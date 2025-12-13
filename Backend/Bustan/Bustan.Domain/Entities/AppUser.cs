@@ -17,5 +17,6 @@ namespace Bustan.Domain.Entities
         public virtual ICollection<Review> Reviews { get; set; } = new HashSet<Review>();
         public virtual ICollection<AdminHistory> AdminHistories { get; set; } = new HashSet<AdminHistory>();
         public virtual ICollection<UserHistory> UserHistories { get; set; } = new HashSet<UserHistory>();
+        public virtual ICollection<RagCollection> RagCollections { get; set; } = new HashSet<RagCollection>();
     }
 }
