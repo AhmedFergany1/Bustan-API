@@ -22,6 +22,7 @@ namespace Bustan.Infrastructure.Contexts
         public DbSet<Offer> Offers { get; set; }
         public DbSet<OfferProduct> OfferProducts { get; set; }
         public DbSet<UserHistory> UserHistories { get; set; }
+        public DbSet<AdminHistory> AdminHistories { get; set; }
 
         public BustanDbContext(DbContextOptions<BustanDbContext> options)
             : base(options)

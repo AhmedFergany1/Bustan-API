@@ -4,7 +4,7 @@ using MediatR;
 
 namespace Bustan.Application.AI.RAG.Models
 {
-    public class GetUserChatMessageQuery
+    public record GetUserChatMessageQuery
         : IRequest<Response<List<ChatMessageDto>>>
     {
     }

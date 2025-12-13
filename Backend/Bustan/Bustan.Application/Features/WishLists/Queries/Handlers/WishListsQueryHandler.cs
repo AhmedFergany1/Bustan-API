@@ -16,7 +16,8 @@ namespace Bustan.Application.Features.WishLists.Queries.Handlers
             _wishListService = wishListService;
         }
 
-        public async Task<Response<WishListProductsDto>> Handle(GetWishListProductsPaginatedQuery request, CancellationToken cancellationToken)
+        public async Task<Response<WishListProductsDto>> Handle(
+            GetWishListProductsPaginatedQuery request, CancellationToken cancellationToken)
         {
             var result = await _wishListService
                 .GetWishListWithPaginatedItems(request);

@@ -22,6 +22,46 @@ namespace Bustan.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Bustan.Domain.Entities.AdminHistory", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasMaxLength(36)
+                        .HasColumnType("nvarchar(36)");
+
+                    b.Property<string>("AdminId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETUTCDATE()");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AdminId");
+
+                    b.ToTable("AdminHistories", (string)null);
+                });
+
             modelBuilder.Entity("Bustan.Domain.Entities.AppUser", b =>
                 {
                     b.Property<string>("Id")
@@ -929,6 +969,17 @@ namespace Bustan.Infrastructure.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("Bustan.Domain.Entities.AdminHistory", b =>
+                {
+                    b.HasOne("Bustan.Domain.Entities.AppUser", "Admin")
+                        .WithMany("AdminHistories")
+                        .HasForeignKey("AdminId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Admin");
+                });
+
             modelBuilder.Entity("Bustan.Domain.Entities.Cart", b =>
                 {
                     b.HasOne("Bustan.Domain.Entities.AppUser", "AppUser")
@@ -1067,6 +1118,17 @@ namespace Bustan.Infrastructure.Migrations
                     b.Navigation("Product");
                 });
 
+            modelBuilder.Entity("Bustan.Domain.Entities.UserHistory", b =>
+                {
+                    b.HasOne("Bustan.Domain.Entities.AppUser", "User")
+                        .WithMany("UserHistories")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Bustan.Domain.Entities.Wishlist", b =>
                 {
                     b.HasOne("Bustan.Domain.Entities.AppUser", "AppUser")
@@ -1150,12 +1212,16 @@ namespace Bustan.Infrastructure.Migrations
 
             modelBuilder.Entity("Bustan.Domain.Entities.AppUser", b =>
                 {
+                    b.Navigation("AdminHistories");
+
                     b.Navigation("Cart")
                         .IsRequired();
 
                     b.Navigation("Orders");
 
                     b.Navigation("Reviews");
+
+                    b.Navigation("UserHistories");
 
                     b.Navigation("Wishlist")
                         .IsRequired();

@@ -10,7 +10,7 @@ using Microsoft.Extensions.Localization;
 
 namespace Bustan.Application.AI.RAG.Handlers
 {
-    public class ChatHandler : ResponseHandler,
+    public class UserChatHandler : ResponseHandler,
         IRequestHandler<SendChatMessageQuery, Response<string>>,
         IRequestHandler<GetUserChatMessageQuery, Response<List<ChatMessageDto>>>,
         IRequestHandler<DeleteUserMessageCommand, Response<string>>
@@ -21,7 +21,7 @@ namespace Bustan.Application.AI.RAG.Handlers
         private readonly IProductService _productService;
         private readonly IProductSyncService _sync;
         private readonly IStringLocalizer<SharedResources> _loc;
-        public ChatHandler(
+        public UserChatHandler(
             IUserHistoryService userHistory,
             IAIService ai, IRagService ragService,
             IProductService productService, IProductSyncService sync,
@@ -76,7 +76,6 @@ namespace Bustan.Application.AI.RAG.Handlers
             var reply = await _ai
                 .GenerateRecommendationAsync(intentDto, available, chatMessagesDto);
             
-
             await _userHistory.AddUserHistoryFromModelAsync(reply);
 
             return Success(reply, _loc[SharedResourceKeys.DataRetrievedSuccessfully]);

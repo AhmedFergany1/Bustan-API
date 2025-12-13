@@ -64,6 +64,7 @@ namespace Bustan.Infrastructure
 
             // AI Chat Messages
             services.AddScoped<IUserHistoryService, UserHistoryService>();
+            services.AddScoped<IAdminHistoryService, AdminHistoryService>();
             services.AddScoped<IProductSyncService, ProductSyncService>();
             services.AddScoped<IProductUpsertQueue, ProductUpsertQueue>();
 

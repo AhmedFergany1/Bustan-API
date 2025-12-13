@@ -134,6 +134,14 @@ namespace Bustan.Infrastructure.Implementations.UnitOfWorks
                 return userHistoryRepository ??= new UserHistoryRepository(_context);
             }
         }
+        private IAdminHistoryRepository adminHistoryRepository;
+        public IAdminHistoryRepository AdminHistoryRepository
+        {
+            get
+            {
+                return adminHistoryRepository ??= new AdminHistoryRepository(_context);
+            }
+        }
 
         public async Task<IDbContextTransaction> BeginTransactionAsync()
         {
