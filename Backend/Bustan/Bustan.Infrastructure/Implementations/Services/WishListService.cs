@@ -2,6 +2,7 @@
 using AutoMapper.QueryableExtensions;
 using Bustan.Application.Common.Enums;
 using Bustan.Application.Common.Exceptions;
+using Bustan.Application.Features.Products.Queries.Results;
 using Bustan.Application.Features.WishListProducts.Queries.Results;
 using Bustan.Application.Features.WishLists.Enums;
 using Bustan.Application.Features.WishLists.Queries.Models;
@@ -33,6 +34,8 @@ namespace Bustan.Infrastructure.Implementations.Services
             return await _unit.WishlistProductRepository
                 .IsExistByIdAsync(id);
         }
+
+       
         public async Task<WishListProductsDto> GetWishListWithPaginatedItems(
             GetWishListProductsPaginatedQuery request)
         {
@@ -44,7 +47,7 @@ namespace Bustan.Infrastructure.Implementations.Services
 
             IQueryable<WishlistProduct> querableWishListProduct = _unit
                 .WishlistProductRepository
-                .FindAllAsQuarable(wp => wp.WishlistId == wishList.Id);
+                .FindAllAsQuarable(wp => wp.WishlistId == wishList.Id, ["Product"]);
 
             if (!string.IsNullOrWhiteSpace(request.SearchTerm))
             {

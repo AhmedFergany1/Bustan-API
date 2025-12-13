@@ -11,7 +11,7 @@ namespace Bustan.API.Area.User.Controllers
     [Authorize(Roles = "User")]
     public class ChatController : AppControllerBase
     {
-        [HttpPost("message")]
+        [HttpPost]
         public async Task<IActionResult> PostMessage(
             [FromBody] SendChatMessageQuery msg)
         {
@@ -20,7 +20,7 @@ namespace Bustan.API.Area.User.Controllers
             return NewResult(reply);
         }
 
-        [HttpGet("messages")]
+        [HttpGet]
         public async Task<IActionResult> GetMessages()
         {
             var reply = await Mediator.Send(new GetUserChatMessageQuery());
@@ -28,7 +28,7 @@ namespace Bustan.API.Area.User.Controllers
             return NewResult(reply);
         }
 
-        [HttpDelete("message/{msgId}")]
+        [HttpDelete("{msgId}")]
         public async Task<IActionResult> DeleteMessages(
             [FromRoute]string msgId)
         {

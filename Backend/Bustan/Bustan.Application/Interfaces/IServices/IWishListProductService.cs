@@ -1,4 +1,5 @@
-﻿using Bustan.Application.Features.WishListProducts.Commands.Models;
+﻿using Bustan.Application.Features.Products.Queries.Results;
+using Bustan.Application.Features.WishListProducts.Commands.Models;
 using Bustan.Application.Features.WishListProducts.Queries.Models;
 
 namespace Bustan.Application.Interfaces.IServices
@@ -9,5 +10,7 @@ namespace Bustan.Application.Interfaces.IServices
         Task<string> AddWishListProductAsync(string productId);
         Task DeleteWishListProductAsync(string itemId);
         Task<bool> CheckProductInWishlist(string productId);
+        Task<UserProductDetailsDto> GetProductDetailsInWishAsync(
+           string wishId);
     }
 }

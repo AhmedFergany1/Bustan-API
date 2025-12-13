@@ -8,6 +8,7 @@ namespace Bustan.Application.Mappings.WishLists
         {
             GetWishListProductByUserIdMapping();
             GetWishlistItemMapping();
+            GetWishListPaginatedMapping();
         }
     }
 }

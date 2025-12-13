@@ -1,26 +1,33 @@
 ﻿using Bustan.Application.AI.Analysis.IServices;
 using Bustan.Application.AI.Analysis.Models;
+using Bustan.Application.AI.RAG.DTOs;
 using Bustan.Application.Common.Bases;
+using Bustan.Application.Interfaces.IServices;
 using Bustan.Application.Resources;
 using MediatR;
 using Microsoft.Extensions.Localization;
 
 namespace Bustan.Application.AI.Analysis.Handlers
 {
-    public class AIQueryHandler : ResponseHandler,
-        IRequestHandler<ProcessQuestionQuery, Response<string>>
+    public class AdminChatHandler : ResponseHandler,
+        IRequestHandler<ProcessQuestionQuery, Response<string>>,
+        IRequestHandler<GetAdminMessagesQuery, Response<List<ChatMessageDto>>>,
+        IRequestHandler<DeleteAdminMessageCommand, Response<string>>
     {
         private readonly IAIService _aiService;
         private readonly ISqlExecutor _sqlExecutor;
         private readonly IStringLocalizer<SharedResources> _localizer;
-        public AIQueryHandler(
+        private readonly IAdminHistoryService _adminHistoryService;
+        public AdminChatHandler(
             IAIService aiService,
             ISqlExecutor sqlExecutor,
-            IStringLocalizer<SharedResources> localizer)
+            IStringLocalizer<SharedResources> localizer,
+            IAdminHistoryService adminHistoryService)
         {
             _aiService = aiService;
             _sqlExecutor = sqlExecutor;
             _localizer = localizer;
+            _adminHistoryService = adminHistoryService;
         }
         public async Task<Response<string>> Handle(
             ProcessQuestionQuery request, CancellationToken cancellationToken)
@@ -44,6 +51,7 @@ namespace Bustan.Application.AI.Analysis.Handlers
                 return BadRequest<string>(
                     _localizer[SharedResourceKeys.AISecurityViolation]);
 
+            await _adminHistoryService.AddAdminHistoryAsync(request.Question);
 
             var result = await _sqlExecutor.Execute(sqlQuery);
 
@@ -62,8 +70,28 @@ namespace Bustan.Application.AI.Analysis.Handlers
                 return BadRequest<string>(
                     _localizer[SharedResourceKeys.AI_Response_Empty]);
 
+            await _adminHistoryService
+                .AddAdminHistoryFromModelAsync(finalAnswer);
+
             return Success(finalAnswer, 
                 _localizer[SharedResourceKeys.DataRetrievedSuccessfully]);
+        }
+
+        public async Task<Response<List<ChatMessageDto>>> Handle(GetAdminMessagesQuery request, CancellationToken cancellationToken)
+        {
+            var chatHistory = await _adminHistoryService.GetChatMessage();
+
+            return Success(chatHistory,
+                _localizer[SharedResourceKeys.DataRetrievedSuccessfully]);
+        }
+
+        public async Task<Response<string>> Handle(DeleteAdminMessageCommand request, CancellationToken cancellationToken)
+        {
+            await _adminHistoryService
+                .DeleteAdminMessageAsunc(request.MsgId);
+
+            return Deleted<string>(_localizer
+                [SharedResourceKeys.DataDeletedSuccessfully]);
         }
     }
 }

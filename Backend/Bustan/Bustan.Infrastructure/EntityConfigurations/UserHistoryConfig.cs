@@ -37,6 +37,11 @@ namespace Bustan.Infrastructure.EntityConfigurations
                 .IsRequired()
                 .HasDefaultValue(false);
 
+            builder.HasOne(u => u.User)
+                .WithMany(ap => ap.UserHistories)
+                .HasForeignKey(u => u.UserId)
+                .OnDelete(DeleteBehavior.Restrict);
+
             builder.HasIndex(u => u.UserId);
 
             builder.HasQueryFilter(u => u.IsDeleted);

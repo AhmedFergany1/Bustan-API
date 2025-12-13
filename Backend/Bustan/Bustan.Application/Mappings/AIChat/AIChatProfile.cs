@@ -8,7 +8,8 @@ namespace Bustan.Application.Mappings.AIChat
     {
         public AIChatProfile()
         {
-            GetUserChatHistory();
+            GetUserChatHistoryMapping();
+            GetAdminChatHistoryMapping();
         }
     }
 }
