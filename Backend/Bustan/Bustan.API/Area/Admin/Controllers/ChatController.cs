@@ -7,7 +7,7 @@ namespace Bustan.API.Area.Admin.Controllers
 {
     [ApiController]
     [Area("Admin")]
-    [Route("api/v1/[area]/ai/chat")]
+    [Route("api/v1/[area]/ai/chat/messages")]
     [Authorize(Roles = "Admin")]
     public class ChatController : AppControllerBase
     {

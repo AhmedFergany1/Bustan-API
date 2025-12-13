@@ -10,6 +10,8 @@ using Bustan.Application.Mappings.Offers;
 using Bustan.Application.Mappings.Orders;
 using Bustan.Application.Mappings.ProductImages;
 using Bustan.Application.Mappings.Products;
+using Bustan.Application.Mappings.RagCollectionFiles;
+using Bustan.Application.Mappings.RagCollections;
 using Bustan.Application.Mappings.Reviews;
 using Bustan.Application.Mappings.Suppliers;
 using Bustan.Application.Mappings.WishListProducts;
@@ -42,6 +44,8 @@ namespace Bustan.Application
                 op.AddProfile<OrderProfile>();
                 op.AddProfile<ReviewProfile>();
                 op.AddProfile<AIChatProfile>();
+                op.AddProfile<RagCollectionProfile>();
+                op.AddProfile<RagCollectionFileProfile>();
             });
 
             //Configuration Of Mediator

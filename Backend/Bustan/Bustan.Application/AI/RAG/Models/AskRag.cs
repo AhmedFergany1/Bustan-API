@@ -4,7 +4,7 @@ using MediatR;
 
 namespace Bustan.Application.AI.RAG.Models
 {
-    public record AskRag(string Question, string CollectionName)
+    public record AskRag(string Question)
         : IRequest<Response<string>>
     {
     }

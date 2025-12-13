@@ -696,4 +696,13 @@
   <data name="CollectionIDNotFound" xml:space="preserve">
     <value>الرقم التعريفي للمجموعة غير موجود</value>
   </data>
+  <data name="FileNameAlreadyExists" xml:space="preserve">
+    <value>اسم الملف موجود في هذا المجلد بالفعل</value>
+  </data>
+  <data name="RagCollectionFile" xml:space="preserve">
+    <value>ملف الأرشفة</value>
+  </data>
+  <data name="RagCollection" xml:space="preserve">
+    <value>مجموعة الأرشفة</value>
+  </data>
 </root>

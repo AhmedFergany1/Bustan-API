@@ -6,8 +6,8 @@
         public const string InsufficientStock = "InsufficientStock";
         public const string PriceChanged = "PriceChanged";
 
-        public const string NotFoundExWithKey = "NotFoundWithKey";
-        public const string NotFoundEx = "NotFound";
+        public const string NotFoundExWithKey = "NotFoundExWithKey";
+        public const string NotFoundEx = "NotFoundEx";
         public const string ValidationFailed = "ValidationFailed";
 
         public const string User = "User";
@@ -32,8 +32,11 @@
         public const string ProductMustHaveAPrime = "ProductMustHaveAPrime";
         public const string ParentHasChildrenDB = "ParentHasChildrenDB";
         public const string OfferStatusUnauthorized = "OfferStatusUnauthorized";
-        
-        
+
+        public const string RagCollection = "RagCollection";
+        public const string RagCollectionFile = "RagCollectionFile";
+
+
         // AI
         public const string AISecurityViolation = "AISecurityViolation";
         public const string AI_Service_Error_Failure = "AI_Service_Error_Failure";
@@ -53,6 +56,8 @@
         public const string InternalServerError = "InternalServerError";
         public const string IndexedSuccessfully = "IndexedSuccessfully";
         public const string CollectionIDNotFound = "CollectionIDNotFound";
+        public const string FileNameAlreadyExists = "FileNameAlreadyExists";
+        //public const string CollectionNotFound = "CollectionNotFound";
 
 
         // Reviews

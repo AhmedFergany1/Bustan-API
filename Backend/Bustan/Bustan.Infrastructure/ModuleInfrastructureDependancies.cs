@@ -47,6 +47,10 @@ namespace Bustan.Infrastructure
             services.AddScoped<IReviewService, ReviewService>();
             services.AddScoped<IProductRatingService, ProductRatingService>();
             services.AddScoped<IDashboardService, DashboardService>();
+            
+            services.AddScoped<IRagCollectionService, RagCollectionService>();
+            services.AddScoped<IRagCollectionFileService, RagCollectionFileService>();
+
 
 
             services.AddScoped<IContactService, ContactService>();

@@ -15,7 +15,7 @@ namespace Bustan.Application.AI.RAG.Validators
             RuleFor(x => x.Message)
                 .NotEmpty().WithMessage(
                     localizer[SharedResourceKeys.Empty, SharedResourceKeys.Question])
-                .MinimumLength(5).WithMessage(
+                .MinimumLength(2).WithMessage(
                     localizer[SharedResourceKeys.QuestionTooShort])
                 .MaximumLength(300).WithMessage(
                     localizer[SharedResourceKeys.QuestionTooLong])
