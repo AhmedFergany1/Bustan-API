@@ -8,14 +8,14 @@ namespace Bustan.Application.Features.WishListProducts.Commands.Validators
 {
     public class AddWishListProductValidator : AbstractValidator<AddWishListProductCommand>
     {
-        private readonly IWishListProductService _wishListProductService;
+        private readonly IProductService _ProductService;
         private readonly IStringLocalizer<SharedResources> _localizer;
 
         public AddWishListProductValidator(
-            IWishListProductService wishListProductService,
+            IProductService ProductService,
             IStringLocalizer<SharedResources> localizer)
         {
-            _wishListProductService = wishListProductService;
+            _ProductService = ProductService;
             _localizer = localizer;
             ApplyCustomValidationRules();
         }
@@ -25,7 +25,7 @@ namespace Bustan.Application.Features.WishListProducts.Commands.Validators
             RuleFor(wp => wp.ProductId)
                 .MustAsync(async (productId, cancellation) =>
                 {
-                    return await _wishListProductService.IsExistAsync(productId);
+                    return await _ProductService.IsExistAsync(productId);
                 }).WithMessage(_localizer[SharedResourceKeys.ProductNotFound]);
         }
     }

@@ -696,4 +696,13 @@
   <data name="CollectionIDNotFound" xml:space="preserve">
     <value>Collection ID Not Found</value>
   </data>
+  <data name="FileNameAlreadyExists" xml:space="preserve">
+    <value>File Name Already Exists</value>
+  </data>
+  <data name="RagCollectionFile" xml:space="preserve">
+    <value>Rag Collection File</value>
+  </data>
+  <data name="RagCollection" xml:space="preserve">
+    <value>Rag Collection</value>
+  </data>
 </root>

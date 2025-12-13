@@ -1,6 +1,7 @@
 ﻿using Bustan.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using System.Linq;
 
 namespace Bustan.Infrastructure.EntityConfigurations
 {
@@ -61,6 +62,11 @@ namespace Bustan.Infrastructure.EntityConfigurations
             builder.HasOne(u => u.Wishlist)
                 .WithOne(wp => wp.AppUser)
                 .HasForeignKey<Wishlist>(wp => wp.AppUserId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            builder.HasMany(u => u.RagCollections)
+                .WithOne(c => c.Admin)
+                .HasForeignKey(wp => wp.AdminId)
                 .OnDelete(DeleteBehavior.Cascade);
 
             builder.HasIndex(u => new { u.IsBlocked, u.CreatedAt })

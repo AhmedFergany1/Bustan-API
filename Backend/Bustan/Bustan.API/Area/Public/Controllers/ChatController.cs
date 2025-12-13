@@ -5,8 +5,8 @@ using Microsoft.AspNetCore.Mvc;
 namespace Bustan.API.Area.Public.Controllers
 {
     [ApiController]
-    [Area("Admin")]
-    [Route("api/v1/[area]/chat")]
+    [Area("Public")]
+    [Route("api/v1/[area]/ai/chat/messages")]
     public class ChatController : AppControllerBase
     {
         [HttpPost]

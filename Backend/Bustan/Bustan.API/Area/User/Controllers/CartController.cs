@@ -3,6 +3,7 @@ using Bustan.Application.Features.CartItems.Commands.Models;
 using Bustan.Application.Features.CartItems.Queries.Models;
 using Bustan.Application.Features.Carts.Commands.Models;
 using Bustan.Application.Features.Carts.Queries.Models;
+using Bustan.Application.Features.WishListProducts.Queries.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -14,6 +15,15 @@ namespace Bustan.API.Area.User.Controllers
     [Authorize]
     public class CartController : AppControllerBase
     {
+        [HttpGet("{itemId}")]
+        public async Task<IActionResult> GetProductFromCart(
+            [FromRoute] string itemId)
+        {
+            var result = await Mediator.Send(
+                new GetProductDetailsCartQuery(itemId));
+
+            return NewResult(result);
+        }
         [HttpGet("paginated")]
         public async Task<IActionResult> GetItemsInCartPaginated(
             [FromQuery] GetCartItemsPaginatedByUserId command)
